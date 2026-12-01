@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembahasan UAS Metode Optimisasi</title>
+<meta name="description" content="Pembahasan lengkap UAS Metode Optimisasi 2020 dan 2021: simpleks, branch & bound, genetic algorithm, simulated annealing, transportasi, Dijkstra, pemrograman dinamis, dan orienteering.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b45309'/><path d='M22 74L42 44l16 18 20-32' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#content">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">UAS</span>
+      <span>Pembahasan UAS <span class="brand__sub">· Anstat · Pemsis · Optimisasi</span></span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="anstat.html">Anstat</a>
+      <a href="pemsis.html">Pemsis</a>
+      <a href="optimisasi.html" aria-current="page">Optimisasi</a>
+      <a href="latihan.html">Latihan</a>
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <details class="toc__wrap" open>
+    <summary>Daftar isi halaman</summary>
+    <aside class="toc">
+      <div class="toc__title">Di halaman ini</div>
+      <nav id="toc" aria-label="Daftar isi"></nav>
+    </aside>
+  </details>
+
+  <main class="content" id="content" style="--tc:var(--c-optim);--tcs:var(--c-optim-soft)">
+
+    <div class="phero">
+      <div class="phero__eyebrow">Metode Optimisasi · UAS 2020 &amp; 2021</div>
+      <h1>Pembahasan UAS Metode Optimisasi</h1>
+      <p class="phero__lead">
+        Tujuh soal yang mewakili seluruh peta mata kuliah: dari metode <strong>pasti</strong>
+        (simpleks, branch &amp; bound, pemrograman dinamis, Dijkstra) sampai metode
+        <strong>heuristik</strong> (genetic algorithm, simulated annealing, local search).
+        Semua optimum sejatinya sudah dicari lewat enumerasi menyeluruh — jadi Anda bisa melihat
+        persis seberapa jauh heuristik meleset.
+      </p>
+      <div class="phero__meta">
+        <span class="chip"><strong>7 soal</strong> dari dua tahun</span>
+        <span class="chip"><strong>6 koreksi</strong> jawaban beredar</span>
+        <span class="chip"><strong>Optimum sejati</strong> dibuktikan</span>
+      </div>
+    </div>
+
+    <h2 id="peta-metode">Peta metode: kapan memakai yang mana?</h2>
+
+    <div class="plain">
+      <b>Satu hal yang menyatukan seluruh mata kuliah ini:</b> setiap soal meminta Anda
+      memilih <em>yang terbaik</em> dari sekumpulan pilihan yang terlalu banyak untuk dicoba
+      satu per satu. Bedanya cuma pada bentuk pilihannya — angka, rute, susunan, atau jadwal —
+      dan itulah yang menentukan metodenya.
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Kalau soalnya…</th><th>Metodenya</th><th>Hasilnya</th><th>Muncul di</th></tr></thead>
+        <tbody>
+          <tr><td>Variabel boleh pecahan, kendala garis lurus</td><td><strong>Simpleks</strong></td><td class="opt">Pasti optimum</td><td>2020 · 1</td></tr>
+          <tr><td>Sama, tapi variabel harus bulat</td><td><strong>Branch &amp; bound</strong></td><td class="opt">Pasti optimum</td><td>2020 · 1 &nbsp;|&nbsp; 2021 · 1</td></tr>
+          <tr><td>Mengalokasikan pasokan ke permintaan</td><td><strong>Transportasi (<em>u-v</em>)</strong></td><td class="opt">Pasti optimum</td><td>2021 · 2a</td></tr>
+          <tr><td>Mencari jalur terpendek/terbaik di jaringan</td><td><strong>Dijkstra</strong></td><td class="opt">Pasti optimum</td><td>2021 · 2b</td></tr>
+          <tr><td>Keputusan berurutan antar periode</td><td><strong>Pemrograman dinamis</strong></td><td class="opt">Pasti optimum</td><td>2021 · 3</td></tr>
+          <tr><td>Mencari urutan / rute terbaik, pilihannya meledak</td><td><strong>Genetic algorithm</strong></td><td class="bad">Baik, tak dijamin optimum</td><td>2020 · 2</td></tr>
+          <tr><td>Menempatkan benda ke lokasi, pilihannya meledak</td><td><strong>Simulated annealing</strong></td><td class="bad">Baik, tak dijamin optimum</td><td>2020 · 3</td></tr>
+          <tr><td>Memilih sebagian + mengurutkannya, dengan anggaran</td><td><strong>Heuristik konstruksi + local search</strong></td><td class="bad">Baik, tak dijamin optimum</td><td>2021 · 4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Garis pemisah yang paling penting</div>
+      <p style="margin-bottom:0">
+        <strong>Metode pasti</strong> menjamin optimum, tetapi hanya sanggup menangani masalah
+        yang berstruktur rapi atau berukuran kecil.
+        <strong>Metode heuristik</strong> sanggup menangani masalah besar dan berantakan,
+        tetapi <em>tidak pernah</em> menjamin optimum. Di ujian, kalimat
+        “heuristik tidak menjamin optimum global” adalah kalimat yang wajib ditulis —
+        dan di halaman ini kita akan membuktikannya dengan angka.
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="uas-2020-opt">UAS 2020</h2>
+
+    <!-- =============================== 2020 S1 =============================== -->
+    <h2 id="2020-soal-1-omocha">Soal 1 (2020) — PT OMOCHA: truk dan sedan mainan</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        Anda konsultan OR yang menangani <strong>PT OMOCHA</strong>, industri kecil mainan.
+        Departemen mobil mainan memproduksi <strong>truk</strong> dan <strong>sedan</strong>.
+        Departemen ini memiliki <strong>5 orang karyawan</strong> yang bekerja setiap hari
+        <strong>pukul 09.00–16.00</strong>, dengan istirahat <strong>11.45–12.45</strong>.
+        Pemasok dapat memasok sampai <strong>30 unit bahan baku per hari</strong>.
+        Satu truk butuh <strong>4 jam-orang dan 5 unit bahan baku</strong>;
+        satu sedan butuh <strong>7 jam-orang dan 6 unit bahan baku</strong>.
+        Harga jual truk <strong>$20</strong>, sedan <strong>$40</strong>.
+        Permintaan melebihi kapasitas, dan manajer ingin <strong>memaksimumkan pemasukan harian</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        (a) Jelaskan perbedaan mendasar <em>variabel slack</em> dan <em>variabel artificial</em>. (10%)<br>
+        (b) Jelaskan mengapa simpleks tidak dapat menghasilkan solusi optimal global pada program integer. (10%)<br>
+        (c) Definisikan variabel keputusan, parameter, pembatas, dan fungsi tujuan, lengkap dengan notasi dan satuan. (15%)<br>
+        (d) Bangun model program linearnya. (10%)<br>
+        (e) Tentukan solusi optimal dengan algoritma simpleks. (25%)<br>
+        (f) Tambahkan pembatas bilangan bulat. (5%)<br>
+        (g) Tentukan solusi optimalnya dengan <em>branch and bound</em>. (25%)
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Pabrik mainan bisa membuat truk dan sedan.
+      Waktu kerja terbatas, bahan baku terbatas. Sedan lebih mahal ($40 vs $20) tapi lebih lama
+      dibuat (7 jam vs 4 jam). Bikin berapa truk dan berapa sedan supaya pemasukan harian terbesar?
+      Dan karena mainan tidak bisa setengah jadi, jawabannya harus bilangan bulat.
+    </div>
+
+    <h3 id="s1-2020o-jawaban-a">Jawaban (a) — Slack vs artificial</h3>
+
+    <div class="analogi">
+      <b>Analogi dua jenis “pengganjal”.</b>
+      <strong>Slack</strong> itu seperti kursi kosong di bus: nyata, berguna, dan memberi tahu
+      Anda berapa kapasitas yang belum terpakai. <strong>Artificial</strong> itu seperti
+      kursi bohongan yang ditempel sementara hanya supaya penghitungan bisa dimulai —
+      begitu perhitungan jalan, kursi itu <em>wajib dibuang</em>. Kalau sampai akhir masih
+      terpasang, berarti busnya memang tidak bisa berangkat (masalahnya tidak layak).
+    </div>
+
+    <div class="vs">
+      <div>
+        <h4 style="margin-top:0">Variabel slack / surplus</h4>
+        <ul>
+          <li><strong>Kenapa ada:</strong> mengubah pertidaksamaan menjadi persamaan.</li>
+          <li><strong>Caranya:</strong> $4x_1+7x_2 \le 30$ menjadi $4x_1+7x_2+s_1 = 30$.
+            Untuk $\ge$ dipakai <em>surplus</em>: $2x_1-x_2 \ge 6$ menjadi $2x_1-x_2-s_2 = 6$.</li>
+          <li><strong>Artinya nyata:</strong> $s_1$ = sisa kapasitas yang tidak terpakai.</li>
+          <li><strong>Di solusi akhir:</strong> boleh bernilai berapa pun $\ge 0$.</li>
+        </ul>
+        <p style="margin-bottom:0"><strong>Punya makna fisik.</strong></p>
+      </div>
+      <div>
+        <h4 style="margin-top:0">Variabel artificial</h4>
+        <ul>
+          <li><strong>Kenapa ada:</strong> membentuk <em>sistem kanonik</em> — yaitu agar jumlah
+            variabel basis sama dengan jumlah kendala, sehingga simpleks punya titik awal.</li>
+          <li><strong>Kapan perlu:</strong> pada kendala $\ge$ atau $=$. Kendala $\le$ sudah
+            menyumbang variabel basis lewat slack-nya sendiri.</li>
+          <li><strong>Caranya:</strong> $2x_1-x_2-s_2+a_1 = 6$, lalu $a_1$ diberi penalti besar
+            pada fungsi tujuan (metode Big-M) atau diminimumkan lebih dulu (dua fase).</li>
+          <li><strong>Di solusi akhir:</strong> <strong>wajib bernilai 0</strong>.</li>
+        </ul>
+        <p style="margin-bottom:0"><strong>Tidak punya makna fisik — murni alat bantu.</strong></p>
+      </div>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (a) — dalam satu kalimat</div>
+      <p style="margin-bottom:0">
+        <strong>Slack mengubah bentuk kendala dan punya arti nyata (sisa kapasitas);
+        artificial hanya menyediakan titik awal perhitungan, tidak punya arti nyata,
+        dan harus bernilai nol pada solusi akhir.</strong>
+        Kalau ada variabel artificial yang masih positif di akhir, itu bukan jawaban —
+        itu tanda bahwa masalahnya <em>tidak memiliki solusi layak</em>.
+      </p>
+    </div>
+
+    <h3 id="s1-2020o-jawaban-b">Jawaban (b) — Mengapa simpleks gagal pada program integer</h3>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (b)</div>
+      <p>
+        Simpleks bekerja dengan berpindah dari satu <strong>titik sudut</strong> daerah layak
+        ke titik sudut berikutnya. Teori yang mendasarinya menjamin bahwa optimum pasti berada
+        di salah satu titik sudut — tetapi <strong>hanya bila variabelnya boleh bernilai real</strong>.
+      </p>
+      <p>
+        Pada program integer, solusi yang dicari harus berupa <em>titik kisi</em> (bilangan bulat),
+        dan titik-titik kisi itu <strong>umumnya bukan titik sudut</strong> daerah layak.
+        Jadi titik yang ditemukan simpleks seringkali bukan solusi yang sah.
+      </p>
+      <p style="margin-bottom:0">
+        Jalan pintas yang sering dipakai — <strong>membulatkan</strong> hasil simpleks —
+        tidak dapat dipercaya karena dua alasan:
+      </p>
+      <ol style="margin-bottom:0">
+        <li><strong>Hasil pembulatan bisa tidak layak.</strong> Membulatkan ke atas dapat
+          melanggar kendala.</li>
+        <li><strong>Hasil pembulatan bisa layak tetapi bukan yang terbaik.</strong> Optimum
+          bulat yang sesungguhnya bisa berada jauh dari titik hasil simpleks.</li>
+      </ol>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        Karena itu diperlukan algoritma yang memang dirancang untuk bilangan bulat, seperti
+        <strong>branch &amp; bound</strong> (yang memecah daerah layak menjadi bagian-bagian)
+        atau <strong>cutting plane</strong> (yang memangkas bagian pecahan dengan kendala tambahan).
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Soal ini sendiri membuktikannya!</div>
+      <p style="margin-bottom:0">
+        Solusi simpleks nanti adalah $(0;\ 4{,}286)$ dengan $Z = 171{,}43$.
+        Kalau dibulatkan ke bawah: $(0;4)$ dengan $Z = 160$ — <em>kebetulan</em> benar.
+        Tetapi ada solusi bulat lain yang sama baiknya, yaitu $(2;3)$, yang
+        <strong>letaknya jauh sekali</strong> dari titik simpleks dan tidak akan pernah
+        ditemukan dengan pembulatan. Inilah bukti nyata bahwa pembulatan bukan metode.
+      </p>
+    </div>
+
+    <h3 id="s1-2020o-jawaban-cd">Jawaban (c) dan (d) — Model program linear</h3>
+
+    <p>Yang paling mudah terlewat: menghitung jam kerja yang benar.</p>
+
+    <div class="fx">
+      $$\text{Jam kerja} = \underbrace{(16{:}00 - 9{:}00)}_{7\ \text{jam}} - \underbrace{(12{:}45-11{:}45)}_{1\ \text{jam istirahat}} = 6\ \text{jam/hari/orang}$$
+      $$\text{Kapasitas jam-orang} = 5\ \text{orang} \times 6\ \text{jam} = \textbf{30 jam-orang/hari}$$
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Jenis</th><th>Notasi</th><th>Keterangan</th><th>Satuan</th></tr></thead>
+        <tbody>
+          <tr><th rowspan="2">Variabel keputusan</th><td>$x_1$</td><td>Banyaknya truk mainan yang diproduksi per hari</td><td>unit/hari</td></tr>
+          <tr><td>$x_2$</td><td>Banyaknya sedan mainan yang diproduksi per hari</td><td>unit/hari</td></tr>
+          <tr><th rowspan="7">Parameter</th><td>$p_1 = 20$</td><td>Harga jual satu truk</td><td>$/unit</td></tr>
+          <tr><td>$p_2 = 40$</td><td>Harga jual satu sedan</td><td>$/unit</td></tr>
+          <tr><td>$a_1 = 4$</td><td>Waktu kerja untuk satu truk</td><td>jam-orang/unit</td></tr>
+          <tr><td>$a_2 = 7$</td><td>Waktu kerja untuk satu sedan</td><td>jam-orang/unit</td></tr>
+          <tr><td>$b_1 = 5$</td><td>Bahan baku untuk satu truk</td><td>unit bahan/unit</td></tr>
+          <tr><td>$b_2 = 6$</td><td>Bahan baku untuk satu sedan</td><td>unit bahan/unit</td></tr>
+          <tr><td>$T = 30$, $B = 30$</td><td>Kapasitas jam-orang dan bahan baku per hari</td><td>jam-orang/hari; unit/hari</td></tr>
+          <tr><th>Ukuran performansi</th><td>$Z$</td><td>Total pemasukan harian</td><td>$/hari</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Jawaban (d) — model program linear</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent;border-left-color:var(--green)">
+        $$\text{Maksimumkan } Z = 20x_1 + 40x_2$$
+        $$\begin{aligned}
+        \text{Jam-orang:} && 4x_1 + 7x_2 &\le 30 \\
+        \text{Bahan baku:} && 5x_1 + 6x_2 &\le 30 \\
+        && x_1, x_2 &\ge 0
+        \end{aligned}$$
+      </div>
+      <p style="margin-bottom:0" class="tx-s">
+        <strong>Jawaban (f)</strong> tinggal menambahkan satu baris: $x_1, x_2 \in \mathbb{Z}$
+        (bilangan bulat), karena mainan tidak bisa diproduksi sebagian.
+      </p>
+    </div>
+
+    <h3 id="s1-2020o-jawaban-e">Jawaban (e) — Penyelesaian dengan simpleks</h3>
+
+    <ol class="steps">
+      <li><strong>Ubah ke bentuk baku.</strong> Tambahkan slack $s_1$ (jam-orang) dan $s_2$ (bahan baku):
+        <div class="fx" style="margin:.5rem 0">
+          $$4x_1 + 7x_2 + s_1 = 30 \qquad 5x_1 + 6x_2 + s_2 = 30$$
+        </div>
+        Kedua kendala bertipe $\le$, jadi <strong>tidak perlu variabel artificial</strong> —
+        slack-nya sendiri sudah membentuk sistem kanonik.
+      </li>
+      <li><strong>Tabel awal.</strong> Basis $= \{s_1, s_2\}$, $Z = 0$.
+        <div class="tablewrap" style="margin:.6rem 0">
+          <table>
+            <thead><tr><th>Basis</th><th class="num">$x_1$</th><th class="num">$x_2$</th><th class="num">$s_1$</th><th class="num">$s_2$</th><th class="num">RHS</th><th class="num">Rasio</th></tr></thead>
+            <tbody>
+              <tr><th>$s_1$</th><td class="num">4</td><td class="num opt">7</td><td class="num">1</td><td class="num">0</td><td class="num">30</td><td class="num opt">30/7 = 4,286 ←</td></tr>
+              <tr><th>$s_2$</th><td class="num">5</td><td class="num">6</td><td class="num">0</td><td class="num">1</td><td class="num">30</td><td class="num">30/6 = 5,000</td></tr>
+              <tr><th>$c_j - z_j$</th><td class="num">20</td><td class="num opt">40 ↑</td><td class="num">0</td><td class="num">0</td><td class="num">$Z=0$</td><td class="num"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <strong>Kolom masuk:</strong> $x_2$ (nilai $c_j-z_j$ terbesar, yaitu 40).
+        <strong>Baris keluar:</strong> $s_1$ (rasio terkecil, 4,286). <strong>Elemen pivot: 7.</strong>
+      </li>
+      <li><strong>Iterasi 1.</strong> Bagi baris pivot dengan 7, lalu nol-kan kolom $x_2$ di baris lain
+        (baris 2 dikurangi 6 kali baris pivot baru):
+        <div class="tablewrap" style="margin:.6rem 0">
+          <table>
+            <thead><tr><th>Basis</th><th class="num">$x_1$</th><th class="num">$x_2$</th><th class="num">$s_1$</th><th class="num">$s_2$</th><th class="num">RHS</th></tr></thead>
+            <tbody>
+              <tr><th>$x_2$</th><td class="num">4/7</td><td class="num">1</td><td class="num">1/7</td><td class="num">0</td><td class="num">30/7 = 4,286</td></tr>
+              <tr><th>$s_2$</th><td class="num">11/7</td><td class="num">0</td><td class="num">−6/7</td><td class="num">1</td><td class="num">30/7 = 4,286</td></tr>
+              <tr><th>$c_j - z_j$</th><td class="num bad">−20/7</td><td class="num">0</td><td class="num bad">−40/7</td><td class="num">0</td><td class="num opt">$Z = 1200/7 = 171{,}43$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        Seluruh $c_j - z_j \le 0$ → <strong>sudah optimal, berhenti.</strong>
+      </li>
+    </ol>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (e)</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$x_1 = 0, \qquad x_2 = \tfrac{30}{7} \approx 4{,}286, \qquad Z = \tfrac{1200}{7} \approx \textbf{\$171,43 per hari}$$
+      </div>
+      <p style="margin-bottom:0">
+        Artinya: produksi sedan saja. Jam-orang terpakai habis
+        ($7 \times 4{,}286 = 30$, slack $s_1 = 0$), sedangkan bahan baku masih bersisa
+        $s_2 = 30/7 \approx 4{,}29$ unit. <strong>Jam kerjalah yang menjadi leher botol</strong>,
+        bukan bahan baku.
+      </p>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Kenapa sedan menang? Bandingkan per jam, bukan per unit</div>
+      <p style="margin-bottom:0">
+        Truk: $20/4 = \$5$ per jam-orang. Sedan: $40/7 = \$5{,}71$ per jam-orang.
+        Sedan menang di sumber daya yang sesak, jadi seluruh waktu diberikan kepadanya.
+        <em>Pola yang sama muncul di hampir semua soal LP di situs ini:</em>
+        yang menentukan bukan nilai per unit, melainkan nilai per satuan sumber daya yang paling sesak.
+      </p>
+    </div>
+
+    <h3 id="s1-2020o-jawaban-g">Jawaban (g) — Branch and bound</h3>
+
+    <div class="analogi">
+      <b>Analogi mencari rumah di satu kompleks.</b> Anda tahu rumah yang dicari ada di dalam
+      kompleks, tapi tidak tahu persis di mana. Strategi: bagi kompleks jadi dua blok, lalu
+      untuk tiap blok tanyakan “rumah paling bagus di blok ini maksimal sebagus apa?”.
+      Kalau jawabannya sudah lebih buruk daripada rumah terbaik yang sudah Anda temukan,
+      <strong>blok itu tak perlu dimasuki sama sekali</strong>. Itulah <em>bounding</em> —
+      dan itulah yang membuat metode ini jauh lebih cepat daripada memeriksa semua rumah.
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Tiga aturan branch &amp; bound</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Branch (cabangkan).</strong> Ambil variabel yang nilainya pecahan, misalnya
+          $x_2 = 4{,}286$. Buat dua anak: $x_2 \le 4$ dan $x_2 \ge 5$. Nilai 4,286 sendiri
+          jadi terbuang — dan memang tidak sah.</li>
+        <li><strong>Bound (batasi).</strong> Nilai LP tiap simpul adalah <em>batas atas</em>
+          bagi semua solusi bulat di bawahnya.</li>
+        <li><strong>Prune (pangkas).</strong> Pangkas sebuah simpul bila: (i) tidak layak,
+          (ii) solusinya sudah bulat (catat sebagai calon jawaban / <em>incumbent</em>),
+          atau (iii) batas atasnya tidak melebihi incumbent.</li>
+      </ol>
+    </div>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 820 440" role="img" aria-label="Pohon branch and bound untuk masalah PT OMOCHA">
+        <defs>
+          <marker id="ah7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <g color="var(--ink-3)">
+          <path class="ln" marker-end="url(#ah7)" d="M378 70 L286 100"></path>
+          <path class="ln" marker-end="url(#ah7)" d="M444 70 L606 100"></path>
+          <path class="ln" marker-end="url(#ah7)" d="M218 155 L162 185"></path>
+          <path class="ln" marker-end="url(#ah7)" d="M284 155 L368 185"></path>
+          <path class="ln" marker-end="url(#ah7)" d="M360 240 L330 270"></path>
+          <path class="ln" marker-end="url(#ah7)" d="M424 240 L528 270"></path>
+          <path class="ln" marker-end="url(#ah7)" d="M300 325 L262 355"></path>
+          <path class="ln" marker-end="url(#ah7)" d="M364 325 L418 355"></path>
+        </g>
+        <g class="tx" text-anchor="middle">
+          <rect class="nd-a" x="340" y="16" width="144" height="54" rx="8"></rect>
+          <text x="412" y="38" font-weight="600">P0 · relaksasi LP</text>
+          <text x="412" y="56" class="tx-s">(0 ; 4,286) · Z = 171,43</text>
+
+          <rect class="nd" x="178" y="100" width="144" height="54" rx="8"></rect>
+          <text x="250" y="122" font-weight="600">P1 · x₂ ≤ 4</text>
+          <text x="250" y="140" class="tx-s">(0,5 ; 4) · Z = 170,00</text>
+
+          <rect class="nd-r" x="534" y="100" width="144" height="54" rx="8"></rect>
+          <text x="606" y="122" font-weight="600">P2 · x₂ ≥ 5</text>
+          <text x="606" y="140" class="tx-s">tak layak → pangkas</text>
+
+          <rect class="nd-g" x="58" y="185" width="152" height="54" rx="8"></rect>
+          <text x="134" y="207" font-weight="700">P3 · x₁ ≤ 0 ★</text>
+          <text x="134" y="225" class="tx-s">(0 ; 4) · Z = 160 BULAT</text>
+
+          <rect class="nd" x="320" y="185" width="144" height="54" rx="8"></rect>
+          <text x="392" y="207" font-weight="600">P4 · x₁ ≥ 1</text>
+          <text x="392" y="225" class="tx-s">(1 ; 3,714) · Z = 168,57</text>
+
+          <rect class="nd" x="258" y="270" width="144" height="54" rx="8"></rect>
+          <text x="330" y="292" font-weight="600">P5 · x₂ ≤ 3</text>
+          <text x="330" y="310" class="tx-s">(2,25 ; 3) · Z = 165,00</text>
+
+          <rect class="nd-r" x="456" y="270" width="144" height="54" rx="8"></rect>
+          <text x="528" y="292" font-weight="600">P6 · x₂ = 4, x₁ ≥ 1</text>
+          <text x="528" y="310" class="tx-s">tak layak → pangkas</text>
+
+          <rect class="nd-g" x="186" y="355" width="152" height="54" rx="8"></rect>
+          <text x="262" y="377" font-weight="700">P7 · x₁ ≤ 2 ★</text>
+          <text x="262" y="395" class="tx-s">(2 ; 3) · Z = 160 BULAT</text>
+
+          <rect class="nd-r" x="346" y="355" width="152" height="54" rx="8"></rect>
+          <text x="422" y="377" font-weight="600">P8 · x₁ ≥ 3</text>
+          <text x="422" y="395" class="tx-s">Z = 160 → pangkas</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        <b>Pohon branch &amp; bound.</b> Hijau = solusi bulat yang ditemukan (★),
+        merah = simpul yang dipangkas. Perhatikan P8: batas atasnya tepat 160,
+        <b>tidak melebihi</b> incumbent, jadi tidak perlu ditelusuri lebih jauh.
+      </div>
+    </div>
+
+    <details class="solve">
+      <summary>Ikuti penelusurannya simpul demi simpul</summary>
+      <div class="inner">
+        <ol class="steps">
+          <li><strong>P0 — relaksasi LP.</strong> Hasil simpleks: $(0;\ 4{,}286)$, $Z = 171{,}43$.
+            $x_2$ pecahan → cabangkan pada $x_2$.</li>
+          <li><strong>P2 ($x_2 \ge 5$) — tak layak.</strong> Butuh $7 \times 5 = 35$ jam-orang,
+            padahal hanya tersedia 30. Dipangkas.</li>
+          <li><strong>P1 ($x_2 \le 4$).</strong> Pada $x_2 = 4$: jam-orang sisa $30-28 = 2$ →
+            $x_1 \le 0{,}5$; bahan sisa $30-24=6$ → $x_1 \le 1{,}2$. Yang mengikat 0,5.
+            $Z = 20(0{,}5)+160 = 170$. $x_1$ pecahan → cabangkan pada $x_1$.</li>
+          <li><strong>P3 ($x_1 \le 0$) — bulat!</strong> $(0;4)$, $Z = 160$.
+            <strong>Incumbent = 160.</strong></li>
+          <li><strong>P4 ($x_1 \ge 1$).</strong> Sepanjang garis $4x_1+7x_2=30$ berlaku
+            $Z = (1200-20x_1)/7$, yang <em>menurun</em> terhadap $x_1$. Jadi terbaik di $x_1 = 1$:
+            $x_2 = 26/7 = 3{,}714$, $Z = 168{,}57 > 160$ → masih perlu ditelusuri.</li>
+          <li><strong>P6 ($x_2 \ge 4$, bersama $x_2 \le 4$ dan $x_1 \ge 1$) — tak layak.</strong>
+            $4(1)+7(4) = 32 > 30$. Dipangkas.</li>
+          <li><strong>P5 ($x_2 \le 3$, $x_1 \ge 1$).</strong> Pada $x_2 = 3$:
+            $x_1 \le 9/4 = 2{,}25$ (jam-orang) dan $x_1 \le 12/5 = 2{,}4$ (bahan).
+            $Z = 20(2{,}25)+120 = 165 > 160$ → telusuri. $x_1$ pecahan → cabangkan.</li>
+          <li><strong>P7 ($x_1 \le 2$) — bulat!</strong> $(2;3)$, $Z = 160$.
+            Sama dengan incumbent → <strong>optimum alternatif</strong>.</li>
+          <li><strong>P8 ($x_1 \ge 3$).</strong> Batas atasnya $(3;\ 2{,}5)$ dengan $Z = 160$,
+            <em>tidak melebihi</em> incumbent 160 → dipangkas tanpa ditelusuri.</li>
+        </ol>
+        <p style="margin-bottom:0">Semua cabang habis → pencarian selesai.</p>
+      </div>
+    </details>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (g)</div>
+      <p>
+        <strong>Pemasukan harian maksimum = $160</strong>, dan terdapat
+        <strong>dua solusi optimal yang sama baiknya</strong>:
+      </p>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th>Solusi</th><th class="num">Truk $x_1$</th><th class="num">Sedan $x_2$</th><th class="num">Jam-orang</th><th class="num">Bahan baku</th><th class="num">$Z$</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td class="num">0</td><td class="num">4</td><td class="num">28 / 30</td><td class="num">24 / 30</td><td class="num opt">$160</td></tr>
+            <tr><td>B</td><td class="num">2</td><td class="num">3</td><td class="num">29 / 30</td><td class="num">28 / 30</td><td class="num opt">$160</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        <strong>Rekomendasi praktis: pilih solusi B (2 truk + 3 sedan).</strong> Pemasukannya sama,
+        tetapi bauran produknya lebih beragam — lebih aman terhadap perubahan permintaan dan
+        menjaga keterampilan pekerja pada kedua jenis produk. Menyebutkan pertimbangan ini
+        menunjukkan Anda berpikir sebagai konsultan, bukan sekadar mesin hitung.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Lupa mengurangi waktu istirahat.</strong> 7 jam dikurangi 1 jam = 6 jam.
+          Kalau dipakai 7 jam, kapasitasnya jadi 35 dan seluruh jawaban meleset.</li>
+        <li><strong>Mengira jawaban bulat = pembulatan jawaban LP.</strong> $171{,}43$ dibulatkan
+          bukan 160; dan solusi $(2;3)$ tidak akan pernah muncul dari pembulatan.</li>
+        <li><strong>Berhenti setelah menemukan satu solusi bulat.</strong> Pohonnya harus
+          ditelusuri sampai semua cabang terpangkas — di sini justru ditemukan optimum kedua.</li>
+        <li><strong>Lupa menyebut satuan.</strong> Soal (c) secara khusus meminta satuan untuk
+          setiap variabel dan parameter, dan bobotnya 15%.</li>
+      </ul>
+    </div>
+
+    <hr>
+    <!-- =============================== 2020 S2 =============================== -->
+    <h2 id="2020-soal-2-rute-wisata">Soal 2 (2020) — Rute wisata dengan Genetic Algorithm</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        Seorang turis tiba di <strong>stasiun Bandung (ST)</strong> untuk mengunjungi beberapa
+        objek wisata. Ongkos antar objek wisata:
+      </p>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <thead><tr><th>Dari \ Ke</th><th class="num">ST</th><th class="num">DG</th><th class="num">GS</th><th class="num">MAA</th><th class="num">TSM</th><th class="num">CW</th></tr></thead>
+          <tbody>
+            <tr><th>ST</th><td class="num">0</td><td class="num">6</td><td class="num">5</td><td class="num">5</td><td class="num">9</td><td class="num">6</td></tr>
+            <tr><th>DG</th><td class="num">5</td><td class="num">0</td><td class="num">3</td><td class="num">7</td><td class="num">9</td><td class="num">5</td></tr>
+            <tr><th>GS</th><td class="num">4</td><td class="num">3</td><td class="num">0</td><td class="num">5</td><td class="num">7</td><td class="num">7</td></tr>
+            <tr><th>MAA</th><td class="num">4</td><td class="num">7</td><td class="num">6</td><td class="num">0</td><td class="num">6</td><td class="num">10</td></tr>
+            <tr><th>TSM</th><td class="num">9</td><td class="num">11</td><td class="num">7</td><td class="num">5</td><td class="num">0</td><td class="num">16</td></tr>
+            <tr><th>CW</th><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">6</td><td class="num">10</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Turis ingin rute dengan ongkos terkecil. Rute <strong>berawal dari ST</strong> dan
+        <strong>harus mengunjungi semua objek wisata</strong>. Rute <strong>tidak perlu kembali</strong>
+        ke stasiun karena turis menginap di mana pun akhir rute.
+        Gunakan <strong>Genetic Algorithm</strong> dengan langkah perhitungan yang jelas.
+        Parameter: ukuran populasi = 6; probabilitas <em>crossover</em> = 100%;
+        probabilitas mutasi = 40%; <em>stopping rule</em> = 2 generasi.
+        Pilih sendiri metode seleksi, crossover, dan mutasi. Rute apa yang Anda rekomendasikan?
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Turis harus mampir ke 5 tempat, mulai dari stasiun,
+      dan boleh berhenti di mana saja. Ada $5! = 120$ urutan yang mungkin. Kita diminta
+      <em>tidak</em> mencoba semuanya, melainkan memakai cara meniru evolusi: ambil beberapa rute,
+      kawinkan yang bagus-bagus, beri sedikit mutasi, ulangi dua kali.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi peternak sapi.</b> Peternak ingin sapi yang paling produktif. Ia tidak membuat
+      sapi dari nol; ia <strong>mengawinkan sapi-sapi terbaik</strong> yang sudah ada, lalu
+      memilih anak-anak yang paling bagus untuk generasi berikut. Sesekali muncul
+      <em>mutasi</em> yang tak terduga — kadang jelek, tapi sesekali menghasilkan sifat baru
+      yang bagus. Itulah genetic algorithm, hanya saja “sapi”-nya adalah rute.
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Kosakata GA, diterjemahkan</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th>Istilah GA</th><th>Artinya di soal ini</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kromosom</strong></td><td>Satu rute, ditulis sebagai urutan 5 angka</td></tr>
+            <tr><td><strong>Gen</strong></td><td>Satu angka dalam urutan itu = satu objek wisata</td></tr>
+            <tr><td><strong>Populasi</strong></td><td>Kumpulan 6 rute yang sedang dipertimbangkan</td></tr>
+            <tr><td><strong>Fitness</strong></td><td>Ukuran bagusnya rute. Karena ini minimisasi, dipakai $1/\text{ongkos}$</td></tr>
+            <tr><td><strong>Seleksi</strong></td><td>Memilih rute mana yang boleh “punya anak”</td></tr>
+            <tr><td><strong>Crossover</strong></td><td>Menggabungkan dua rute induk menjadi rute anak</td></tr>
+            <tr><td><strong>Mutasi</strong></td><td>Mengubah sedikit sebuah rute secara acak</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 id="s2-2020o-langkah-0">Langkah 0 — Pengkodean</h3>
+
+    <p>Setiap objek wisata diberi nomor:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Objek</th><th class="num">ST</th><th class="num">DG</th><th class="num">GS</th><th class="num">MAA</th><th class="num">TSM</th><th class="num">CW</th></tr></thead>
+        <tbody><tr><th>Nomor</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Keputusan pengkodean yang menghemat banyak kerja</div>
+      <p style="margin-bottom:0">
+        ST (angka 1) <strong>tidak dimasukkan ke dalam kromosom</strong>, karena ia selalu menjadi
+        titik awal. Jadi kromosom cukup berisi <strong>5 gen</strong> yaitu permutasi dari
+        $\{2,3,4,5,6\}$. Keuntungannya: setiap permutasi otomatis merupakan rute yang sah —
+        kita tidak perlu memeriksa kelayakan sama sekali. Ini pilihan pengkodean yang baik,
+        dan layak disebutkan di lembar jawaban.
+      </p>
+    </div>
+
+    <h3 id="s2-2020o-langkah-1">Langkah 1 — Populasi awal dan nilai fitness</h3>
+
+    <p>Bangkitkan 6 rute acak, lalu hitung ongkos tiap rute:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>No</th><th class="num">Kromosom</th><th>Rute</th><th>Rincian ongkos</th><th class="num">Ongkos</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">3 6 2 4 5</td><td>ST → GS → CW → DG → MAA → TSM</td><td class="tx-s">5+7+4+7+6</td><td class="num">29</td></tr>
+          <tr><td>2</td><td class="num">6 5 2 3 4</td><td>ST → CW → TSM → DG → GS → MAA</td><td class="tx-s">6+10+11+3+5</td><td class="num">35</td></tr>
+          <tr><td>3</td><td class="num">6 2 3 5 4</td><td>ST → CW → DG → GS → TSM → MAA</td><td class="tx-s">6+4+3+7+5</td><td class="num opt">25</td></tr>
+          <tr><td>4</td><td class="num">5 4 6 3 2</td><td>ST → TSM → MAA → CW → GS → DG</td><td class="tx-s">9+5+10+4+3</td><td class="num">31</td></tr>
+          <tr><td>5</td><td class="num">6 3 5 4 2</td><td>ST → CW → GS → TSM → MAA → DG</td><td class="tx-s">6+4+7+5+7</td><td class="num">29</td></tr>
+          <tr><td>6</td><td class="num">4 2 5 6 3</td><td>ST → MAA → DG → TSM → CW → GS</td><td class="tx-s">5+7+9+16+4</td><td class="num bad">41</td></tr>
+        </tbody>
+      </table>
+      <caption>Terbaik pada generasi 0: kromosom 3 dengan ongkos <strong>25</strong>. Rata-rata populasi 31,67.</caption>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Hati-hati · ini masalah minimisasi</div>
+      <p style="margin-bottom:0">
+        Roulette wheel memberi peluang <em>lebih besar</em> kepada fitness yang <em>lebih besar</em>.
+        Padahal di sini ongkos kecil = bagus. Jadi ongkos tidak boleh langsung dipakai sebagai
+        fitness — harus dibalik dulu. Dua cara yang lazim:
+        <strong>$f = 1/\text{ongkos}$</strong> (dipakai di sini) atau
+        $f = \text{ongkos}_{\max} - \text{ongkos}$. Salah di sini membuat GA justru
+        memilih rute-rute terburuk.
+      </p>
+    </div>
+
+    <h3 id="s2-2020o-langkah-2">Langkah 2 — Seleksi dengan roulette wheel</h3>
+
+    <div class="fx">
+      $$f_i = \frac{1}{\text{ongkos}_i} \qquad\qquad P_i = \frac{f_i}{\sum_j f_j}$$
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>No</th><th class="num">Ongkos</th><th class="num">$f_i = 1/\text{ongkos}$</th><th class="num">$P_i$</th><th class="num">Kumulatif</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">29</td><td class="num">0,03448</td><td class="num">17,76%</td><td class="num">0,0000 – 0,1776</td></tr>
+          <tr><td>2</td><td class="num">35</td><td class="num">0,02857</td><td class="num">14,71%</td><td class="num">0,1776 – 0,3247</td></tr>
+          <tr><td>3</td><td class="num">25</td><td class="num">0,04000</td><td class="num opt">20,60%</td><td class="num">0,3247 – 0,5307</td></tr>
+          <tr><td>4</td><td class="num">31</td><td class="num">0,03226</td><td class="num">16,61%</td><td class="num">0,5307 – 0,6968</td></tr>
+          <tr><td>5</td><td class="num">29</td><td class="num">0,03448</td><td class="num">17,76%</td><td class="num">0,6968 – 0,8744</td></tr>
+          <tr><td>6</td><td class="num">41</td><td class="num">0,02439</td><td class="num bad">12,56%</td><td class="num">0,8744 – 1,0000</td></tr>
+          <tr><th>Jumlah</th><td class="num">190</td><td class="num">0,19419</td><td class="num">100%</td><td class="num"></td></tr>
+        </tbody>
+      </table>
+      <caption>Rute terbaik (no 3) mendapat porsi terbesar 20,6%; rute terburuk (no 6) hanya 12,6% — tetapi <strong>tetap punya peluang</strong>, dan itu disengaja.</caption>
+    </div>
+
+    <p>Putar roda enam kali. Misalkan bilangan acaknya: 0,41 &nbsp; 0,09 &nbsp; 0,63 &nbsp; 0,78 &nbsp; 0,22 &nbsp; 0,52</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th class="num">Bilangan acak</th><th>Masuk selang</th><th>Terpilih</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0,41</td><td>0,3247 – 0,5307</td><td>Kromosom 3 → 6 2 3 5 4</td></tr>
+          <tr><td class="num">0,09</td><td>0,0000 – 0,1776</td><td>Kromosom 1 → 3 6 2 4 5</td></tr>
+          <tr><td class="num">0,63</td><td>0,5307 – 0,6968</td><td>Kromosom 4 → 5 4 6 3 2</td></tr>
+          <tr><td class="num">0,78</td><td>0,6968 – 0,8744</td><td>Kromosom 5 → 6 3 5 4 2</td></tr>
+          <tr><td class="num">0,22</td><td>0,1776 – 0,3247</td><td>Kromosom 2 → 6 5 2 3 4</td></tr>
+          <tr><td class="num">0,52</td><td>0,3247 – 0,5307</td><td>Kromosom 3 → 6 2 3 5 4 <em>(terpilih dua kali)</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s2-2020o-langkah-3">Langkah 3 — Crossover (Order Crossover, OX)</h3>
+
+    <div class="box box--inti">
+      <div class="box__t">Kenapa crossover biasa tidak bisa dipakai untuk rute</div>
+      <p>
+        Crossover satu titik ala buku teks akan merusak rute. Contoh:
+        memotong <code>6|2354</code> dan <code>3|6245</code> lalu menukar ekornya menghasilkan
+        <code>66245</code> — CW dikunjungi dua kali dan DG tidak sama sekali.
+        <strong>Rutenya menjadi tidak sah.</strong>
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Order Crossover (OX)</strong> mengatasinya: salin sepotong dari induk pertama
+        <em>apa adanya</em>, lalu isi sisanya dengan gen-gen dari induk kedua
+        <strong>menurut urutan kemunculannya</strong>, melewati gen yang sudah terpakai.
+        Hasilnya dijamin tetap berupa permutasi yang sah.
+      </p>
+    </div>
+
+    <p>Potongan yang disalin: <strong>posisi 2–3</strong>. Pasangannya: (3,1), (4,5), (2,3).</p>
+
+    <details class="solve">
+      <summary>Lihat cara kerja OX langkah demi langkah pada pasangan pertama</summary>
+      <div class="inner">
+        <p>Induk A = <code>6 2 3 5 4</code>, Induk B = <code>3 6 2 4 5</code>.</p>
+        <ol class="steps">
+          <li><strong>Salin posisi 2–3 dari A.</strong> Anak 1 = <code>_ 2 3 _ _</code></li>
+          <li><strong>Daftar gen yang masih kurang:</strong> $\{6, 5, 4\}$</li>
+          <li><strong>Baca B dari kiri, ambil yang masih kurang:</strong>
+            B = 3, <s>6</s>→ambil <strong>6</strong>, <s>2</s> sudah ada, <strong>4</strong> ambil,
+            <strong>5</strong> ambil. Urutannya: 6, 4, 5.
+            <br><em>(gen 3 dilewati karena sudah ada di potongan yang disalin)</em></li>
+          <li><strong>Isi posisi kosong (1, 4, 5) dengan urutan itu:</strong>
+            Anak 1 = <code>6 2 3 4 5</code></li>
+        </ol>
+        <p style="margin-bottom:0">
+          Anak 2 dibuat dengan menukar peran: salin posisi 2–3 dari B (= 6, 2),
+          sisanya $\{3,5,4\}$ diambil dari A berurutan → 3, 5, 4.
+          Anak 2 = <code>3 6 2 5 4</code>.
+        </p>
+      </div>
+    </details>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Pasangan</th><th class="num">Induk</th><th class="num">Anak</th><th>Rute anak</th><th class="num">Ongkos</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2"><strong>I</strong></td><td class="num">A: 6 2 3 5 4</td><td class="num opt"><strong>6 2 3 4 5</strong></td><td>ST→CW→DG→GS→MAA→TSM</td><td class="num opt"><strong>24</strong></td></tr>
+          <tr><td class="num">B: 3 6 2 4 5</td><td class="num">3 6 2 5 4</td><td>ST→GS→CW→DG→TSM→MAA</td><td class="num">30</td></tr>
+          <tr><td rowspan="2"><strong>II</strong></td><td class="num">A: 5 4 6 3 2</td><td class="num">3 4 6 5 2</td><td>ST→GS→MAA→CW→TSM→DG</td><td class="num bad">41</td></tr>
+          <tr><td class="num">B: 6 3 5 4 2</td><td class="num">4 3 5 6 2</td><td>ST→MAA→GS→TSM→CW→DG</td><td class="num">38</td></tr>
+          <tr><td rowspan="2"><strong>III</strong></td><td class="num">A: 6 5 2 3 4</td><td class="num">6 5 2 3 4</td><td>ST→CW→TSM→DG→GS→MAA</td><td class="num">35</td></tr>
+          <tr><td class="num">B: 6 2 3 5 4</td><td class="num">6 2 3 5 4</td><td>ST→CW→DG→GS→TSM→MAA</td><td class="num">25</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Dua hal penting yang baru saja terjadi</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Pasangan I melahirkan rute berongkos 24</strong> — lebih baik daripada
+          <em>semua</em> induk di generasi 0 (terbaiknya 25). Inilah yang diharapkan dari crossover:
+          menggabungkan bagian bagus dari dua induk. Anak ini mewarisi awalan “CW–DG–GS”
+          dari induk A dan akhiran “MAA–TSM” dari induk B.</li>
+        <li><strong>Pasangan III menghasilkan kembaran induknya.</strong> Itu karena kedua
+          induknya terlalu mirip (sama-sama diawali 6). Gejala ini disebut
+          <em>kehilangan keragaman</em>, dan inilah alasan mutasi diperlukan.</li>
+      </ol>
+    </div>
+
+    <h3 id="s2-2020o-langkah-4">Langkah 4 — Mutasi (swap, peluang 40%)</h3>
+
+    <p>
+      Untuk setiap anak, bangkitkan satu bilangan acak; bila kurang dari 0,40, anak itu bermutasi
+      dengan cara <strong>menukar dua gen</strong> yang posisinya dipilih acak.
+      Misalkan bilangan acaknya: 0,72 &nbsp; 0,31 &nbsp; 0,88 &nbsp; 0,15 &nbsp; 0,53 &nbsp; 0,26.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Anak</th><th class="num">Sebelum</th><th class="num">Acak</th><th>Mutasi?</th><th class="num">Sesudah</th><th class="num">Ongkos</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">6 2 3 4 5</td><td class="num">0,72</td><td>Tidak</td><td class="num opt">6 2 3 4 5</td><td class="num opt">24</td></tr>
+          <tr><td>2</td><td class="num">3 6 2 5 4</td><td class="num">0,31</td><td class="opt">Ya — tukar posisi 3 &amp; 5</td><td class="num">3 6 4 5 2</td><td class="num">35</td></tr>
+          <tr><td>3</td><td class="num">3 4 6 5 2</td><td class="num">0,88</td><td>Tidak</td><td class="num">3 4 6 5 2</td><td class="num bad">41</td></tr>
+          <tr><td>4</td><td class="num">4 3 5 6 2</td><td class="num">0,15</td><td class="opt">Ya — tukar posisi 1 &amp; 2</td><td class="num">3 4 5 6 2</td><td class="num">36</td></tr>
+          <tr><td>5</td><td class="num">6 5 2 3 4</td><td class="num">0,53</td><td>Tidak</td><td class="num">6 5 2 3 4</td><td class="num">35</td></tr>
+          <tr><td>6</td><td class="num">6 2 3 5 4</td><td class="num">0,26</td><td class="opt">Ya — tukar posisi 4 &amp; 5</td><td class="num opt">6 2 3 4 5</td><td class="num opt">24</td></tr>
+        </tbody>
+      </table>
+      <caption>
+        Perhatikan anak 6: satu penukaran kecil mengubah ongkos 25 → <strong>24</strong>.
+        Mutasi menemukan rute terbaik lewat jalan yang sama sekali berbeda dari crossover.
+      </caption>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Hasil Generasi 1</div>
+      <p style="margin-bottom:0">
+        Populasi: 24, 35, 41, 36, 35, 24. <strong>Terbaik turun dari 25 menjadi 24</strong>,
+        dan sudah ada <strong>dua</strong> salinan rute terbaik di dalam populasi.
+        Rata-ratanya justru naik sedikit (31,67 → 32,50) — hal yang biasa pada generasi awal,
+        karena GA sedang menjelajah.
+      </p>
+    </div>
+
+    <h3 id="s2-2020o-generasi-2">Generasi 2</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>No</th><th class="num">Kromosom</th><th class="num">Ongkos</th><th class="num">$f = 1/\text{ongkos}$</th><th class="num">$P_i$</th><th class="num">Kumulatif</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">6 2 3 4 5</td><td class="num opt">24</td><td class="num">0,04167</td><td class="num opt">21,63%</td><td class="num">0,0000 – 0,2163</td></tr>
+          <tr><td>2</td><td class="num">3 6 4 5 2</td><td class="num">35</td><td class="num">0,02857</td><td class="num">14,83%</td><td class="num">0,2163 – 0,3646</td></tr>
+          <tr><td>3</td><td class="num">3 4 6 5 2</td><td class="num">41</td><td class="num">0,02439</td><td class="num">12,66%</td><td class="num">0,3646 – 0,4912</td></tr>
+          <tr><td>4</td><td class="num">3 4 5 6 2</td><td class="num">36</td><td class="num">0,02778</td><td class="num">14,42%</td><td class="num">0,4912 – 0,6354</td></tr>
+          <tr><td>5</td><td class="num">6 5 2 3 4</td><td class="num">35</td><td class="num">0,02857</td><td class="num">14,83%</td><td class="num">0,6354 – 0,7837</td></tr>
+          <tr><td>6</td><td class="num">6 2 3 4 5</td><td class="num opt">24</td><td class="num">0,04167</td><td class="num opt">21,63%</td><td class="num">0,7837 – 1,0000</td></tr>
+        </tbody>
+      </table>
+      <caption>Kedua rute terbaik kini menguasai <strong>43,3%</strong> roda — naik dari 20,6% pada generasi sebelumnya.</caption>
+    </div>
+
+    <p>
+      Dengan bilangan acak 0,18 &nbsp; 0,95 &nbsp; 0,44 &nbsp; 0,61 &nbsp; 0,07 &nbsp; 0,83,
+      terpilih: 1, 6, 3, 4, 1, 6 — yaitu <strong>empat salinan rute terbaik</strong>.
+      Setelah crossover (pasangan 1–6 dan 1–6 menghasilkan kembaran karena induknya identik,
+      pasangan 3–4 menghasilkan 41 dan 36) dan mutasi pada anak 2, 4, dan 6, diperoleh:
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Anak</th><th class="num">Kromosom akhir</th><th>Rute</th><th class="num">Ongkos</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num opt">6 2 3 4 5</td><td>ST→CW→DG→GS→MAA→TSM</td><td class="num opt">24</td></tr>
+          <tr><td>2</td><td class="num">2 6 3 4 5</td><td>ST→DG→CW→GS→MAA→TSM</td><td class="num">26</td></tr>
+          <tr><td>3</td><td class="num">3 4 6 5 2</td><td>ST→GS→MAA→CW→TSM→DG</td><td class="num bad">41</td></tr>
+          <tr><td>4</td><td class="num">3 5 4 6 2</td><td>ST→GS→TSM→MAA→CW→DG</td><td class="num">31</td></tr>
+          <tr><td>5</td><td class="num opt">6 2 3 4 5</td><td>ST→CW→DG→GS→MAA→TSM</td><td class="num opt">24</td></tr>
+          <tr><td>6</td><td class="num">6 2 4 3 5</td><td>ST→CW→DG→MAA→GS→TSM</td><td class="num">30</td></tr>
+        </tbody>
+      </table>
+      <caption>Stopping rule = 2 generasi → <strong>berhenti di sini</strong>. Terbaik tetap 24.</caption>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Rute yang direkomendasikan</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$\textbf{ST} \to \textbf{CW} \to \textbf{DG} \to \textbf{GS} \to \textbf{MAA} \to \textbf{TSM}$$
+        $$6 + 4 + 3 + 5 + 6 = \textbf{24}$$
+      </div>
+      <p style="margin-bottom:0">
+        Kromosom <code>6 2 3 4 5</code>. Turis berangkat dari stasiun ke Cihampelas Walk,
+        lalu Dago, Gedung Sate, Museum Asia-Afrika, dan menginap di sekitar Trans Studio Mall.
+      </p>
+    </div>
+
+    <h3 id="s2-2020o-seberapa-bagus">Seberapa bagus jawaban itu sebenarnya?</h3>
+
+    <div class="box box--koreksi">
+      <div class="box__t">Diperiksa dengan enumerasi lengkap 120 rute</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th>Peringkat</th><th class="num">Ongkos</th><th class="num">Kromosom</th><th>Rute</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td class="num opt"><strong>24</strong></td><td class="num">6 2 3 4 5</td><td>ST→CW→DG→GS→MAA→TSM</td></tr>
+            <tr><td>2</td><td class="num">25</td><td class="num">3 2 6 4 5</td><td>ST→GS→DG→CW→MAA→TSM</td></tr>
+            <tr><td>2</td><td class="num">25</td><td class="num">6 2 3 5 4</td><td>ST→CW→DG→GS→TSM→MAA</td></tr>
+            <tr><td>4</td><td class="num">26</td><td class="num">2 6 3 4 5</td><td>ST→DG→CW→GS→MAA→TSM</td></tr>
+            <tr><td>…</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
+            <tr><td>120</td><td class="num bad">43</td><td class="num">—</td><td>rute terburuk</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Ongkos rata-rata seluruh 120 rute adalah <strong>33,80</strong>, dan
+        <strong>hanya ada satu rute</strong> yang berongkos 24. Jadi GA kita berhasil menemukan
+        <strong>optimum global yang sesungguhnya</strong> — 1 dari 120 kemungkinan, hanya dalam
+        2 generasi. Sebagai pembanding, beberapa kunci jawaban yang beredar berhenti di
+        <strong>25</strong>, yang merupakan peringkat kedua.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Tetapi jangan salah menarik kesimpulan</div>
+      <p style="margin-bottom:0">
+        <strong>GA menemukan 24 bukan karena dijamin, melainkan karena beruntung.</strong>
+        Dengan bilangan acak yang berbeda, GA yang sama bisa saja berhenti di 25, 26, atau lebih
+        buruk. Inilah sifat dasar metode heuristik, dan inilah kalimat yang wajib ada di
+        lembar jawaban Anda:
+      </p>
+      <p style="margin-bottom:0;margin-top:.7rem" class="dl">
+        “Genetic algorithm <strong>tidak menjamin</strong> diperolehnya optimum global.
+        Rute berongkos 24 ini adalah solusi terbaik yang ditemukan dalam 2 generasi;
+        dengan bilangan acak atau parameter lain, hasilnya dapat berbeda.”
+      </p>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Yang membuat jawaban GA bernilai penuh</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Nyatakan ketiga metode yang Anda pilih</strong> — soal memintanya secara
+          eksplisit: seleksi <em>roulette wheel</em>, crossover <em>order crossover</em>,
+          mutasi <em>swap</em>.</li>
+        <li><strong>Tunjukkan bilangan acaknya.</strong> Tanpa itu, langkah Anda tidak bisa
+          ditelusuri pemeriksa.</li>
+        <li><strong>Jelaskan mengapa fitness dibalik</strong> untuk masalah minimisasi.</li>
+        <li><strong>Jelaskan mengapa OX, bukan crossover satu titik</strong> — ini menunjukkan
+          Anda paham masalah kelayakan permutasi.</li>
+        <li><strong>Tutup dengan pengakuan jujur</strong> bahwa hasilnya tidak dijamin optimum.</li>
+      </ol>
+    </div>
+
+    <hr>
+    <!-- =============================== 2020 S3 =============================== -->
+    <h2 id="2020-soal-3-tata-letak">Soal 3 (2020) — Tata letak pabrik dengan Simulated Annealing</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        Suatu perusahaan merancang tata letak <strong>enam stasiun kerja (A–F)</strong>.
+        Tiap lokasi berukuran <strong>10 m × 10 m</strong>, tersusun dalam grid 2 baris × 3 kolom
+        (lokasi 1-2-3 di baris atas, 4-5-6 di baris bawah). Keenam stasiun harus ditempatkan
+        pada keenam lokasi agar <strong>total biaya pemindahan barang minimum</strong>.
+        Volume pemindahan barang (ton):
+      </p>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <thead><tr><th>Dari \ Ke</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">E</th><th class="num">F</th></tr></thead>
+          <tbody>
+            <tr><th>A</th><td class="num">0</td><td class="num">5</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">20</td></tr>
+            <tr><th>B</th><td class="num">6</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">15</td><td class="num">4</td></tr>
+            <tr><th>C</th><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">18</td><td class="num">13</td><td class="num">0</td></tr>
+            <tr><th>D</th><td class="num">14</td><td class="num">10</td><td class="num">17</td><td class="num">0</td><td class="num">9</td><td class="num">0</td></tr>
+            <tr><th>E</th><td class="num">7</td><td class="num">0</td><td class="num">12</td><td class="num">19</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><th>F</th><td class="num">0</td><td class="num">16</td><td class="num">0</td><td class="num">0</td><td class="num">11</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Jarak antarlokasi memakai <strong>jarak rectilinear</strong>:
+        $d = |x_i - x_j| + |y_i - y_j|$, dengan $(x,y)$ titik pusat stasiun (meter).
+      </p>
+      <p style="margin-bottom:0">
+        (a) Jelaskan bagaimana SA dapat menghindarkan diri dari keterjebakan pada optimal lokal!<br>
+        (b) Jelaskan apa peranan suhu (temperatur)!<br>
+        (c) Tentukan matriks jarak antarlokasi!<br>
+        (d) Berikan contoh satu solusi dan tentukan total biayanya!<br>
+        (e) Tentukan struktur ketetanggaan, dan berikan contoh satu tetangga dari solusi (d)
+        beserta biayanya!<br>
+        (f) Dengan solusi awal pada (d), lakukan pemecahan menggunakan SA dalam lima iterasi.
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Ada 6 ruangan kosong berjajar 2×3, dan 6 mesin yang
+      harus ditaruh di dalamnya. Mesin-mesin saling mengirim barang; makin banyak barang yang
+      dikirim antara dua mesin, makin dekat keduanya sebaiknya ditempatkan. Pertanyaannya:
+      susunan mana yang paling hemat? Ada $6! = 720$ susunan, dan kita diminta mencarinya
+      dengan cara “mendinginkan logam”.
+    </div>
+
+    <h3 id="s3-2020o-jawaban-ab">Jawaban (a) dan (b) — Cara kerja dan peran suhu</h3>
+
+    <div class="analogi">
+      <b>Analogi bola di permukaan bergelombang.</b> Bayangkan permukaan berbukit-bukit dengan
+      banyak cekungan, dan sebuah bola yang ingin sampai ke cekungan <em>terdalam</em>.
+      Kalau bola hanya boleh menggelinding ke bawah, ia akan berhenti di cekungan dangkal
+      pertama yang ditemuinya. Tetapi kalau <strong>permukaannya digoyang</strong>, bola bisa
+      terlempar keluar dari cekungan dangkal dan menemukan yang lebih dalam.
+      Goyangan yang kuat di awal, lalu makin pelan — itulah suhu.
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (a) — Bagaimana SA keluar dari optimum lokal</div>
+      <p>
+        Pencarian lokal biasa hanya menerima tetangga yang <em>lebih baik</em>, sehingga berhenti
+        begitu semua tetangganya lebih buruk — padahal itu bisa saja hanya optimum lokal.
+        SA mengatasinya dengan <strong>kadang-kadang menerima solusi yang lebih buruk</strong>,
+        menurut peluang:
+      </p>
+      <div class="fx" style="margin:.4rem 0">
+        $$P(\text{terima}) = \begin{cases}
+        1 & \text{jika } \Delta \le 0 \\[4pt]
+        e^{-\Delta/T} & \text{jika } \Delta > 0
+        \end{cases}
+        \qquad \Delta = \text{biaya baru} - \text{biaya sekarang}$$
+      </div>
+      <p style="margin-bottom:0">
+        Dengan sesekali melangkah “menanjak”, SA mampu <strong>menuruni lembah</strong> dan
+        mencapai cekungan lain yang lebih dalam. Dua aturan mengendalikan seberapa sering hal itu
+        terjadi: <strong>makin buruk langkahnya ($\Delta$ besar), makin kecil peluang diterima</strong>,
+        dan <strong>makin rendah suhunya, makin kecil pula peluang itu</strong>.
+      </p>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (b) — Peran suhu</div>
+      <p style="margin-bottom:0">Suhu $T$ memegang tiga peran sekaligus:</p>
+      <ol style="margin-bottom:0">
+        <li><strong>Mengatur keseimbangan antara menjelajah dan mematangkan.</strong>
+          Pada $T$ tinggi, $e^{-\Delta/T}$ mendekati 1 sehingga hampir semua langkah diterima —
+          pencarian bebas berkeliaran (<em>exploration</em>). Pada $T$ rendah, nilainya mendekati 0
+          sehingga hampir hanya perbaikan yang diterima — pencarian memoles solusi terbaik
+          yang sudah ada (<em>exploitation</em>).</li>
+        <li><strong>Menjadi jadwal yang membuat algoritma mengerucut.</strong> Suhu diturunkan
+          bertahap, misalnya $T \leftarrow \alpha T$ dengan $\alpha = 0{,}7$–$0{,}99$.
+          Penurunan yang terlalu cepat membuat SA terjebak seperti pencarian lokal biasa;
+          terlalu lambat membuatnya berjalan sangat lama.</li>
+        <li><strong>Menjadi kriteria berhenti.</strong> Algoritma dihentikan ketika
+          $T$ turun di bawah ambang tertentu $T_{\min}$.</li>
+      </ol>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Peluang menerima langkah yang memperburuk biaya sebesar $\Delta$, pada berbagai suhu.</caption>
+        <thead><tr><th class="num">$\Delta$</th><th class="num">$T = 400$</th><th class="num">$T = 200$</th><th class="num">$T = 100$</th><th class="num">$T = 20$</th></tr></thead>
+        <tbody>
+          <tr><th class="num">+60</th><td class="num opt">0,861</td><td class="num">0,741</td><td class="num">0,549</td><td class="num bad">0,050</td></tr>
+          <tr><th class="num">+360</th><td class="num">0,407</td><td class="num">0,165</td><td class="num">0,027</td><td class="num bad">0,000</td></tr>
+          <tr><th class="num">+630</th><td class="num">0,207</td><td class="num">0,043</td><td class="num bad">0,002</td><td class="num bad">0,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s3-2020o-jawaban-c">Jawaban (c) — Matriks jarak</h3>
+
+    <p>
+      Tiap lokasi berukuran 10 m × 10 m. Dengan titik asal di pojok kiri-bawah, titik pusat
+      tiap lokasi adalah:
+    </p>
+
+    <div class="fig">
+      <svg viewBox="0 0 420 240" role="img" aria-label="Tata letak enam lokasi dalam grid dua baris tiga kolom">
+        <g>
+          <rect class="nd" x="60"  y="40"  width="100" height="80" rx="4"></rect>
+          <rect class="nd" x="160" y="40"  width="100" height="80" rx="4"></rect>
+          <rect class="nd" x="260" y="40"  width="100" height="80" rx="4"></rect>
+          <rect class="nd" x="60"  y="120" width="100" height="80" rx="4"></rect>
+          <rect class="nd" x="160" y="120" width="100" height="80" rx="4"></rect>
+          <rect class="nd" x="260" y="120" width="100" height="80" rx="4"></rect>
+        </g>
+        <g class="tx" text-anchor="middle" font-weight="700" font-size="20">
+          <text x="110" y="78">1</text><text x="210" y="78">2</text><text x="310" y="78">3</text>
+          <text x="110" y="158">4</text><text x="210" y="158">5</text><text x="310" y="158">6</text>
+        </g>
+        <g class="tx-s" text-anchor="middle">
+          <text x="110" y="98">(5, 15)</text><text x="210" y="98">(15, 15)</text><text x="310" y="98">(25, 15)</text>
+          <text x="110" y="178">(5, 5)</text><text x="210" y="178">(15, 5)</text><text x="310" y="178">(25, 5)</text>
+        </g>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="middle">
+          <text x="110" y="222">10 m</text><text x="210" y="222">10 m</text><text x="310" y="222">10 m</text>
+          <text x="40" y="85" text-anchor="end">10 m</text>
+          <text x="40" y="165" text-anchor="end">10 m</text>
+        </g>
+      </svg>
+      <div class="fig__cap">Tata letak lokasi dan koordinat titik pusatnya (dalam meter).</div>
+    </div>
+
+    <div class="fx">
+      $$d_{14} = |5-5| + |15-5| = \textbf{10 m} \qquad
+        d_{16} = |5-25| + |15-5| = 20 + 10 = \textbf{30 m}$$
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption><strong>Matriks jarak rectilinear antarlokasi (meter).</strong> Simetris, dengan diagonal nol.</caption>
+        <thead><tr><th>Lokasi</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td class="num">0</td><td class="num">10</td><td class="num">20</td><td class="num">10</td><td class="num">20</td><td class="num bad">30</td></tr>
+          <tr><th>2</th><td class="num">10</td><td class="num">0</td><td class="num">10</td><td class="num">20</td><td class="num">10</td><td class="num">20</td></tr>
+          <tr><th>3</th><td class="num">20</td><td class="num">10</td><td class="num">0</td><td class="num bad">30</td><td class="num">20</td><td class="num">10</td></tr>
+          <tr><th>4</th><td class="num">10</td><td class="num">20</td><td class="num bad">30</td><td class="num">0</td><td class="num">10</td><td class="num">20</td></tr>
+          <tr><th>5</th><td class="num">20</td><td class="num">10</td><td class="num">20</td><td class="num">10</td><td class="num">0</td><td class="num">10</td></tr>
+          <tr><th>6</th><td class="num bad">30</td><td class="num">20</td><td class="num">10</td><td class="num">20</td><td class="num">10</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Satu pengamatan yang langsung mengarahkan jawaban</div>
+      <p style="margin-bottom:0">
+        Pasangan terjauh hanyalah dua: <strong>(1, 6)</strong> dan <strong>(3, 4)</strong> —
+        keduanya berjarak 30 m, yaitu sudut-sudut yang bersilangan. Maka aturan praktisnya:
+        <strong>jangan pernah menaruh dua stasiun dengan aliran besar pada pasangan sudut itu.</strong>
+        Pada solusi awal nanti, A dan F (aliran 20, terbesar di seluruh tabel!) justru ditaruh
+        di lokasi 1 dan 6 — itulah yang membuat solusi awal begitu buruk.
+      </p>
+    </div>
+
+    <h3 id="s3-2020o-jawaban-d">Jawaban (d) — Contoh solusi dan total biayanya</h3>
+
+    <p>
+      Ambil solusi paling sederhana: tempatkan sesuai urutan abjad —
+      <strong>A→1, B→2, C→3, D→4, E→5, F→6</strong>, ditulis ringkas sebagai <code>ABCDEF</code>.
+    </p>
+
+    <div class="fx">
+      $$\text{Total biaya} = \sum_{i}\sum_{j \ne i} f_{ij} \times d_{\pi(i)\,\pi(j)}$$
+      <div class="fx__cap">
+        $f_{ij}$ = volume dari stasiun $i$ ke $j$; $\pi(i)$ = lokasi tempat stasiun $i$ ditaruh.
+        Karena matriks aliran <strong>tidak simetris</strong>, arah $i \to j$ dan $j \to i$
+        dihitung <em>terpisah</em>.
+      </div>
+    </div>
+
+    <details class="solve">
+      <summary>Lihat rincian perhitungan 3.860</summary>
+      <div class="inner">
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Aliran</th><th class="num">$f$</th><th>Lokasi</th><th class="num">$d$</th><th class="num">$f \times d$</th></tr></thead>
+            <tbody>
+              <tr><td>A→B</td><td class="num">5</td><td>1→2</td><td class="num">10</td><td class="num">50</td></tr>
+              <tr><td>A→C</td><td class="num">8</td><td>1→3</td><td class="num">20</td><td class="num">160</td></tr>
+              <tr><td>A→F</td><td class="num">20</td><td>1→6</td><td class="num bad">30</td><td class="num bad">600</td></tr>
+              <tr><td>B→A</td><td class="num">6</td><td>2→1</td><td class="num">10</td><td class="num">60</td></tr>
+              <tr><td>B→E</td><td class="num">15</td><td>2→5</td><td class="num">10</td><td class="num">150</td></tr>
+              <tr><td>B→F</td><td class="num">4</td><td>2→6</td><td class="num">20</td><td class="num">80</td></tr>
+              <tr><td>C→B</td><td class="num">2</td><td>3→2</td><td class="num">10</td><td class="num">20</td></tr>
+              <tr><td>C→D</td><td class="num">18</td><td>3→4</td><td class="num bad">30</td><td class="num bad">540</td></tr>
+              <tr><td>C→E</td><td class="num">13</td><td>3→5</td><td class="num">20</td><td class="num">260</td></tr>
+              <tr><td>D→A</td><td class="num">14</td><td>4→1</td><td class="num">10</td><td class="num">140</td></tr>
+              <tr><td>D→B</td><td class="num">10</td><td>4→2</td><td class="num">20</td><td class="num">200</td></tr>
+              <tr><td>D→C</td><td class="num">17</td><td>4→3</td><td class="num bad">30</td><td class="num bad">510</td></tr>
+              <tr><td>D→E</td><td class="num">9</td><td>4→5</td><td class="num">10</td><td class="num">90</td></tr>
+              <tr><td>E→A</td><td class="num">7</td><td>5→1</td><td class="num">20</td><td class="num">140</td></tr>
+              <tr><td>E→C</td><td class="num">12</td><td>5→3</td><td class="num">20</td><td class="num">240</td></tr>
+              <tr><td>E→D</td><td class="num">19</td><td>5→4</td><td class="num">10</td><td class="num">190</td></tr>
+              <tr><td>F→B</td><td class="num">16</td><td>6→2</td><td class="num">20</td><td class="num">320</td></tr>
+              <tr><td>F→E</td><td class="num">11</td><td>6→5</td><td class="num">10</td><td class="num">110</td></tr>
+              <tr><th colspan="4">TOTAL</th><td class="num"><strong>3.860</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Tiga pasangan tercetak merah menyumbang $600+540+510 = 1.650$, yaitu
+          <strong>43% dari seluruh biaya</strong> — padahal hanya 3 dari 18 aliran.
+          Di sinilah perbaikan harus dicari.
+        </p>
+      </div>
+    </details>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (d)</div>
+      <p style="margin-bottom:0">
+        Solusi <code>ABCDEF</code> (A di lokasi 1, B di 2, …, F di 6) memiliki
+        <strong>total biaya pemindahan = 3.860</strong> ton·meter.
+      </p>
+    </div>
+
+    <h3 id="s3-2020o-jawaban-e">Jawaban (e) — Struktur ketetanggaan</h3>
+
+    <div class="box box--inti">
+      <div class="box__t">Struktur ketetanggaan yang dipilih: <em>pairwise exchange</em> (swap)</div>
+      <p>
+        <strong>Definisi:</strong> dua solusi disebut bertetangga bila yang satu dapat diperoleh
+        dari yang lain dengan <strong>menukar isi tepat dua lokasi</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Kenapa swap cocok di sini:</strong>
+      </p>
+      <ul style="margin-bottom:0">
+        <li><strong>Selalu menghasilkan solusi yang sah.</strong> Hasil penukaran tetap berupa
+          permutasi — tiap stasiun tetap menempati tepat satu lokasi.</li>
+        <li><strong>Ukurannya pas:</strong> ada $\binom{6}{2} = 15$ tetangga. Cukup banyak untuk
+          memberi pilihan, cukup sedikit untuk diperiksa dengan tangan.</li>
+        <li><strong>Perubahannya halus.</strong> Hanya dua stasiun yang berpindah, sehingga
+          biayanya tidak melonjak liar — pencarian bisa menyusuri permukaan secara bertahap.</li>
+      </ul>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        <em>Alternatif lain yang bisa disebut:</em> <strong>3-way exchange</strong> (memutar tiga
+        stasiun sekaligus) atau <strong>insertion</strong> (memindahkan satu stasiun dan menggeser
+        sisanya). Keduanya memberi tetangga lebih banyak tetapi lebih mahal dihitung.
+      </p>
+    </div>
+
+    <p>
+      <strong>Contoh satu tetangga:</strong> dari <code>ABCDEF</code>, tukar isi
+      <strong>lokasi 1 dan lokasi 3</strong> — jadi A pindah ke lokasi 3 dan C pindah ke lokasi 1.
+      Hasilnya <code>CBADEF</code>.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Solusi</th><th class="num">L1</th><th class="num">L2</th><th class="num">L3</th><th class="num">L4</th><th class="num">L5</th><th class="num">L6</th><th class="num">Biaya</th></tr></thead>
+        <tbody>
+          <tr><th>Awal <code>ABCDEF</code></th><td class="num">A</td><td class="num">B</td><td class="num">C</td><td class="num">D</td><td class="num">E</td><td class="num">F</td><td class="num">3.860</td></tr>
+          <tr><th>Tetangga <code>CBADEF</code></th><td class="num opt">C</td><td class="num">B</td><td class="num opt">A</td><td class="num">D</td><td class="num">E</td><td class="num">F</td><td class="num opt">3.040</td></tr>
+        </tbody>
+      </table>
+      <caption>Perbaikan $\Delta = -820$ — hanya dengan satu penukaran. Penyebabnya: aliran C↔D yang besar kini tidak lagi melintasi diagonal terjauh.</caption>
+    </div>
+
+    <details class="solve">
+      <summary>Lihat kelima belas tetangga lengkap dari solusi awal</summary>
+      <div class="inner">
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Penukaran</th><th>Solusi</th><th class="num">Biaya</th><th class="num">$\Delta$</th></tr></thead>
+            <tbody>
+              <tr><td>L1 ↔ L3</td><td><code>CBADEF</code></td><td class="num opt">3.040</td><td class="num opt">−820</td></tr>
+              <tr><td>L4 ↔ L6</td><td><code>ABCFED</code></td><td class="num opt">3.040</td><td class="num opt">−820</td></tr>
+              <tr><td>L3 ↔ L6</td><td><code>ABFDEC</code></td><td class="num">3.070</td><td class="num opt">−790</td></tr>
+              <tr><td>L2 ↔ L4</td><td><code>ADCBEF</code></td><td class="num">3.200</td><td class="num opt">−660</td></tr>
+              <tr><td>L2 ↔ L3</td><td><code>ACBDEF</code></td><td class="num">3.340</td><td class="num opt">−520</td></tr>
+              <tr><td>L1 ↔ L4</td><td><code>DBCAEF</code></td><td class="num">3.610</td><td class="num">−250</td></tr>
+              <tr><td>L1 ↔ L5</td><td><code>EBCDAF</code></td><td class="num">3.680</td><td class="num">−180</td></tr>
+              <tr><td>L2 ↔ L6</td><td><code>AFCDEB</code></td><td class="num">3.680</td><td class="num">−180</td></tr>
+              <tr><td>L5 ↔ L6</td><td><code>ABCDFE</code></td><td class="num">3.710</td><td class="num">−150</td></tr>
+              <tr><td>L3 ↔ L5</td><td><code>ABEDCF</code></td><td class="num">3.720</td><td class="num">−140</td></tr>
+              <tr><td>L2 ↔ L5</td><td><code>AECDBF</code></td><td class="num">3.760</td><td class="num">−100</td></tr>
+              <tr><td>L1 ↔ L6</td><td><code>FBCDEA</code></td><td class="num">3.870</td><td class="num bad">+10</td></tr>
+              <tr><td>L3 ↔ L4</td><td><code>ABDCEF</code></td><td class="num">3.870</td><td class="num bad">+10</td></tr>
+              <tr><td>L1 ↔ L2</td><td><code>BACDEF</code></td><td class="num">3.920</td><td class="num bad">+60</td></tr>
+              <tr><td>L4 ↔ L5</td><td><code>ABCEDF</code></td><td class="num">3.990</td><td class="num bad">+130</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          <strong>11 dari 15 tetangga lebih baik</strong> daripada solusi awal — tanda bahwa
+          solusi awal memang sangat buruk, dan bahwa masih banyak ruang perbaikan.
+        </p>
+      </div>
+    </details>
+
+    <h3 id="s3-2020o-jawaban-f">Jawaban (f) — Lima iterasi Simulated Annealing</h3>
+
+    <div class="box box--rumus">
+      <div class="box__t">Parameter yang ditetapkan</div>
+      <ul style="margin-bottom:0">
+        <li>Solusi awal: <code>ABCDEF</code>, biaya 3.860</li>
+        <li>Suhu awal $T_0 = 400$ &nbsp;(dipilih sebanding dengan besarnya $\Delta$ yang khas, agar
+          langkah memburuk masih mungkin diterima di awal)</li>
+        <li>Faktor pendinginan $\alpha = 0{,}7$, diterapkan setiap iterasi: $T \leftarrow 0{,}7\,T$</li>
+        <li>Ketetanggaan: penukaran dua lokasi (dipilih acak)</li>
+        <li>Berhenti setelah 5 iterasi</li>
+      </ul>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Jalannya SA. Kolom “Acak” adalah bilangan $U(0,1)$ yang dibandingkan dengan $e^{-\Delta/T}$.</caption>
+        <thead>
+          <tr><th class="num">It</th><th class="num">$T$</th><th>Tukar</th><th>Kandidat</th><th class="num">Biaya</th><th class="num">$\Delta$</th><th class="num">$e^{-\Delta/T}$</th><th class="num">Acak</th><th>Keputusan</th><th class="num">Biaya sekarang</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">400,0</td><td>L1 ↔ L2</td><td><code>BACDEF</code></td><td class="num">3.920</td><td class="num bad">+60</td><td class="num">0,8607</td><td class="num">0,62</td><td class="opt">Terima — walau lebih buruk</td><td class="num">3.920</td></tr>
+          <tr><td class="num">2</td><td class="num">280,0</td><td>L3 ↔ L6</td><td><code>BAFDEC</code></td><td class="num opt">3.130</td><td class="num opt">−790</td><td class="num">—</td><td class="num">0,31</td><td class="opt">Terima — lebih baik</td><td class="num">3.130</td></tr>
+          <tr><td class="num">3</td><td class="num">196,0</td><td>L2 ↔ L5</td><td><code>BEFDAC</code></td><td class="num">3.490</td><td class="num bad">+360</td><td class="num">0,1593</td><td class="num">0,88</td><td class="bad">Tolak</td><td class="num">3.130</td></tr>
+          <tr><td class="num">4</td><td class="num">137,2</td><td>L1 ↔ L4</td><td><code>DAFBEC</code></td><td class="num">3.760</td><td class="num bad">+630</td><td class="num">0,0101</td><td class="num">0,45</td><td class="bad">Tolak</td><td class="num">3.130</td></tr>
+          <tr><td class="num">5</td><td class="num">96,0</td><td>L4 ↔ L5</td><td><code>BAFEDC</code></td><td class="num opt">3.020</td><td class="num opt">−110</td><td class="num">—</td><td class="num">0,20</td><td class="opt">Terima — lebih baik</td><td class="num opt">3.020</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Perhatikan apa yang terjadi di iterasi 1 — inilah inti SA</div>
+      <p style="margin-bottom:0">
+        Iterasi 1 <strong>menerima solusi yang lebih buruk</strong> (3.860 → 3.920).
+        Pencarian lokal biasa pasti menolaknya dan akan tetap berada di <code>ABCDEF</code>.
+        Justru dari posisi <code>BACDEF</code> itulah penukaran L3↔L6 membawa biaya turun ke 3.130,
+        lalu L4↔L5 membawanya ke <strong>3.020</strong> — lebih rendah daripada tetangga terbaik
+        solusi awal, yang hanya mencapai 3.040. <strong>Satu langkah mundur, dua langkah maju.</strong>
+      </p>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Perhatikan juga iterasi 3 dan 4 — peran suhu terlihat jelas</div>
+      <p style="margin-bottom:0">
+        Keduanya menawarkan langkah memburuk dan keduanya ditolak, tetapi dengan alasan
+        yang berbeda derajatnya: pada iterasi 3 peluang terimanya masih 15,9%
+        (kebetulan acaknya 0,88, terlalu besar), sedangkan pada iterasi 4 peluangnya tinggal
+        <strong>1,01%</strong> — praktis mustahil. Suhu sudah turun dari 400 ke 137,
+        dan SA mulai berubah dari <em>penjelajah</em> menjadi <em>pemoles</em>.
+      </p>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (f)</div>
+      <p>
+        Setelah 5 iterasi, solusi terbaik yang ditemukan adalah <code>BAFEDC</code>:
+      </p>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th>Lokasi</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th></tr></thead>
+          <tbody><tr><th>Stasiun</th><td class="num">B</td><td class="num">A</td><td class="num">F</td><td class="num">E</td><td class="num">D</td><td class="num">C</td></tr></tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        <strong>Total biaya = 3.020</strong>, turun <strong>21,8%</strong> dari solusi awal 3.860.
+      </p>
+    </div>
+
+    <h3 id="s3-2020o-seberapa-bagus">Seberapa bagus 3.020 itu sebenarnya?</h3>
+
+    <div class="box box--koreksi">
+      <div class="box__t">Diperiksa dengan enumerasi lengkap 720 penempatan</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th></th><th class="num">Biaya</th><th class="num">Peringkat dari 720</th><th class="num">Selisih dari optimum</th></tr></thead>
+          <tbody>
+            <tr><td>Solusi awal <code>ABCDEF</code></td><td class="num bad">3.860</td><td class="num bad">665</td><td class="num bad">+37,9%</td></tr>
+            <tr><td>Rata-rata seluruh penempatan</td><td class="num">3.433</td><td class="num">—</td><td class="num">+22,6%</td></tr>
+            <tr><td>Hasil SA <code>BAFEDC</code></td><td class="num">3.020</td><td class="num">65</td><td class="num">+7,9%</td></tr>
+            <tr><td><strong>Optimum sejati <code>ADCFBE</code></strong></td><td class="num opt"><strong>2.800</strong></td><td class="num opt"><strong>1</strong></td><td class="num opt"><strong>—</strong></td></tr>
+            <tr><td>Penempatan terburuk</td><td class="num bad">4.050</td><td class="num">720</td><td class="num bad">+44,6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        <strong>Optimum sejatinya adalah 2.800</strong> dengan susunan
+        L1=A, L2=D, L3=C, L4=F, L5=B, L6=E (ada tiga susunan berbeda yang sama-sama bernilai 2.800).
+        SA berhenti di 3.020, yaitu <strong>7,9% di atas optimum</strong> — sudah masuk
+        <strong>9% terbaik</strong> dari seluruh kemungkinan, tetapi <em>bukan</em> yang terbaik.
+      </p>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Inilah justru jawaban terbaik untuk ujian</div>
+      <p style="margin-bottom:0">
+        Jangan menutup jawaban dengan “diperoleh solusi optimal”. Tutup dengan:
+      </p>
+      <p style="margin-bottom:0;margin-top:.7rem" class="dl">
+        “Setelah 5 iterasi diperoleh <code>BAFEDC</code> dengan biaya 3.020, yaitu perbaikan 21,8%
+        dari solusi awal. Namun <strong>SA tidak menjamin optimum global</strong>; dengan iterasi
+        yang lebih banyak, pendinginan yang lebih lambat, atau bilangan acak yang berbeda,
+        solusi yang lebih baik masih sangat mungkin ditemukan.”
+      </p>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        Kalimat itu bukan kelemahan jawaban — <strong>itu pemahaman yang sedang diuji.</strong>
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Memakai matriks aliran seolah simetris.</strong> $f_{AB}=5$ tetapi $f_{BA}=6$.
+          Keduanya harus dihitung terpisah — kalau hanya segitiga atas yang dipakai,
+          biayanya meleset jauh.</li>
+        <li><strong>Salah menghitung jarak rectilinear.</strong> Yang dipakai jarak antar
+          <em>titik pusat</em>, bukan antar tepi. $d_{13} = 20$, bukan 10 atau 30.</li>
+        <li><strong>Lupa menurunkan suhu.</strong> Kalau $T$ tetap, SA berubah menjadi
+          pencarian acak yang tidak pernah mengerucut.</li>
+        <li><strong>Menyimpan solusi terakhir, bukan solusi terbaik.</strong> Karena SA boleh
+          melangkah memburuk, solusi di iterasi terakhir belum tentu yang terbaik —
+          selalu catat <em>best-so-far</em> secara terpisah.</li>
+      </ul>
+    </div>
+
+    <hr>
+    <h2 id="uas-2021-opt">UAS 2021</h2>
+
+    <!-- =============================== 2021 S1 =============================== -->
+    <h2 id="2021-soal-1-branch-bound">Soal 1 (2021) — Branch and bound</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        Tentukan solusi optimal masalah program integer berikut dengan menggunakan algoritma
+        <strong>branch and bound</strong>. Uraikan setiap tahap iterasi yang dilakukan.
+      </p>
+      <div class="fx" style="margin:.6rem 0;background:transparent">
+        $$\text{Maximize } Z = 3x_1 + 4x_2$$
+        $$6x_1 + 7x_2 \le 42, \qquad 8x_1 + 6x_2 \le 48, \qquad x_1, x_2 \ge 0, \ x_1, x_2 \in \mathbb{Z}$$
+      </div>
+      <p style="margin-bottom:0"></p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Cari dua bilangan bulat $x_1$ dan $x_2$ yang memenuhi
+      dua pertidaksamaan, dan membuat $3x_1 + 4x_2$ sebesar mungkin.
+      Langkahnya selalu sama: <strong>abaikan dulu syarat bulat</strong>, selesaikan sebagai LP biasa,
+      baru urus pecahannya.
+    </div>
+
+    <h3 id="s1-2021-langkah-1">Langkah 1 — Selesaikan relaksasi LP</h3>
+
+    <p>
+      Buang dulu syarat bilangan bulat. Karena hanya ada dua variabel, cara grafis adalah
+      yang tercepat. Cari dulu titik potong kedua garis kendala:
+    </p>
+
+    <div class="fx">
+      $$\begin{aligned}
+      6x_1 + 7x_2 &= 42 && \times 6 \;\to\; 36x_1 + 42x_2 = 252 \\
+      8x_1 + 6x_2 &= 48 && \times 7 \;\to\; 56x_1 + 42x_2 = 336
+      \end{aligned}$$
+      $$\text{Kurangkan: } -20x_1 = -84 \;\Longrightarrow\; x_1 = \tfrac{21}{5} = 4{,}2
+      \;\Longrightarrow\; x_2 = \tfrac{42 - 25{,}2}{7} = \tfrac{12}{5} = 2{,}4$$
+    </div>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 620 390" role="img" aria-label="Penyelesaian grafis relaksasi LP soal 1 tahun 2021">
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M70 330H550M70 295H550M70 260H550M70 225H550M70 190H550M70 155H550M70 120H550M70 85H550M70 50H550"></path>
+          <path d="M70 50V330M130 50V330M190 50V330M250 50V330M310 50V330M370 50V330M430 50V330M490 50V330M550 50V330"></path>
+        </g>
+        <path d="M70 330 L430 330 L322 246 L70 120 Z" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2" opacity=".85"></path>
+        <g fill="none" stroke-width="2">
+          <path d="M70 120 L490 330" stroke="var(--blue)"></path>
+          <path d="M70 50 L430 330" stroke="var(--violet)"></path>
+        </g>
+        <path d="M70 50V330H550" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <g class="tx-s" fill="var(--ink-3)">
+          <text x="70"  y="348" text-anchor="middle">0</text>
+          <text x="190" y="348" text-anchor="middle">2</text>
+          <text x="310" y="348" text-anchor="middle">4</text>
+          <text x="430" y="348" text-anchor="middle">6</text>
+          <text x="550" y="348" text-anchor="middle">8</text>
+          <text x="58" y="334" text-anchor="end">0</text>
+          <text x="58" y="264" text-anchor="end">2</text>
+          <text x="58" y="194" text-anchor="end">4</text>
+          <text x="58" y="124" text-anchor="end">6</text>
+          <text x="58" y="54"  text-anchor="end">8</text>
+        </g>
+        <text x="310" y="372" class="tx" text-anchor="middle">x₁</text>
+        <text x="20" y="190" class="tx" text-anchor="middle" transform="rotate(-90 20 190)">x₂</text>
+        <g>
+          <circle cx="70"  cy="330" r="5" fill="var(--ink-2)"></circle>
+          <circle cx="430" cy="330" r="5" fill="var(--ink-2)"></circle>
+          <circle cx="322" cy="246" r="5" fill="var(--ink-2)"></circle>
+          <circle cx="70"  cy="120" r="9" fill="var(--green)" stroke="var(--surface)" stroke-width="2.5"></circle>
+        </g>
+        <g class="tx-s">
+          <text x="80"  y="322">(0, 0) → 0</text>
+          <text x="420" y="322" text-anchor="end">(6, 0) → 18</text>
+          <text x="334" y="240">(4,2 ; 2,4) → 22,2</text>
+          <text x="84"  y="114" font-weight="700" fill="var(--green)">(0, 6) → 24 ← optimum, sudah bulat</text>
+        </g>
+        <g class="tx-s">
+          <text x="500" y="316" fill="var(--blue)">6x₁+7x₂=42</text>
+          <text x="400" y="80" fill="var(--violet)">8x₁+6x₂=48</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        Daerah layak dan keempat titik sudutnya. Nilai $Z$ terbesar ada di $(0,6)$ —
+        dan titik itu <b>sudah bilangan bulat</b>.
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Titik sudut</th><th class="num">$Z = 3x_1 + 4x_2$</th><th>Bulat?</th></tr></thead>
+        <tbody>
+          <tr><td>(0 ; 0)</td><td class="num">0</td><td>Ya</td></tr>
+          <tr><td>(6 ; 0)</td><td class="num">18</td><td>Ya</td></tr>
+          <tr><td>(4,2 ; 2,4)</td><td class="num">22,2</td><td class="bad">Tidak</td></tr>
+          <tr><td><strong>(0 ; 6)</strong></td><td class="num opt"><strong>24</strong></td><td class="opt"><strong>Ya</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s1-2021-langkah-2">Langkah 2 — Terapkan aturan branch and bound</h3>
+
+    <div class="box box--inti">
+      <div class="box__t">Aturan pertama B&amp;B: periksa dulu sebelum mencabang</div>
+      <p style="margin-bottom:0">
+        Pada simpul akar, solusi relaksasi LP adalah $(0;6)$ dengan $Z = 24$.
+        <strong>Kedua variabelnya sudah bilangan bulat.</strong> Aturan B&amp;B mengatakan:
+        bila solusi LP sebuah simpul sudah bulat, simpul itu <em>di-fathom</em> (diselesaikan),
+        dan solusinya langsung menjadi calon jawaban. Karena ini simpul akar dan nilainya
+        adalah batas atas bagi seluruh pohon, <strong>pencarian selesai seketika —
+        tidak ada pencabangan sama sekali.</strong>
+      </p>
+    </div>
+
+    <div class="fig">
+      <svg viewBox="0 0 440 150" role="img" aria-label="Pohon branch and bound yang berhenti di simpul akar">
+        <rect class="nd-g" x="120" y="30" width="200" height="66" rx="8"></rect>
+        <text x="220" y="56" class="tx" text-anchor="middle" font-weight="700">P0 · relaksasi LP</text>
+        <text x="220" y="76" class="tx-s" text-anchor="middle">(0 ; 6) · Z = 24 · sudah bulat ★</text>
+        <text x="220" y="122" class="tx-s" text-anchor="middle" fill="var(--green)">fathomed — tidak ada cabang</text>
+      </svg>
+      <div class="fig__cap">Pohon B&amp;B untuk soal ini hanya terdiri dari satu simpul.</div>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$x_1 = 0, \qquad x_2 = 6, \qquad Z^* = \textbf{24}$$
+      </div>
+      <p style="margin-bottom:0">
+        Pemeriksaan kelayakan: $6(0)+7(6) = 42 \le 42$ ✓ (mengikat);
+        $8(0)+6(6) = 36 \le 48$ ✓ (longgar, sisa 12).
+        Hanya kendala pertama yang mengikat.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Jangan panik kalau tidak ada yang perlu dicabangkan</div>
+      <p style="margin-bottom:0">
+        Soal ini meminta “uraikan setiap tahap iterasi”, sehingga banyak mahasiswa merasa
+        <em>harus</em> membuat pohon bercabang-cabang dan akhirnya memaksakan pencabangan yang
+        tidak perlu. Yang benar: tuliskan secara tegas bahwa <strong>solusi relaksasi LP
+        ternyata sudah bulat, sehingga simpul akar langsung di-fathom dan algoritma berhenti
+        pada iterasi pertama.</strong> Menyadari hal ini justru menunjukkan Anda paham
+        kapan B&amp;B berhenti — bukan sekadar hafal prosedurnya.
+      </p>
+    </div>
+
+    <details class="solve">
+      <summary>Latihan tambahan: bagaimana kalau fungsi tujuannya diubah?</summary>
+      <div class="inner">
+        <p>
+          Andaikan fungsi tujuannya menjadi $Z = 5x_1 + 4x_2$ (koefisien $x_1$ dinaikkan).
+          Nilai di tiap titik sudut berubah:
+        </p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Titik sudut</th><th class="num">$Z = 5x_1+4x_2$</th></tr></thead>
+            <tbody>
+              <tr><td>(0 ; 0)</td><td class="num">0</td></tr>
+              <tr><td>(6 ; 0)</td><td class="num">30</td></tr>
+              <tr><td><strong>(4,2 ; 2,4)</strong></td><td class="num opt"><strong>30,6</strong> ← pecahan!</td></tr>
+              <tr><td>(0 ; 6)</td><td class="num">24</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Sekarang barulah B&amp;B bekerja sungguhan:</p>
+        <ol class="steps">
+          <li><strong>P0:</strong> $(4{,}2 ; 2{,}4)$, $Z = 30{,}6$. Cabangkan pada $x_1$.</li>
+          <li><strong>P1 ($x_1 \le 4$):</strong> $x_2 \le \min\big(\tfrac{42-24}{7}, \tfrac{48-32}{6}\big)
+            = \min(2{,}571;\ 2{,}667) = 2{,}571$. $Z = 20 + 10{,}29 = 30{,}29$. Masih pecahan.</li>
+          <li><strong>P2 ($x_1 \ge 5$):</strong> $x_2 \le \min\big(\tfrac{12}{7}, \tfrac{8}{6}\big) = 1{,}333$.
+            $Z = 25 + 5{,}33 = 30{,}33$. Masih pecahan.</li>
+          <li><strong>P2a ($x_1 \ge 5$, $x_2 \le 1$):</strong> $x_1 \le \min\big(\tfrac{35}{6},\tfrac{42}{8}\big) = 5{,}25$
+            → $Z = 26{,}25$; cabangkan lagi → $(5;1)$ dengan $Z = \textbf{29}$ <strong>bulat</strong>.</li>
+          <li><strong>P1a ($x_1 \le 4$, $x_2 \le 2$):</strong> $x_1 \le \min\big(\tfrac{28}{6},\tfrac{36}{8}\big) = 4$
+            → $(4;2)$ dengan $Z = \textbf{28}$ bulat. Kalah dari 29.</li>
+          <li>Cabang lain batas atasnya di bawah 29 → dipangkas.</li>
+        </ol>
+        <p style="margin-bottom:0">
+          Optimum bulatnya $(5;1)$ dengan $Z = 29$ — <strong>bukan</strong> hasil pembulatan dari
+          $(4{,}2 ; 2{,}4)$, yang akan memberi $(4;2)$ dengan $Z = 28$. Inilah contoh nyata
+          mengapa pembulatan tidak bisa dipercaya.
+        </p>
+      </div>
+    </details>
+
+    <hr>
+
+    <!-- =============================== 2021 S2a =============================== -->
+    <h2 id="2021-soal-2a-transportasi">Soal 2a (2021) — Masalah transportasi dan multiplier</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        Pada suatu permasalahan transportasi dengan <strong>3 sumber dan 3 tujuan</strong>,
+        $x_{ij}$ adalah jumlah pengiriman dari sumber $i$ ke tujuan $j$, dan $c_{ij}$ adalah
+        ongkos per unit. Ketersediaan pasokan sumber 1, 2, 3 adalah <strong>15, 30, 85</strong>
+        unit; permintaan tujuan 1, 2, 3 adalah <strong>20, 30, 80</strong> unit.
+        Asumsikan solusi <em>northwest-corner</em> optimal dengan multiplier sumber
+        $u_1 = -2$, $u_2 = 3$, $u_3 = 5$, dan multiplier tujuan
+        $v_1 = 2$, $v_2 = 5$, $v_3 = 10$.
+      </p>
+      <p style="margin-bottom:0">
+        (a) Berapakah total ongkos pada solusi tersebut?
+        <em>(Hint: multiplier $u$ dan $v$ adalah variabel pada permasalahan dual)</em><br>
+        (b) Berapakah ongkos transportasi terkecil dari sumber 2 ke tujuan 3 yang masih
+        mempertahankan keoptimalan solusi tersebut?
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Soal ini aneh: <strong>tabel ongkosnya tidak diberikan</strong>.
+      Yang diberikan hanya angka $u$ dan $v$. Kuncinya: dari $u$ dan $v$ itu kita bisa
+      <em>merekonstruksi</em> ongkos di sel-sel yang terpakai. Jadi tugasnya adalah
+      (a) membangun kembali ongkos lalu menjumlahkan, dan (b) menentukan sampai berapa murah
+      sebuah sel yang <em>tidak</em> terpakai boleh menjadi, tanpa membuat solusi berubah.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi harga bayangan di pelabuhan.</b> Bayangkan $u_i$ sebagai “nilai barang saat
+      masih di gudang $i$”, dan $v_j$ sebagai “nilai barang setelah sampai di kota $j$”.
+      Untuk jalur yang benar-benar dipakai, selisih nilai itu <strong>pas sama dengan
+      ongkos angkutnya</strong> — tidak ada untung, tidak ada rugi. Untuk jalur yang
+      <em>tidak</em> dipakai, ongkosnya pasti <strong>lebih mahal</strong> daripada selisih nilai
+      itu; kalau tidak, jalur itu pasti sudah dipakai.
+    </div>
+
+    <h3 id="s2a-2021-langkah-1">Langkah 1 — Bangun kembali alokasi northwest corner</h3>
+
+    <p>
+      Metode <em>northwest corner</em> mengisi tabel mulai dari pojok kiri-atas, mengambil
+      sebanyak mungkin, lalu bergeser ke kanan (jika permintaan masih kurang) atau ke bawah
+      (jika pasokan sudah habis).
+    </p>
+
+    <ol class="steps">
+      <li><strong>Sel (1,1):</strong> $\min(15, 20) = 15$. Pasokan 1 habis → turun.
+        Sisa permintaan tujuan 1: $20-15 = 5$.</li>
+      <li><strong>Sel (2,1):</strong> $\min(30, 5) = 5$. Permintaan 1 terpenuhi → geser kanan.
+        Sisa pasokan 2: $30-5 = 25$.</li>
+      <li><strong>Sel (2,2):</strong> $\min(25, 30) = 25$. Pasokan 2 habis → turun.
+        Sisa permintaan tujuan 2: $30-25 = 5$.</li>
+      <li><strong>Sel (3,2):</strong> $\min(85, 5) = 5$. Permintaan 2 terpenuhi → geser kanan.
+        Sisa pasokan 3: $85-5 = 80$.</li>
+      <li><strong>Sel (3,3):</strong> $\min(80, 80) = 80$. Semua habis — selesai.</li>
+    </ol>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Alokasi northwest corner. Sel berwarna = sel basis.</caption>
+        <thead><tr><th></th><th class="num">Tujuan 1</th><th class="num">Tujuan 2</th><th class="num">Tujuan 3</th><th class="num">Pasokan</th></tr></thead>
+        <tbody>
+          <tr><th>Sumber 1</th><td class="num opt"><strong>15</strong></td><td class="num">—</td><td class="num">—</td><td class="num">15</td></tr>
+          <tr><th>Sumber 2</th><td class="num opt"><strong>5</strong></td><td class="num opt"><strong>25</strong></td><td class="num">—</td><td class="num">30</td></tr>
+          <tr><th>Sumber 3</th><td class="num">—</td><td class="num opt"><strong>5</strong></td><td class="num opt"><strong>80</strong></td><td class="num">85</td></tr>
+          <tr><th>Permintaan</th><td class="num">20</td><td class="num">30</td><td class="num">80</td><td class="num">130</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Periksa dulu: apakah jumlah sel basisnya benar?</div>
+      <p style="margin-bottom:0">
+        Sebuah solusi basis pada masalah transportasi harus punya tepat
+        $m + n - 1 = 3 + 3 - 1 = \textbf{5}$ sel terisi. Di sini ada 5 sel —
+        yaitu (1,1), (2,1), (2,2), (3,2), (3,3). ✓
+        Kalau jumlahnya kurang dari 5, solusinya <em>degenerate</em> dan perlu sel semu
+        bernilai nol. Juga periksa keseimbangan: total pasokan
+        $15+30+85 = 130$ = total permintaan $20+30+80 = 130$ ✓.
+      </p>
+    </div>
+
+    <h3 id="s2a-2021-jawaban-a">Jawaban (a) — Total ongkos</h3>
+
+    <div class="box box--rumus">
+      <div class="box__t">Kunci yang membuka soal ini</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent;border-left-color:var(--blue)">
+        $$\boxed{c_{ij} = u_i + v_j \quad \text{untuk setiap sel \textbf{basis}}}$$
+      </div>
+      <p style="margin-bottom:0" class="tx-s">
+        Inilah syarat <em>complementary slackness</em>: pada jalur yang dipakai, ongkos persis
+        sama dengan selisih nilai dual. Dari sini seluruh ongkos sel basis dapat direkonstruksi.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Sel basis</th><th class="num">$u_i$</th><th class="num">$v_j$</th><th class="num">$c_{ij} = u_i + v_j$</th><th class="num">$x_{ij}$</th><th class="num">$c_{ij} \times x_{ij}$</th></tr></thead>
+        <tbody>
+          <tr><td>(1, 1)</td><td class="num">−2</td><td class="num">2</td><td class="num">0</td><td class="num">15</td><td class="num">0</td></tr>
+          <tr><td>(2, 1)</td><td class="num">3</td><td class="num">2</td><td class="num">5</td><td class="num">5</td><td class="num">25</td></tr>
+          <tr><td>(2, 2)</td><td class="num">3</td><td class="num">5</td><td class="num">8</td><td class="num">25</td><td class="num">200</td></tr>
+          <tr><td>(3, 2)</td><td class="num">5</td><td class="num">5</td><td class="num">10</td><td class="num">5</td><td class="num">50</td></tr>
+          <tr><td>(3, 3)</td><td class="num">5</td><td class="num">10</td><td class="num">15</td><td class="num">80</td><td class="num">1.200</td></tr>
+          <tr><th colspan="5">TOTAL</th><td class="num opt"><strong>1.475</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="solve">
+      <summary>Cara kedua: lewat teori dualitas (lebih cepat, dan menjelaskan <em>hint</em> di soal)</summary>
+      <div class="inner">
+        <p>
+          Teorema dualitas kuat menyatakan: pada solusi optimal, nilai fungsi tujuan primal
+          sama dengan nilai fungsi tujuan dual. Fungsi tujuan dual masalah transportasi adalah
+        </p>
+        <div class="fx">
+          $$Z = \sum_i u_i \cdot s_i + \sum_j v_j \cdot d_j$$
+          <div class="fx__cap">dengan $s_i$ = pasokan sumber $i$ dan $d_j$ = permintaan tujuan $j$.</div>
+        </div>
+        <div class="fx">
+          $$\begin{aligned}
+          Z &= \big[(-2)(15) + (3)(30) + (5)(85)\big] + \big[(2)(20) + (5)(30) + (10)(80)\big] \\
+            &= \big[-30 + 90 + 425\big] + \big[40 + 150 + 800\big] \\
+            &= 485 + 990 = \textbf{1.475} \;✓
+          \end{aligned}$$
+        </div>
+        <p style="margin-bottom:0">
+          Hasilnya sama persis — dan inilah maksud <em>hint</em> pada soal.
+          Cara ini tidak memerlukan tabel alokasi sama sekali, jadi jauh lebih cepat di ujian.
+          Tetapi tetap tuliskan cara pertama juga sebagai pemeriksaan silang.
+        </p>
+      </div>
+    </details>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (a)</div>
+      <p style="margin-bottom:0">
+        <strong>Total ongkos = 1.475</strong> satuan. Diperoleh dengan dua cara yang saling
+        memeriksa: menjumlahkan $c_{ij}x_{ij}$ pada kelima sel basis, dan menghitung
+        $\sum u_i s_i + \sum v_j d_j$ dari sisi dual.
+      </p>
+    </div>
+
+    <h3 id="s2a-2021-jawaban-b">Jawaban (b) — Batas bawah ongkos $c_{23}$</h3>
+
+    <div class="box box--rumus">
+      <div class="box__t">Syarat keoptimalan untuk sel non-basis</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent;border-left-color:var(--blue)">
+        $$\bar c_{ij} = c_{ij} - (u_i + v_j) \ \ge\ 0 \quad \text{untuk setiap sel \textbf{non-basis}}$$
+      </div>
+      <p style="margin-bottom:0" class="tx-s">
+        $\bar c_{ij}$ adalah <em>reduced cost</em>: berapa besar total ongkos akan naik bila
+        satu unit dipaksa lewat sel itu. Selama ia tidak negatif, memakai sel itu tidak
+        menguntungkan — jadi solusi sekarang tetap optimal.
+      </p>
+    </div>
+
+    <p>
+      Sel (2,3) adalah sel <strong>non-basis</strong> — lihat tabel alokasi, sel itu kosong.
+      Maka syaratnya:
+    </p>
+
+    <div class="fx">
+      $$c_{23} - (u_2 + v_3) \ge 0 \;\Longrightarrow\; c_{23} \ge u_2 + v_3 = 3 + 10 = \boxed{13}$$
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (b)</div>
+      <p style="margin-bottom:0">
+        Ongkos terkecil dari sumber 2 ke tujuan 3 yang masih mempertahankan keoptimalan adalah
+        <strong>$c_{23} = 13$</strong>. Pada nilai tepat 13, $\bar c_{23} = 0$ dan terdapat
+        <strong>solusi optimal alternatif</strong> (total ongkos tetap 1.475, tetapi ada pola
+        pengiriman lain yang sama murahnya). Kalau $c_{23}$ turun di bawah 13, solusi sekarang
+        <strong>tidak lagi optimal</strong> dan iterasi perbaikan harus dijalankan.
+      </p>
+    </div>
+
+    <div class="box box--koreksi">
+      <div class="box__t">⚠ Koreksi terhadap jawaban yang beredar</div>
+      <p>
+        Beberapa kunci yang beredar menjawab <strong>$c_{23} \ge 8$</strong>. Angka 8 berasal
+        dari $u_2 + v_2 = 3 + 5$ — yaitu memakai multiplier <strong>tujuan 2</strong>,
+        padahal sel yang ditanyakan adalah sumber 2 ke <strong>tujuan 3</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        Yang benar memakai $v_3 = 10$, sehingga $c_{23} \ge 3 + 10 = \textbf{13}$.
+        <strong>Cara cepat menghindari kesalahan ini:</strong> tulis indeksnya dulu —
+        “sel (2,3) → $u_2 + v_3$” — baru masukkan angkanya.
+        Angka kedua pada nama sel selalu menunjuk ke $v$.
+      </p>
+    </div>
+
+    <details class="solve">
+      <summary>Bonus: berapa batas bawah untuk ketiga sel non-basis lainnya?</summary>
+      <div class="inner">
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Sel non-basis</th><th class="num">$u_i$</th><th class="num">$v_j$</th><th class="num">Syarat</th></tr></thead>
+            <tbody>
+              <tr><td>(1, 2)</td><td class="num">−2</td><td class="num">5</td><td class="num">$c_{12} \ge 3$</td></tr>
+              <tr><td>(1, 3)</td><td class="num">−2</td><td class="num">10</td><td class="num">$c_{13} \ge 8$</td></tr>
+              <tr><td>(2, 3)</td><td class="num">3</td><td class="num">10</td><td class="num opt">$c_{23} \ge 13$</td></tr>
+              <tr><td>(3, 1)</td><td class="num">5</td><td class="num">2</td><td class="num">$c_{31} \ge 7$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Menariknya, angka 8 yang muncul di kunci yang beredar memang ada dalam tabel ini —
+          tetapi untuk sel <strong>(1,3)</strong>, bukan (2,3).
+        </p>
+      </div>
+    </details>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Mencari tabel ongkos yang tidak ada.</strong> Ongkos memang tidak diberikan;
+          ia harus direkonstruksi dari $u$ dan $v$.</li>
+        <li><strong>Tertukar indeks $u$ dan $v$.</strong> Sumber → $u$, tujuan → $v$.
+          Selalu tulis nama selnya lebih dulu.</li>
+        <li><strong>Memakai rumus sel basis pada sel non-basis.</strong>
+          Sel basis: $c_{ij} = u_i + v_j$ (persamaan). Sel non-basis: $c_{ij} \ge u_i + v_j$
+          (pertidaksamaan).</li>
+        <li><strong>Lupa memeriksa keseimbangan dan jumlah sel basis.</strong>
+          Dua pemeriksaan singkat yang sering bernilai poin tersendiri.</li>
+      </ul>
+    </div>
+
+    <hr>
+    <!-- =============================== 2021 S2b =============================== -->
+    <h2 id="2021-soal-2b-dijkstra">Soal 2b (2021) — Jaringan kabel internet dengan Dijkstra</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        Gambar jaringan kabel internet dari <strong>server 1 hingga server 7</strong>.
+        Angka pada busur menunjukkan <strong>probabilitas kabel beroperasi tanpa kerusakan</strong>.
+        Tentukan rute komunikasi dari server 1 ke server 7 yang <strong>memaksimalkan probabilitas
+        keberhasilan transmisi</strong> dengan menggunakan <strong>algoritma Dijkstra</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        <em>Hint:</em> Probabilitas keberhasilan transmisi adalah <strong>perkalian</strong>
+        probabilitas tiap kabel yang dilalui. Untuk bisa menggunakan Dijkstra, perkalian
+        probabilitas perlu diubah menjadi <strong>penjumlahan nilai logaritma</strong>.
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Data dikirim dari server 1 ke server 7 lewat
+      beberapa kabel berantai. Tiap kabel punya peluang tidak rusak. Supaya data sampai,
+      <em>semua</em> kabel di jalur itu harus selamat — jadi peluangnya dikalikan.
+      Pertanyaannya: jalur mana yang peluang sampainya paling besar?
+    </div>
+
+    <h3 id="s2b-2021-kenapa-logaritma">Kenapa harus pakai logaritma?</h3>
+
+    <div class="box box--awas">
+      <div class="box__t">Masalahnya: Dijkstra tidak bisa mengalikan</div>
+      <p style="margin-bottom:0">
+        Dijkstra dirancang untuk mencari jalur dengan <strong>jumlah</strong> bobot terkecil.
+        Ia menjumlahkan, bukan mengalikan. Padahal peluang keberhasilan adalah
+        <em>hasil kali</em> peluang tiap kabel, dan kita ingin yang <em>terbesar</em>.
+        Dua-duanya bertolak belakang dengan cara kerja Dijkstra.
+      </p>
+    </div>
+
+    <div class="analogi">
+      <b>Analogi mistar hitung.</b> Sebelum ada kalkulator, orang mengalikan dua bilangan besar
+      dengan cara <em>menjumlahkan logaritmanya</em>, lalu mengembalikannya lewat antilog.
+      Logaritma mengubah perkalian menjadi penjumlahan — dan itulah persis yang kita butuhkan
+      agar Dijkstra bisa dipakai.
+    </div>
+
+    <div class="fx">
+      $$\text{Maksimumkan } \prod_{\text{busur}} p
+      \;\Longleftrightarrow\;
+      \text{Maksimumkan } \log\!\Big(\prod p\Big) = \sum \log p
+      \;\Longleftrightarrow\;
+      \text{Minimumkan } \sum \big(-\log p\big)$$
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Tiga langkah perubahannya, satu per satu</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Dari kali menjadi tambah.</strong> $\log(a \times b) = \log a + \log b$.
+          Perkalian peluang berubah menjadi penjumlahan logaritma. ✓ Dijkstra bisa bekerja.</li>
+        <li><strong>Dari maksimum menjadi minimum.</strong> Logaritma adalah fungsi naik,
+          jadi memaksimumkan $\prod p$ sama saja dengan memaksimumkan $\sum \log p$.
+          Dikalikan $-1$, ia berubah menjadi masalah minimisasi. ✓ Dijkstra mencari yang terkecil.</li>
+        <li><strong>Dari negatif menjadi positif.</strong> Karena $0 &lt; p \le 1$, nilai
+          $\log p$ selalu $\le 0$, sehingga $-\log p \ge 0$. ✓ Dijkstra memang
+          <em>mensyaratkan</em> bobot tak-negatif.</li>
+      </ol>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        Ketiga sifat itu cocok sekaligus — itulah sebabnya trik ini bukan kebetulan,
+        melainkan cara baku.
+      </p>
+    </div>
+
+    <h3 id="s2b-2021-bobot">Langkah 1 — Ubah setiap peluang menjadi bobot</h3>
+
+    <div class="fx">
+      $$w = -\log_{10} p$$
+      <div class="fx__cap">
+        Basis logaritmanya bebas (10, $e$, atau 2) — yang penting konsisten,
+        karena urutan jalur terbaiknya tidak berubah. Di sini dipakai basis 10 agar
+        pengembaliannya mudah: $p = 10^{-w}$.
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Bobot tiap busur. Perhatikan: kabel yang <strong>andal</strong> ($p$ besar) menghasilkan bobot <strong>kecil</strong> — persis seperti “jarak dekat”.</caption>
+        <thead><tr><th>Busur</th><th class="num">$p$</th><th class="num">$w = -\log_{10}p$</th><th>Busur</th><th class="num">$p$</th><th class="num">$w = -\log_{10}p$</th></tr></thead>
+        <tbody>
+          <tr><td>1 → 2</td><td class="num">0,79</td><td class="num">0,1024</td><td>3 → 6</td><td class="num opt">0,95</td><td class="num opt">0,0223</td></tr>
+          <tr><td>1 → 3</td><td class="num bad">0,30</td><td class="num bad">0,5229</td><td>4 → 5</td><td class="num">0,71</td><td class="num">0,1487</td></tr>
+          <tr><td>1 → 4</td><td class="num">0,65</td><td class="num">0,1871</td><td>4 → 6</td><td class="num">0,60</td><td class="num">0,2218</td></tr>
+          <tr><td>2 → 4</td><td class="num">0,89</td><td class="num">0,0506</td><td>5 → 6</td><td class="num">0,50</td><td class="num">0,3010</td></tr>
+          <tr><td>2 → 5</td><td class="num">0,50</td><td class="num">0,3010</td><td>5 → 7</td><td class="num">0,79</td><td class="num">0,1024</td></tr>
+          <tr><td>3 → 4</td><td class="num">0,85</td><td class="num">0,0706</td><td>6 → 7</td><td class="num">0,89</td><td class="num">0,0506</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 700 330" role="img" aria-label="Jaringan kabel internet dari server 1 ke server 7">
+        <defs>
+          <marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <!-- busur biasa -->
+        <g color="var(--ink-3)">
+          <path class="ln" marker-end="url(#ah8)" d="M80.2 173.0 L179.8 237.0"></path>
+          <path class="ln" marker-end="url(#ah8)" d="M84 160 L316 160"></path>
+          <path class="ln" marker-end="url(#ah8)" d="M224 70 L456 70"></path>
+          <path class="ln" marker-end="url(#ah8)" d="M220.2 237.0 L319.8 173.0"></path>
+          <path class="ln" marker-end="url(#ah8)" d="M224 250 L456 250"></path>
+          <path class="ln" marker-end="url(#ah8)" d="M360.2 173.0 L459.8 237.0"></path>
+          <path class="ln" marker-end="url(#ah8)" d="M480 94 L480 226"></path>
+          <path class="ln" marker-end="url(#ah8)" d="M500.2 237.0 L599.8 173.0"></path>
+        </g>
+        <!-- busur pada rute optimal -->
+        <g color="var(--green)">
+          <path class="ln-g" marker-end="url(#ah8)" d="M80.2 147.0 L179.8 83.0" stroke-width="3"></path>
+          <path class="ln-g" marker-end="url(#ah8)" d="M220.2 83.0 L319.8 147.0" stroke-width="3"></path>
+          <path class="ln-g" marker-end="url(#ah8)" d="M360.2 147.0 L459.8 83.0" stroke-width="3"></path>
+          <path class="ln-g" marker-end="url(#ah8)" d="M500.2 83.0 L599.8 147.0" stroke-width="3"></path>
+        </g>
+        <!-- label peluang -->
+        <g class="tx-s" text-anchor="middle">
+          <text x="120" y="100" fill="var(--green)" font-weight="700">0,79</text>
+          <text x="122" y="222">0,30</text>
+          <text x="200" y="150">0,65</text>
+          <text x="284" y="100" fill="var(--green)" font-weight="700">0,89</text>
+          <text x="340" y="60">0,50</text>
+          <text x="282" y="222">0,85</text>
+          <text x="340" y="240">0,95</text>
+          <text x="398" y="100" fill="var(--green)" font-weight="700">0,71</text>
+          <text x="404" y="222">0,60</text>
+          <text x="498" y="166" text-anchor="start">0,50</text>
+          <text x="566" y="100" fill="var(--green)" font-weight="700">0,79</text>
+          <text x="562" y="222">0,89</text>
+        </g>
+        <!-- simpul -->
+        <g>
+          <circle cx="60"  cy="160" r="22" fill="var(--blue-soft)"  stroke="var(--blue)"  stroke-width="2.4"></circle>
+          <circle cx="200" cy="70"  r="22" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2.4"></circle>
+          <circle cx="200" cy="250" r="22" fill="var(--surface-2)"  stroke="var(--line-strong)" stroke-width="1.8"></circle>
+          <circle cx="340" cy="160" r="22" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2.4"></circle>
+          <circle cx="480" cy="70"  r="22" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2.4"></circle>
+          <circle cx="480" cy="250" r="22" fill="var(--surface-2)"  stroke="var(--line-strong)" stroke-width="1.8"></circle>
+          <circle cx="620" cy="160" r="22" fill="var(--rose-soft)"  stroke="var(--rose)"  stroke-width="2.4"></circle>
+        </g>
+        <g class="tx" text-anchor="middle" font-weight="700" font-size="16">
+          <text x="60"  y="166">1</text><text x="200" y="76">2</text><text x="200" y="256">3</text>
+          <text x="340" y="166">4</text><text x="480" y="76">5</text><text x="480" y="256">6</text>
+          <text x="620" y="166">7</text>
+        </g>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="middle">
+          <text x="60" y="200">asal</text>
+          <text x="620" y="200">tujuan</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        Jaringan berarah dengan peluang tiap kabel. Jalur hijau tebal adalah rute optimal
+        <b>1 → 2 → 4 → 5 → 7</b>. Perhatikan bahwa semua busur mengalir dari nomor kecil ke
+        nomor besar — <b>tidak ada busur 4 → 3</b>, yang ada hanya 3 → 4.
+      </div>
+    </div>
+
+    <h3 id="s2b-2021-dijkstra">Langkah 2 — Jalankan Dijkstra</h3>
+
+    <div class="box box--inti">
+      <div class="box__t">Cara kerja Dijkstra, dalam tiga kalimat</div>
+      <ol style="margin-bottom:0">
+        <li>Beri setiap simpul label sementara $\infty$, kecuali simpul asal yang diberi 0.</li>
+        <li>Dari semua simpul yang labelnya masih sementara, ambil yang <strong>terkecil</strong>
+          dan jadikan <strong>permanen</strong> — nilainya sudah pasti tidak bisa lebih kecil lagi.</li>
+        <li>Perbarui tetangga simpul itu bila lewat dia jadi lebih murah, lalu ulangi dari langkah 2.</li>
+      </ol>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Jalannya algoritma. Setiap baris = satu simpul yang dipermanenkan, diambil karena labelnya terkecil saat itu.</caption>
+        <thead>
+          <tr><th>Iterasi</th><th>Dipermanenkan</th><th class="num">$d(i)$</th><th>Dari</th><th>Pembaruan tetangga</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td><strong>1</strong></td><td class="num">0,0000</td><td>—</td>
+              <td class="tx-s">$d(2)\!=\!0{,}1024$ · $d(3)\!=\!0{,}5229$ · $d(4)\!=\!0{,}1871$</td></tr>
+          <tr><td>1</td><td><strong>2</strong></td><td class="num">0,1024</td><td>1</td>
+              <td class="tx-s">lewat 2: $d(4)\!=\!0{,}1024\!+\!0{,}0506\!=\!\mathbf{0{,}1530}$ (lebih baik dari 0,1871) · $d(5)\!=\!0{,}4034$</td></tr>
+          <tr><td>2</td><td><strong>4</strong></td><td class="num">0,1530</td><td>2</td>
+              <td class="tx-s">lewat 4: $d(5)\!=\!0{,}1530\!+\!0{,}1487\!=\!\mathbf{0{,}3017}$ (lebih baik dari 0,4034) · $d(6)\!=\!\mathbf{0{,}3748}$</td></tr>
+          <tr><td>3</td><td><strong>5</strong></td><td class="num">0,3017</td><td>4</td>
+              <td class="tx-s">lewat 5: $d(6)\!=\!0{,}6027$ (lebih buruk, abaikan) · $d(7)\!=\!0{,}3017\!+\!0{,}1024\!=\!\mathbf{0{,}4041}$</td></tr>
+          <tr><td>4</td><td><strong>6</strong></td><td class="num">0,3748</td><td>4</td>
+              <td class="tx-s">lewat 6: $d(7)\!=\!0{,}3748\!+\!0{,}0506\!=\!0{,}4254$ (lebih buruk dari 0,4041, abaikan)</td></tr>
+          <tr style="background:var(--green-soft)"><td>5</td><td><strong>7</strong></td><td class="num opt"><strong>0,4041</strong></td><td class="opt"><strong>5</strong></td>
+              <td class="tx-s">tujuan tercapai — algoritma berhenti</td></tr>
+          <tr><td>—</td><td>3</td><td class="num">0,5229</td><td>1</td>
+              <td class="tx-s">tidak perlu dilanjutkan karena labelnya sudah melebihi $d(7)$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Dua momen penting di tabel itu</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Iterasi 1 memperbaiki $d(4)$ dari 0,1871 menjadi 0,1530.</strong>
+          Jalur langsung 1→4 ($p = 0{,}65$) ternyata kalah dari jalur memutar 1→2→4
+          ($0{,}79 \times 0{,}89 = 0{,}703$). Inilah inti Dijkstra: jalur terbaik ke sebuah
+          simpul belum tentu jalur langsung.</li>
+        <li><strong>Iterasi 4 menolak jalur lewat simpul 6.</strong> Meskipun kabel 6→7 sangat
+          andal ($p = 0{,}89$), sampai ke simpul 6 itu sendiri sudah terlalu mahal.
+          Yang dinilai selalu <em>total</em>, bukan satu busur.</li>
+      </ul>
+    </div>
+
+    <h3 id="s2b-2021-jawaban">Langkah 3 — Telusuri balik dan kembalikan ke peluang</h3>
+
+    <p>Ikuti kolom “Dari” mundur dari simpul 7:</p>
+
+    <div class="flow">
+      <span class="step">7 <em>dari 5</em></span>
+      <span class="arr">←</span>
+      <span class="step">5 <em>dari 4</em></span>
+      <span class="arr">←</span>
+      <span class="step">4 <em>dari 2</em></span>
+      <span class="arr">←</span>
+      <span class="step">2 <em>dari 1</em></span>
+      <span class="arr">←</span>
+      <span class="step hi">1 (asal)</span>
+    </div>
+
+    <div class="fx">
+      $$p = 10^{-d(7)} = 10^{-0,4041} = \textbf{0,3944}$$
+    </div>
+
+    <p>Periksa silang dengan mengalikan langsung peluang tiap kabel:</p>
+
+    <div class="fx">
+      $$0{,}79 \times 0{,}89 \times 0{,}71 \times 0{,}79 = 0{,}3944 \;✓$$
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban</div>
+      <p>
+        <strong>Rute komunikasi terbaik: server 1 → 2 → 4 → 5 → 7</strong>
+      </p>
+      <ul style="margin-bottom:0">
+        <li>Total bobot $-\log_{10}$ = <strong>0,4041</strong></li>
+        <li><strong>Peluang keberhasilan transmisi = 0,3944</strong> (sekitar 39,4%)</li>
+        <li>Melewati 4 kabel: 1→2 (0,79), 2→4 (0,89), 4→5 (0,71), 5→7 (0,79)</li>
+      </ul>
+    </div>
+
+    <details class="solve">
+      <summary>Bukti lengkap: ke-12 lintasan yang mungkin dari 1 ke 7</summary>
+      <div class="inner">
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Peringkat</th><th>Lintasan</th><th class="num">Peluang</th><th class="num">$-\log_{10}$</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td><strong>1-2-4-5-7</strong></td><td class="num opt"><strong>0,3944</strong></td><td class="num">0,4041</td></tr>
+              <tr><td>2</td><td>1-2-4-6-7</td><td class="num">0,3755</td><td class="num">0,4254</td></tr>
+              <tr><td>3</td><td>1-4-5-7</td><td class="num">0,3646</td><td class="num">0,4382</td></tr>
+              <tr><td>4</td><td>1-4-6-7</td><td class="num">0,3471</td><td class="num">0,4595</td></tr>
+              <tr><td>5</td><td>1-2-5-7</td><td class="num">0,3121</td><td class="num">0,5058</td></tr>
+              <tr><td>6</td><td>1-3-6-7</td><td class="num">0,2536</td><td class="num">0,5958</td></tr>
+              <tr><td>7</td><td>1-2-4-5-6-7</td><td class="num">0,2221</td><td class="num">0,6534</td></tr>
+              <tr><td>8</td><td>1-4-5-6-7</td><td class="num">0,2054</td><td class="num">0,6875</td></tr>
+              <tr><td>9</td><td>1-2-5-6-7</td><td class="num">0,1758</td><td class="num">0,7550</td></tr>
+              <tr><td>10</td><td>1-3-4-5-7</td><td class="num">0,1430</td><td class="num">0,8446</td></tr>
+              <tr><td>11</td><td>1-3-4-6-7</td><td class="num">0,1362</td><td class="num">0,8659</td></tr>
+              <tr><td>12</td><td>1-3-4-5-6-7</td><td class="num bad">0,0806</td><td class="num">1,0938</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Dijkstra menemukan peringkat 1 — dan karena Dijkstra adalah metode <strong>eksak</strong>,
+          ini memang <em>dijamin</em> optimum, bukan kebetulan seperti pada GA dan SA.
+          Perhatikan juga bahwa makin banyak kabel dilalui, umumnya makin kecil peluangnya:
+          setiap kabel tambahan mengalikan dengan angka di bawah 1.
+        </p>
+      </div>
+    </details>
+
+    <div class="box box--koreksi">
+      <div class="box__t">⚠ Koreksi terhadap jawaban yang beredar</div>
+      <p>
+        Beberapa kunci yang beredar memberi rute <strong>1-2-4-3-6-7</strong> dengan peluang 0,513.
+        Rute itu <strong>tidak mungkin dilalui</strong>: jaringan ini <em>berarah</em>, dan
+        <strong>busur 4 → 3 tidak ada</strong> — yang ada hanya 3 → 4.
+      </p>
+      <p style="margin-bottom:0">
+        Selain itu peluang 0,513 mustahil secara aritmetika: peluang terbesar yang bisa dicapai
+        lintasan mana pun di jaringan ini adalah 0,3944. Perkalian empat bilangan yang semuanya
+        di bawah 0,95 tidak mungkin menghasilkan 0,513.
+        <strong>Selalu periksa arah busur sebelum menyusun rute</strong> — di jaringan berarah,
+        satu arah yang terbalik membuat seluruh jawaban gugur.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Lupa tanda minus.</strong> $\log p$ bernilai negatif; Dijkstra butuh bobot
+          tak-negatif, jadi yang dipakai $-\log p$.</li>
+        <li><strong>Memilih busur dengan $p$ terbesar di tiap langkah.</strong> Itu heuristik
+          serakah, bukan Dijkstra — dan di soal ini hasilnya salah (1→2→4→6→7 dengan 0,3755).</li>
+        <li><strong>Menjumlahkan peluang.</strong> Peluang jalur adalah hasil <em>kali</em>,
+          bukan jumlah.</li>
+        <li><strong>Lupa mengembalikan ke peluang.</strong> Jawaban “0,4041” belum menjawab;
+          yang ditanya peluang, yaitu $10^{-0,4041} = 0{,}3944$.</li>
+        <li><strong>Mengabaikan arah busur.</strong> Periksa setiap panah pada gambar sebelum
+          memakainya.</li>
+      </ul>
+    </div>
+
+    <hr>
+    <!-- =============================== 2021 S3 =============================== -->
+    <h2 id="2021-soal-3-dp">Soal 3 (2021) — PT Kara Ben Nemsi: pemrograman dinamis</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli (diringkas)</div>
+      <p>
+        <strong>PT Kara Ben Nemsi</strong> dikontrak <strong>empat tahun</strong> untuk memasok
+        mesin pesawat sebanyak <strong>empat mesin per tahun</strong>. Kapasitas produksinya
+        <strong>5, 6, 3, dan 5 mesin</strong> untuk tahun ke-1 sampai ke-4.
+      </p>
+      <p>Biaya memproduksi satu mesin terdiri atas tiga komponen:</p>
+      <ul>
+        <li><strong>Bahan baku:</strong> Rp 1 miliar di tahun 1; naik menjadi Rp 2 miliar di tahun
+          2 dan 3 karena ganti pemasok; Rp 2,4 miliar di tahun 4 karena bea masuk impor.</li>
+        <li><strong>Tenaga kerja:</strong> 4 insinyur selama 4 bulan, gaji Rp 25 juta per orang
+          per bulan; naik menjadi Rp 40 juta per orang per bulan di tahun 4.</li>
+        <li><strong>Pemakaian mesin:</strong> Rp 500 juta; di tahun 2 ada tambahan pemeliharaan
+          Rp 300 juta; di tahun 3 dan 4 menjadi Rp 1 miliar.</li>
+      </ul>
+      <p>
+        Perusahaan boleh memproduksi lebih dari kebutuhan, dengan tambahan
+        <strong>biaya penyimpanan</strong> yang terdiri atas: <em>(i)</em> sewa gudang
+        <strong>Rp 1 miliar per tahun</strong> selama empat tahun, dan <em>(ii)</em>
+        <strong>holding cost</strong> sebesar <strong>Rp 1 M di tahun 1, Rp 2 M di tahun 2,
+        Rp 3 M di tahun 3, dan Rp 4 M di tahun 4</strong>.
+        Di awal tahun pertama tersedia <strong>1 unit mesin</strong> yang siap dikirim.
+      </p>
+      <p style="margin-bottom:0">
+        (a) Tentukan ukuran performansi, variabel keputusan, dan parameter, lengkap dengan
+        notasi dan satuan!<br>
+        (b) Representasikan sebagai masalah pemrograman dinamis: definisi <em>stage</em> dan
+        <em>state</em>, <em>return function</em>, <em>transition function</em>, dan
+        <em>recursive function</em>!<br>
+        (c) Tentukan solusi optimalnya!
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Tiap tahun harus kirim 4 mesin. Biaya produksi
+      naik terus dari tahun ke tahun. Jadi menggiurkan untuk memproduksi lebih banyak di tahun
+      awal yang murah, lalu disimpan. Tapi menyimpan juga ada biayanya, dan kapasitas tiap tahun
+      terbatas. Pertanyaannya: <strong>produksi berapa unit tiap tahun?</strong>
+    </div>
+
+    <div class="analogi">
+      <b>Analogi belanja beras.</b> Harga beras diramalkan naik tiap bulan. Anda tergoda memborong
+      sekarang — tapi beras butuh tempat, bisa apek, dan uang Anda terkunci. Jadi ada
+      <em>titik seimbang</em>: beli berlebih hanya sebanyak yang penghematan harganya masih
+      melebihi ongkos simpannya. Soal ini persis itu, hanya berasnya berupa mesin pesawat.
+    </div>
+
+    <h3 id="s3-2021-jawaban-a">Jawaban (a) — Ukuran performansi, variabel, dan parameter</h3>
+
+    <p>
+      Semua rupiah disamakan satuannya ke <strong>ratus juta</strong> supaya angkanya tidak
+      bertumpuk nol. Hitung dulu biaya produksi per unit tiap tahun:
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Biaya produksi per unit (ratus juta rupiah).</caption>
+        <thead><tr><th>Tahun</th><th class="num">Bahan baku</th><th class="num">Tenaga kerja</th><th class="num">Pemakaian mesin</th><th class="num">Total $c_t$</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td class="num">10</td><td class="num">4</td><td class="num">5</td><td class="num opt"><strong>19</strong></td></tr>
+          <tr><th>2</th><td class="num">20</td><td class="num">4</td><td class="num">8</td><td class="num"><strong>32</strong></td></tr>
+          <tr><th>3</th><td class="num">20</td><td class="num">4</td><td class="num">10</td><td class="num"><strong>34</strong></td></tr>
+          <tr><th>4</th><td class="num">24</td><td class="num">6,4</td><td class="num">10</td><td class="num bad"><strong>40,4</strong></td></tr>
+        </tbody>
+      </table>
+      <caption>
+        Tenaga kerja = 4 insinyur × 4 bulan × Rp 25 juta = Rp 400 juta = 4; di tahun 4
+        menjadi 4 × 4 × Rp 40 juta = Rp 640 juta = 6,4.
+        Pemakaian mesin tahun 2 = 500 + 300 = Rp 800 juta = 8.
+      </caption>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Perhatikan betapa tajam kenaikannya</div>
+      <p style="margin-bottom:0">
+        Dari 19 ke 40,4 — <strong>biaya produksi lebih dari dua kali lipat</strong> dalam empat
+        tahun. Lonjakan terbesarnya dari tahun 1 ke tahun 2 (19 → 32, naik 13).
+        Inilah yang membuat produksi berlebih di tahun 1 sangat menarik: menghemat 13 per unit,
+        sementara biaya simpannya hanya 10. Dorongan ini yang nanti menentukan jawaban.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Jenis</th><th>Notasi</th><th>Keterangan</th><th>Satuan</th></tr></thead>
+        <tbody>
+          <tr><th>Ukuran performansi</th><td>$Z$</td><td>Total biaya pembuatan dan penyimpanan mesin selama kontrak 4 tahun</td><td>ratus juta rupiah</td></tr>
+          <tr><th>Variabel keputusan</th><td>$x_t$</td><td>Banyaknya mesin yang diproduksi pada tahun $t$</td><td>unit</td></tr>
+          <tr><th rowspan="6">Parameter</th><td>$s_t$</td><td>Persediaan di awal tahun $t$ (status); diketahui $s_1 = 1$</td><td>unit</td></tr>
+          <tr><td>$k_t$</td><td>Kapasitas produksi tahun $t$ = 5, 6, 3, 5</td><td>unit</td></tr>
+          <tr><td>$d_t$</td><td>Permintaan tahun $t$ = 4, 4, 4, 4</td><td>unit</td></tr>
+          <tr><td>$c_t$</td><td>Biaya produksi per unit = 19; 32; 34; 40,4</td><td>ratus juta/unit</td></tr>
+          <tr><td>$h_t$</td><td><em>Holding cost</em> per unit yang tersisa di akhir tahun $t$ = 10, 20, 30, 40</td><td>ratus juta/unit</td></tr>
+          <tr><td>$R$</td><td>Sewa gudang = 10 per tahun, selama 4 tahun (biaya tetap)</td><td>ratus juta/tahun</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Sewa gudang sengaja dikeluarkan dari model</div>
+      <p style="margin-bottom:0">
+        Sewa Rp 1 miliar per tahun harus dibayar <strong>berapa pun jumlah yang disimpan</strong>,
+        bahkan bila gudangnya kosong. Jadi ia <strong>biaya tetap</strong>: totalnya selalu
+        $4 \times 10 = 40$ dan tidak dipengaruhi keputusan $x_t$. Memasukkannya ke dalam
+        rekursi hanya menambah angka yang sama di semua cabang, tanpa mengubah pilihan apa pun.
+        Cara yang rapi: <strong>optimumkan biaya variabelnya saja, lalu tambahkan 40 di akhir.</strong>
+        Menjelaskan hal ini di lembar jawaban menunjukkan pemahaman yang tajam.
+      </p>
+    </div>
+
+    <h3 id="s3-2021-jawaban-b">Jawaban (b) — Formulasi pemrograman dinamis</h3>
+
+    <div class="box box--inti">
+      <div class="box__t">Mengapa pemrograman dinamis, bukan LP biasa?</div>
+      <p style="margin-bottom:0">
+        Karena keputusannya <strong>berurutan dan saling terkait lewat persediaan</strong>:
+        apa yang diproduksi tahun ini menentukan keadaan awal tahun depan.
+        Pemrograman dinamis memecah masalah 4 tahun menjadi <strong>4 keputusan kecil</strong>
+        yang masing-masing hanya perlu melihat satu angka — persediaan saat itu.
+      </p>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Kelima unsur yang diminta soal</div>
+
+      <p style="margin-bottom:.3rem"><strong>1. Tahapan (stage)</strong></p>
+      <p style="margin-bottom:.9rem">
+        Tahap $t$ = tahun ke-$t$, dengan $t = 1, 2, 3, 4$. Penyelesaiannya dilakukan
+        <strong>mundur</strong>, dari tahap 4 ke tahap 1.
+      </p>
+
+      <p style="margin-bottom:.3rem"><strong>2. Status (state)</strong></p>
+      <p style="margin-bottom:.9rem">
+        $s_t$ = banyaknya mesin yang tersedia di <strong>awal</strong> tahun $t$.
+        Diketahui $s_1 = 1$, dan disyaratkan $s_5 = 0$ (kontrak berakhir, tidak boleh ada sisa).
+      </p>
+
+      <p style="margin-bottom:.3rem"><strong>3. Return function</strong> — biaya satu tahap</p>
+      <div class="fx" style="margin:.3rem 0 .9rem;background:transparent">
+        $$r_t(s_t, x_t) = \underbrace{c_t \cdot x_t}_{\text{biaya produksi}}
+        + \underbrace{h_t \cdot (s_t + x_t - d_t)}_{\text{biaya simpan atas sisa akhir tahun}}$$
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>4. Transition function</strong> — perpindahan status</p>
+      <div class="fx" style="margin:.3rem 0 .9rem;background:transparent">
+        $$s_{t+1} = s_t + x_t - d_t$$
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>5. Recursive function</strong></p>
+      <div class="fx" style="margin:.3rem 0;background:transparent">
+        $$f_t(s_t) = \min_{x_t}\ \Big\{ c_t x_t + h_t\,(s_t + x_t - d_t) + f_{t+1}(s_t + x_t - d_t) \Big\}$$
+        $$\text{dengan } f_5(s_5) = 0 \text{ dan } s_5 = 0$$
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Pembatas pada setiap tahap</strong></p>
+      <ul style="margin-bottom:0">
+        <li>$0 \le x_t \le k_t$ &nbsp; (tidak boleh melebihi kapasitas)</li>
+        <li>$s_t + x_t \ge d_t$ &nbsp; (permintaan tahun itu harus terpenuhi — tidak boleh menunggak)</li>
+        <li>$x_t$ bilangan bulat</li>
+      </ul>
+    </div>
+
+    <h3 id="s3-2021-jawaban-c">Jawaban (c) — Penyelesaian mundur tahap demi tahap</h3>
+
+    <h4 id="s3-2021-tahap-4">Tahap 4 (tahun ke-4) — $c_4 = 40{,}4$, kapasitas 5</h4>
+
+    <p>
+      Ini tahap terakhir, jadi paling mudah: persediaan harus <strong>habis tepat</strong>.
+      Maka produksinya terkunci: $x_4 = 4 - s_4$, dan tidak ada sisa untuk disimpan.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th class="num">$s_4$</th><th class="num">$x_4$ (terpaksa)</th><th class="num">$40{,}4 \times x_4$</th><th class="num">$f_4(s_4)$</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="num">4</td><td class="num">161,6</td><td class="num">161,6</td></tr>
+          <tr><td class="num">1</td><td class="num">3</td><td class="num">121,2</td><td class="num">121,2</td></tr>
+          <tr><td class="num">2</td><td class="num">2</td><td class="num">80,8</td><td class="num">80,8</td></tr>
+          <tr><td class="num">3</td><td class="num">1</td><td class="num">40,4</td><td class="num">40,4</td></tr>
+          <tr><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 id="s3-2021-tahap-3">Tahap 3 (tahun ke-3) — $c_3 = 34$, $h_3 = 30$, kapasitas 3</h4>
+
+    <div class="fx">
+      $$f_3(s_3) = \min_{x_3}\ \big\{\, 34x_3 + 30(s_3 + x_3 - 4) + f_4(s_3 + x_3 - 4) \,\big\}$$
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Nilai di tiap sel = biaya tahun 3 + $f_4$. Tanda — berarti tidak layak (permintaan tak terpenuhi atau kapasitas terlampaui).</caption>
+        <thead><tr><th class="num">$s_3$</th><th class="num">$x_3=0$</th><th class="num">$x_3=1$</th><th class="num">$x_3=2$</th><th class="num">$x_3=3$</th><th class="num">$f_3(s_3)$</th><th class="num">$x_3^*$</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">263,6</td><td class="num opt">263,6</td><td class="num">3</td></tr>
+          <tr><td class="num">2</td><td class="num">—</td><td class="num">—</td><td class="num">229,6</td><td class="num">253,2</td><td class="num opt">229,6</td><td class="num">2</td></tr>
+          <tr><td class="num">3</td><td class="num">—</td><td class="num">195,6</td><td class="num">219,2</td><td class="num">242,8</td><td class="num opt">195,6</td><td class="num">1</td></tr>
+          <tr><td class="num">4</td><td class="num">161,6</td><td class="num">185,2</td><td class="num">208,8</td><td class="num">232,4</td><td class="num opt">161,6</td><td class="num">0</td></tr>
+          <tr><td class="num">5</td><td class="num">151,2</td><td class="num">174,8</td><td class="num">198,4</td><td class="num">222,0</td><td class="num opt">151,2</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="solve">
+      <summary>Contoh satu sel: $s_3 = 3$, $x_3 = 1$</summary>
+      <div class="inner">
+        <div class="fx">
+          $$s_4 = 3 + 1 - 4 = 0$$
+          $$r_3 = \underbrace{34 \times 1}_{34} + \underbrace{30 \times 0}_{0} = 34$$
+          $$f_3 = 34 + f_4(0) = 34 + 161{,}6 = \textbf{195,6}$$
+        </div>
+        <p style="margin-bottom:0">
+          Bandingkan dengan $x_3 = 2$: $s_4 = 1$, biaya $= 68 + 30 + f_4(1) = 68 + 30 + 121{,}2 = 219{,}2$.
+          Lebih mahal — karena menyimpan satu unit ke tahun 4 memakan $h_3 = 30$,
+          sedangkan hematnya hanya $40{,}4 - 34 = 6{,}4$. Jelas rugi.
+        </p>
+      </div>
+    </details>
+
+    <h4 id="s3-2021-tahap-2">Tahap 2 (tahun ke-2) — $c_2 = 32$, $h_2 = 20$, kapasitas 6</h4>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th class="num">$s_2$</th><th class="num">$x_2=0$</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">$f_2(s_2)$</th><th class="num">$x_2^*$</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">443,6</td><td class="num">461,6</td><td class="num opt">443,6</td><td class="num">5</td></tr>
+          <tr><td class="num">1</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">411,6</td><td class="num">429,6</td><td class="num">447,6</td><td class="num opt">411,6</td><td class="num">4</td></tr>
+          <tr><td class="num">2</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">379,6</td><td class="num">397,6</td><td class="num">415,6</td><td class="num">433,6</td><td class="num opt">379,6</td><td class="num">3</td></tr>
+          <tr><td class="num">3</td><td class="num">—</td><td class="num">—</td><td class="num">347,6</td><td class="num">365,6</td><td class="num">383,6</td><td class="num">401,6</td><td class="num">443,2</td><td class="num opt">347,6</td><td class="num">2</td></tr>
+          <tr><td class="num">4</td><td class="num">—</td><td class="num">315,6</td><td class="num">333,6</td><td class="num">351,6</td><td class="num">369,6</td><td class="num">411,2</td><td class="num">452,8</td><td class="num opt">315,6</td><td class="num">1</td></tr>
+          <tr><td class="num">5</td><td class="num">283,6</td><td class="num">301,6</td><td class="num">319,6</td><td class="num">337,6</td><td class="num">379,2</td><td class="num">420,8</td><td class="num">462,4</td><td class="num opt">283,6</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+      <caption>
+        Pola yang sangat jelas: $x_2^*$ selalu <strong>“produksi secukupnya saja”</strong>
+        ($x_2^* = 4 - s_2$). Di tahun 2, menyimpan ke tahun 3 tidak pernah menguntungkan.
+      </caption>
+    </div>
+
+    <h4 id="s3-2021-tahap-1">Tahap 1 (tahun ke-1) — $c_1 = 19$, $h_1 = 10$, kapasitas 5</h4>
+
+    <p>Hanya $s_1 = 1$ yang relevan, karena itulah keadaan yang diketahui:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th class="num">$x_1$</th><th class="num">$s_2 = 1 + x_1 - 4$</th><th class="num">$19x_1$</th><th class="num">$10 \cdot s_2$</th><th class="num">$f_2(s_2)$</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          <tr><td class="num">3</td><td class="num">0</td><td class="num">57</td><td class="num">0</td><td class="num">443,6</td><td class="num">500,6</td></tr>
+          <tr><td class="num">4</td><td class="num">1</td><td class="num">76</td><td class="num">10</td><td class="num">411,6</td><td class="num">497,6</td></tr>
+          <tr style="background:var(--green-soft)"><td class="num"><strong>5</strong></td><td class="num">2</td><td class="num">95</td><td class="num">20</td><td class="num">379,6</td><td class="num opt"><strong>494,6</strong></td></tr>
+        </tbody>
+      </table>
+      <caption>$x_1 \le 2$ tidak layak: $1 + 2 = 3 &lt; 4$, permintaan tahun 1 tak terpenuhi.</caption>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Di sinilah seluruh keputusan ditentukan</div>
+      <p style="margin-bottom:0">
+        Memproduksi satu unit ekstra di tahun 1 berbiaya <strong>19 + 10 = 29</strong>
+        (produksi + simpan). Unit itu menggantikan satu unit yang kalau tidak, harus diproduksi
+        di tahun 2 seharga <strong>32</strong>. <strong>Hemat 3 per unit.</strong>
+        Karena itu kapasitas tahun 1 dipakai <em>habis</em> ($x_1 = 5$).
+        Sebaliknya di tahun 2: produksi ekstra berbiaya $32 + 20 = 52$ untuk menggantikan
+        unit tahun 3 seharga 34 — <strong>rugi 18</strong>. Maka tahun 2 tidak menimbun.
+      </p>
+    </div>
+
+    <h4 id="s3-2021-penelusuran">Penelusuran maju: menyusun rencananya</h4>
+
+    <div class="flow">
+      <span class="step hi">$s_1 = 1$<br><em>$x_1^* = 5$</em></span>
+      <span class="arr">→</span>
+      <span class="step">$s_2 = 2$<br><em>$x_2^* = 3$</em></span>
+      <span class="arr">→</span>
+      <span class="step">$s_3 = 1$<br><em>$x_3^* = 3$</em></span>
+      <span class="arr">→</span>
+      <span class="step">$s_4 = 0$<br><em>$x_4^* = 4$</em></span>
+      <span class="arr">→</span>
+      <span class="step">$s_5 = 0$ ✓</span>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Rencana produksi optimal, dalam ratus juta rupiah.</caption>
+        <thead><tr><th>Tahun</th><th class="num">Persediaan awal</th><th class="num">Produksi</th><th class="num">Dikirim</th><th class="num">Persediaan akhir</th><th class="num">Biaya produksi</th><th class="num">Biaya simpan</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td class="num">1</td><td class="num opt">5</td><td class="num">4</td><td class="num">2</td><td class="num">95,0</td><td class="num">20,0</td></tr>
+          <tr><th>2</th><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">1</td><td class="num">96,0</td><td class="num">20,0</td></tr>
+          <tr><th>3</th><td class="num">1</td><td class="num">3</td><td class="num">4</td><td class="num">0</td><td class="num">102,0</td><td class="num">0,0</td></tr>
+          <tr><th>4</th><td class="num">0</td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">161,6</td><td class="num">0,0</td></tr>
+          <tr><th>Jumlah</th><td class="num">—</td><td class="num"><strong>15</strong></td><td class="num">16</td><td class="num">—</td><td class="num"><strong>454,6</strong></td><td class="num"><strong>40,0</strong></td></tr>
+        </tbody>
+      </table>
+      <caption>Diproduksi 15 unit, dikirim 16 unit — selisihnya adalah 1 unit persediaan awal.</caption>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (c)</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$x_1^* = 5, \quad x_2^* = 3, \quad x_3^* = 3, \quad x_4^* = 4$$
+      </div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <tbody>
+            <tr><th>Biaya produksi</th><td class="num">454,6 ratus juta</td></tr>
+            <tr><th>Biaya <em>holding</em></th><td class="num">40,0 ratus juta</td></tr>
+            <tr><th>Biaya variabel $f_1(1)$</th><td class="num"><strong>494,6 ratus juta</strong></td></tr>
+            <tr><th>Sewa gudang tetap (4 × Rp 1 M)</th><td class="num">40,0 ratus juta</td></tr>
+            <tr><th>TOTAL BIAYA</th><td class="num opt"><strong>534,6 ratus juta = Rp 53,46 miliar</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Sebagai pembanding, strategi “produksi secukupnya tiap tahun” (3, 4, 4, 4) tidak layak
+        karena kapasitas tahun 3 hanya 3 unit. Strategi layak yang paling sederhana
+        (3, 5, 3, 4) berbiaya variabel 500,6 — jadi penjadwalan DP ini menghemat 6 ratus juta,
+        yaitu <strong>Rp 600 juta</strong>.
+      </p>
+    </div>
+
+    <div class="box box--koreksi">
+      <div class="box__t">⚠ Dua koreksi terhadap jawaban yang beredar</div>
+      <p>
+        <strong>1. Kesalahan satuan 10×.</strong> Kunci yang beredar menulis hasil akhir
+        <strong>“Rp 500.060.000.000”</strong> alias Rp 500 miliar. Angkanya berasal dari
+        500,6 dalam satuan <em>ratus juta</em>, sehingga nilainya
+        $500{,}6 \times \text{Rp }100\text{ juta} = \textbf{Rp 50,06 miliar}$ — bukan Rp 500 miliar.
+        Periksa kewajaran: 15 mesin pesawat dengan biaya sekitar Rp 2–4 miliar per unit
+        tidak mungkin berjumlah Rp 500 miliar.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>2. Bacaan biaya simpan.</strong> Soal menyebut <em>holding cost</em> yang
+        <strong>menanjak</strong>: Rp 1 M, 2 M, 3 M, 4 M untuk tahun 1–4. Kunci yang beredar
+        memperlakukannya <strong>tetap Rp 2 M per unit</strong>, dan itulah yang menghasilkan
+        rencana (3, 5, 3, 4) dengan biaya 500,6. Dengan bacaan yang sesuai bunyi soal,
+        rencananya adalah <strong>(5, 3, 3, 4)</strong> dengan biaya <strong>494,6</strong>.
+      </p>
+    </div>
+
+    <details class="solve">
+      <summary>Perbandingan kedua bacaan, berdampingan</summary>
+      <div class="inner">
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th></th><th>Bacaan A — simpan menanjak 10/20/30/40<br><span class="tx-s">(sesuai bunyi soal)</span></th><th>Bacaan B — simpan tetap 20<br><span class="tx-s">(dipakai kunci beredar)</span></th></tr></thead>
+            <tbody>
+              <tr><th>Rencana produksi</th><td class="num opt">5 · 3 · 3 · 4</td><td class="num">3 · 5 · 3 · 4</td></tr>
+              <tr><th>Persediaan akhir tiap tahun</th><td class="num">2 · 1 · 0 · 0</td><td class="num">0 · 1 · 0 · 0</td></tr>
+              <tr><th>Biaya produksi</th><td class="num">454,6</td><td class="num">480,6</td></tr>
+              <tr><th>Biaya holding</th><td class="num">40,0</td><td class="num">20,0</td></tr>
+              <tr><th>Biaya variabel</th><td class="num opt">494,6</td><td class="num">500,6</td></tr>
+              <tr><th>+ sewa gudang 40</th><td class="num opt"><strong>534,6 = Rp 53,46 M</strong></td><td class="num"><strong>540,6 = Rp 54,06 M</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Di ujian, tuliskan bacaan yang Anda pilih beserta alasannya. Menyebutkan bahwa
+          bunyi soalnya mendua, lalu menunjukkan Anda sadar konsekuensinya, hampir selalu
+          dinilai lebih tinggi daripada diam-diam memilih salah satu.
+        </p>
+      </div>
+    </details>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Satuan bercampur.</strong> Soal memakai miliar dan juta bergantian.
+          Samakan dulu semuanya ke satu satuan sebelum menghitung apa pun.</li>
+        <li><strong>Memasukkan sewa gudang ke dalam rekursi.</strong> Ia biaya tetap —
+          menambahkannya ke tiap tahap hanya membuat angkanya besar tanpa mengubah keputusan,
+          dan mudah membuat salah hitung.</li>
+        <li><strong>Salah indeks tahun pada basis rekursi.</strong> Tahun diindeks 1–4,
+          jadi basisnya $f_5 = 0$. Kesalahan menggeser satu tahun membuat biaya tahun ke-4
+          terhitung dua kali.</li>
+        <li><strong>Lupa syarat $s_5 = 0$.</strong> Tanpa itu, model akan “memilih” menyisakan
+          persediaan di akhir kontrak, yang tidak ada gunanya.</li>
+        <li><strong>Membandingkan $c_t$ saja tanpa $h_t$.</strong> Yang menentukan apakah layak
+          menimbun adalah $c_t + h_t$ dibandingkan $c_{t+1}$ — bukan $c_t$ dibanding $c_{t+1}$.</li>
+      </ul>
+    </div>
+
+    <hr>
+    <!-- =============================== 2021 S4 =============================== -->
+    <h2 id="2021-soal-4-orienteering">Soal 4 (2021) — Memilih spot wisata dengan waktu terbatas</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        Seseorang merencanakan mengunjungi beberapa spot wisata di Kota Bandung.
+        Terdapat <strong>10 spot kandidat</strong>, masing-masing punya <strong>skor daya tarik</strong>.
+        Ia menginap di hotel, berangkat dari hotel dan <strong>kembali ke hotel</strong>.
+        <strong>Tidak semua spot harus dikunjungi</strong>, dan satu spot hanya dikunjungi sekali.
+        Ketersediaan waktu <strong>5 jam (300 menit)</strong>. Hotel ditandai sebagai spot 0,
+        dan waktu tinggal di tiap spot diabaikan.
+      </p>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <caption>Waktu perjalanan antar spot (menit) dan skor tiap spot.</caption>
+          <thead><tr><th>Spot</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th><th class="num">10</th><th class="num">Skor</th></tr></thead>
+          <tbody>
+            <tr><th>0</th><td class="num">0</td><td class="num">60</td><td class="num">10</td><td class="num">30</td><td class="num">70</td><td class="num">40</td><td class="num">20</td><td class="num">50</td><td class="num">80</td><td class="num">100</td><td class="num">90</td><td class="num">—</td></tr>
+            <tr><th>1</th><td class="num">60</td><td class="num">0</td><td class="num">31</td><td class="num">51</td><td class="num">21</td><td class="num">71</td><td class="num">11</td><td class="num">41</td><td class="num">81</td><td class="num">91</td><td class="num">61</td><td class="num">35</td></tr>
+            <tr><th>2</th><td class="num">10</td><td class="num">31</td><td class="num">0</td><td class="num">22</td><td class="num">32</td><td class="num">42</td><td class="num">72</td><td class="num">62</td><td class="num">52</td><td class="num">93</td><td class="num">82</td><td class="num">12</td></tr>
+            <tr><th>3</th><td class="num">30</td><td class="num">51</td><td class="num">22</td><td class="num">0</td><td class="num">43</td><td class="num">63</td><td class="num">33</td><td class="num">83</td><td class="num">93</td><td class="num">53</td><td class="num">73</td><td class="num">55</td></tr>
+            <tr><th>4</th><td class="num">70</td><td class="num">21</td><td class="num">32</td><td class="num">43</td><td class="num">0</td><td class="num">44</td><td class="num">54</td><td class="num">74</td><td class="num">84</td><td class="num">94</td><td class="num">64</td><td class="num">62</td></tr>
+            <tr><th>5</th><td class="num">40</td><td class="num">71</td><td class="num">42</td><td class="num">63</td><td class="num">44</td><td class="num">0</td><td class="num">65</td><td class="num">75</td><td class="num">55</td><td class="num">95</td><td class="num">85</td><td class="num">54</td></tr>
+            <tr><th>6</th><td class="num">20</td><td class="num">11</td><td class="num">72</td><td class="num">33</td><td class="num">54</td><td class="num">65</td><td class="num">0</td><td class="num">76</td><td class="num">66</td><td class="num">86</td><td class="num">96</td><td class="num">4</td></tr>
+            <tr><th>7</th><td class="num">50</td><td class="num">41</td><td class="num">62</td><td class="num">83</td><td class="num">74</td><td class="num">75</td><td class="num">76</td><td class="num">0</td><td class="num">97</td><td class="num">87</td><td class="num">77</td><td class="num">38</td></tr>
+            <tr><th>8</th><td class="num">80</td><td class="num">81</td><td class="num">52</td><td class="num">93</td><td class="num">84</td><td class="num">55</td><td class="num">66</td><td class="num">97</td><td class="num">0</td><td class="num">98</td><td class="num">88</td><td class="num">69</td></tr>
+            <tr><th>9</th><td class="num">100</td><td class="num">91</td><td class="num">93</td><td class="num">53</td><td class="num">94</td><td class="num">95</td><td class="num">86</td><td class="num">87</td><td class="num">98</td><td class="num">0</td><td class="num">99</td><td class="num">89</td></tr>
+            <tr><th>10</th><td class="num">90</td><td class="num">61</td><td class="num">82</td><td class="num">73</td><td class="num">64</td><td class="num">85</td><td class="num">96</td><td class="num">77</td><td class="num">88</td><td class="num">99</td><td class="num">0</td><td class="num">39</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        (a) Secara verbal, tentukan keputusan, tujuan, dan pembatas-pembatasnya. Berikan ilustrasi
+        solusi yang layak dan nilai fungsi tujuannya!<br>
+        (b) Kembangkan suatu <strong>algoritma heuristik konstruksi</strong> berisi langkah-langkah
+        untuk memperoleh solusi layak. Berikan contoh ilustrasinya!<br>
+        (c) Definisikan suatu <strong>struktur ketetanggaan</strong> untuk <em>local search</em>,
+        deskripsikan, dan ilustrasikan satu tetangga dari solusi (b). Periksa kelayakan dan
+        tentukan fungsi tujuannya!<br>
+        (d) Dengan <strong>genetic algorithm</strong>, kromosom berpanjang $2n$ dengan dua segmen:
+        segmen pertama $n$ digit biner (dikunjungi atau tidak), segmen kedua $n$ digit permutasi
+        (urutan kunjungan). <strong>Bangkitkan 4 kromosom secara acak!</strong>
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Anda punya 5 jam dan 10 tempat wisata yang bisa
+      dikunjungi. Tiap tempat punya “nilai keseruan”. Tidak mungkin datang ke semuanya —
+      waktunya tidak cukup. Jadi ada <strong>dua keputusan sekaligus</strong>:
+      <em>mana saja yang dikunjungi</em>, dan <em>urutannya bagaimana</em>.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi ransel dan tur gabungan.</b> Soal ini adalah dua masalah terkenal yang digabung.
+      Memilih tempat mana = <strong>masalah ransel</strong> (barang berharga, kapasitas terbatas).
+      Mengurutkannya = <strong>masalah penjual keliling</strong>. Yang bikin sulit: keduanya
+      saling bergantung — urutan yang lebih pintar menghemat waktu, dan waktu yang hemat itu
+      memungkinkan menambah satu tempat lagi.
+    </div>
+
+    <h3 id="s4-2021-jawaban-a">Jawaban (a) — Keputusan, tujuan, pembatas</h3>
+
+    <div class="box box--jawab">
+      <div class="box__t">Secara verbal</div>
+      <p style="margin-bottom:.4rem"><strong>Keputusan — ada dua, dan keduanya diambil bersamaan:</strong></p>
+      <ol style="margin-bottom:.9rem">
+        <li><strong>Spot mana saja yang dikunjungi</strong> dari 10 kandidat yang ada.</li>
+        <li><strong>Dalam urutan apa</strong> spot-spot terpilih itu dikunjungi.</li>
+      </ol>
+      <p style="margin-bottom:.4rem"><strong>Tujuan:</strong></p>
+      <p style="margin-bottom:.9rem">
+        Memaksimumkan <strong>total skor daya tarik</strong> dari spot-spot yang dikunjungi.
+        Perhatikan: yang dimaksimumkan <em>bukan</em> banyaknya spot, dan
+        <em>bukan</em> pula meminimumkan waktu perjalanan — waktu hanyalah pembatas.
+      </p>
+      <p style="margin-bottom:.4rem"><strong>Pembatas:</strong></p>
+      <ul style="margin-bottom:0">
+        <li><strong>Anggaran waktu:</strong> total waktu perjalanan tidak boleh melebihi 300 menit.</li>
+        <li><strong>Berawal dan berakhir di hotel:</strong> rute harus dimulai dan ditutup di spot 0.</li>
+        <li><strong>Sekali kunjung:</strong> tiap spot dikunjungi paling banyak satu kali.</li>
+        <li><strong>Rute tersambung:</strong> perjalanan membentuk satu siklus utuh, tidak terpecah.</li>
+      </ul>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Ilustrasi satu solusi yang layak</div>
+      <p style="margin-bottom:.5rem">Ambil rute sederhana <strong>0 → 2 → 3 → 0</strong>:</p>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$\text{Waktu} = \underbrace{10}_{0\to2} + \underbrace{22}_{2\to3} + \underbrace{30}_{3\to0}
+        = 62 \text{ menit} \;\le\; 300 \ ✓$$
+        $$\text{Fungsi tujuan} = \underbrace{12}_{\text{spot 2}} + \underbrace{55}_{\text{spot 3}}
+        = \textbf{67}$$
+      </div>
+      <p style="margin-bottom:0">
+        Layak, tetapi sangat boros: masih tersisa <strong>238 menit</strong> yang tidak terpakai.
+        Inilah gunanya heuristik di bagian (b) — mengisi waktu sisa itu sebaik mungkin.
+      </p>
+    </div>
+
+    <h3 id="s4-2021-jawaban-b">Jawaban (b) — Algoritma heuristik konstruksi</h3>
+
+    <div class="box box--awas">
+      <div class="box__t">Kenapa “ambil yang skornya tertinggi dulu” adalah ide buruk</div>
+      <p style="margin-bottom:0">
+        Godaan pertama: mulai dari spot 9 (skor 89, tertinggi). Tetapi spot 9 berjarak
+        <strong>100 menit</strong> dari hotel — pergi-pulang saja sudah 200 dari 300 menit yang ada.
+        Heuristik serakah berbasis skor menghasilkan rute 0-9-8-5-0 dengan skor hanya
+        <strong>212</strong>. Yang harus dibandingkan bukan skornya, melainkan
+        <strong>skor per menit tambahan</strong>.
+      </p>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Algoritma: <em>greedy insertion</em> berdasarkan rasio skor/tambahan waktu</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Mulai dari rute kosong</strong> $R = (0, 0)$ — berangkat dari hotel dan
+          langsung pulang. Waktu 0, skor 0.</li>
+        <li><strong>Untuk setiap spot $i$ yang belum dikunjungi</strong> dan
+          <strong>setiap posisi sisip $p$</strong> di dalam rute, hitung tambahan waktunya:
+          <div class="fx" style="margin:.5rem 0">
+            $$\Delta t_{i,p} = d(R_{p-1},\, i) + d(i,\, R_p) - d(R_{p-1},\, R_p)$$
+          </div>
+          Yaitu: biaya memutar lewat $i$, dikurangi jalan langsung yang digantikannya.
+        </li>
+        <li><strong>Saring yang layak:</strong> buang kombinasi yang membuat total waktu melampaui 300.</li>
+        <li><strong>Pilih yang rasionya terbesar:</strong> $\rho_{i,p} = \dfrac{\text{skor}_i}{\Delta t_{i,p}}$,
+          lalu sisipkan spot itu pada posisi itu.</li>
+        <li><strong>Ulangi dari langkah 2</strong> sampai tidak ada lagi penyisipan yang layak.</li>
+      </ol>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Kenapa <em>insertion</em>, bukan sekadar “sambung ke ujung”?</div>
+      <p style="margin-bottom:0">
+        Karena menyisipkan spot <strong>di tengah</strong> rute sering jauh lebih murah daripada
+        menempelkannya di ujung. Lihat langkah 2 di bawah: menyisipkan spot 2 ke dalam rute
+        0-3-0 hanya memakan <strong>2 menit</strong>, karena spot 2 memang nyaris persis
+        di jalan antara hotel dan spot 3. Heuristik yang hanya menyambung ke ujung tidak akan
+        pernah menemukan peluang semacam itu.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Jalannya heuristik konstruksi, langkah demi langkah.</caption>
+        <thead><tr><th class="num">Langkah</th><th class="num">Spot disisipkan</th><th class="num">$\Delta t$</th><th class="num">Skor</th><th class="num">Rasio</th><th>Rute setelahnya</th><th class="num">Waktu</th><th class="num">Total skor</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">3</td><td class="num">60</td><td class="num">55</td><td class="num">0,917</td><td>0-3-0</td><td class="num">60</td><td class="num">55</td></tr>
+          <tr><td class="num">2</td><td class="num">2</td><td class="num opt">2</td><td class="num">12</td><td class="num opt">6,000</td><td>0-2-3-0</td><td class="num">62</td><td class="num">67</td></tr>
+          <tr><td class="num">3</td><td class="num">4</td><td class="num">53</td><td class="num">62</td><td class="num">1,170</td><td>0-2-4-3-0</td><td class="num">115</td><td class="num">129</td></tr>
+          <tr><td class="num">4</td><td class="num">1</td><td class="num">20</td><td class="num">35</td><td class="num">1,750</td><td>0-2-1-4-3-0</td><td class="num">135</td><td class="num">164</td></tr>
+          <tr><td class="num">5</td><td class="num">9</td><td class="num">104</td><td class="num">89</td><td class="num">0,856</td><td>0-2-1-4-9-3-0</td><td class="num">239</td><td class="num">253</td></tr>
+          <tr><td class="num">6</td><td class="num">5</td><td class="num">45</td><td class="num">54</td><td class="num">1,200</td><td class="opt"><strong>0-2-1-4-5-9-3-0</strong></td><td class="num">284</td><td class="num opt"><strong>307</strong></td></tr>
+          <tr><td class="num">7</td><td colspan="7">Tidak ada penyisipan yang layak — sisa waktu tinggal 16 menit. <strong>Berhenti.</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="solve">
+      <summary>Mengapa langkah 1 memilih spot 3, bukan spot 9 yang skornya jauh lebih tinggi?</summary>
+      <div class="inner">
+        <p>Pada rute kosong, menyisipkan spot $i$ berarti pergi-pulang: $\Delta t = 2 \times d(0,i)$.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Spot</th><th class="num">Skor</th><th class="num">$d(0,i)$</th><th class="num">$\Delta t = 2d$</th><th class="num">Rasio</th></tr></thead>
+            <tbody>
+              <tr><td><strong>3</strong></td><td class="num">55</td><td class="num">30</td><td class="num">60</td><td class="num opt"><strong>0,917</strong> ← dipilih</td></tr>
+              <tr><td>5</td><td class="num">54</td><td class="num">40</td><td class="num">80</td><td class="num">0,675</td></tr>
+              <tr><td>2</td><td class="num">12</td><td class="num">10</td><td class="num">20</td><td class="num">0,600</td></tr>
+              <tr><td>9</td><td class="num bad">89</td><td class="num bad">100</td><td class="num">200</td><td class="num">0,445</td></tr>
+              <tr><td>4</td><td class="num">62</td><td class="num">70</td><td class="num">140</td><td class="num">0,443</td></tr>
+              <tr><td>8</td><td class="num">69</td><td class="num">80</td><td class="num">160</td><td class="num">0,431</td></tr>
+              <tr><td>7</td><td class="num">38</td><td class="num">50</td><td class="num">100</td><td class="num">0,380</td></tr>
+              <tr><td>1</td><td class="num">35</td><td class="num">60</td><td class="num">120</td><td class="num">0,292</td></tr>
+              <tr><td>10</td><td class="num">39</td><td class="num">90</td><td class="num">180</td><td class="num">0,217</td></tr>
+              <tr><td>6</td><td class="num">4</td><td class="num">20</td><td class="num">40</td><td class="num bad">0,100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Spot 9 memang bernilai tertinggi, tetapi juga paling jauh — rasionya hanya peringkat
+          keempat. Menariknya, spot 9 <em>tetap</em> masuk ke rute akhir (pada langkah 5),
+          karena setelah rute terbentuk, menyisipkannya sudah tidak semahal pergi-pulang
+          dari hotel.
+        </p>
+      </div>
+    </details>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (b)</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$\text{Rute: } 0 \to 2 \to 1 \to 4 \to 5 \to 9 \to 3 \to 0$$
+        $$\text{Waktu } = 10+31+21+44+95+53+30 = 284 \le 300 \ ✓
+        \qquad \textbf{Skor} = 12+35+62+54+89+55 = \textbf{307}$$
+      </div>
+      <p style="margin-bottom:0">
+        Enam spot dikunjungi; spot 6, 7, 8, dan 10 dilewati. Bandingkan dengan heuristik
+        serakah berbasis skor yang hanya mencapai 212 — <strong>selisihnya 45%</strong>,
+        hanya karena mengganti ukuran pemilihannya dari “skor” menjadi “skor per menit”.
+      </p>
+    </div>
+
+    <h3 id="s4-2021-jawaban-c">Jawaban (c) — Struktur ketetanggaan untuk local search</h3>
+
+    <div class="box box--inti">
+      <div class="box__t">Karena ada dua keputusan, dibutuhkan tiga jenis gerakan</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th>Gerakan</th><th>Apa yang berubah</th><th>Gunanya</th></tr></thead>
+          <tbody>
+            <tr><td><strong>2-opt</strong><br><span class="tx-s">balik urutan satu potongan rute</span></td>
+                <td>Hanya <em>urutan</em>; himpunan spot tetap</td>
+                <td>Memperpendek waktu → membebaskan ruang untuk spot baru. Skor tidak berubah.</td></tr>
+            <tr><td><strong>Insertion</strong><br><span class="tx-s">sisipkan spot yang belum dikunjungi</span></td>
+                <td>Menambah satu spot</td>
+                <td>Langsung menaikkan skor, asalkan waktunya masih cukup.</td></tr>
+            <tr><td><strong>Exchange</strong><br><span class="tx-s">tukar satu spot di rute dengan satu di luar rute</span></td>
+                <td>Mengganti anggota himpunan</td>
+                <td>Bisa menaikkan skor, atau menghemat waktu untuk dipakai gerakan berikutnya.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        <strong>Struktur yang dipilih untuk ilustrasi: <em>exchange</em> 1–1</strong> —
+        yaitu mengeluarkan satu spot dari rute dan memasukkan satu spot yang belum dikunjungi
+        pada posisi yang sama. Ukuran ketetanggaannya
+        $6 \times 4 = 24$ tetangga, cukup kecil untuk diperiksa seluruhnya dengan tangan.
+      </p>
+    </div>
+
+    <p><strong>Contoh satu tetangga:</strong> dari solusi (b), keluarkan <strong>spot 2</strong> dan masukkan <strong>spot 6</strong> pada posisi yang sama.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>Rute</th><th class="num">Waktu</th><th>Layak?</th><th class="num">Skor</th></tr></thead>
+        <tbody>
+          <tr><th>Solusi (b)</th><td><code>0-2-1-4-5-9-3-0</code></td><td class="num">284</td><td class="opt">Ya</td><td class="num">307</td></tr>
+          <tr><th>Tetangga</th><td><code>0-6-1-4-5-9-3-0</code></td><td class="num opt">274</td><td class="opt">Ya, sisa 26 menit</td><td class="num bad">299</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fx">
+      $$\text{Waktu} = \underbrace{20}_{0\to6} + \underbrace{11}_{6\to1} + \underbrace{21}_{1\to4}
+      + \underbrace{44}_{4\to5} + \underbrace{95}_{5\to9} + \underbrace{53}_{9\to3} + \underbrace{30}_{3\to0}
+      = 274 \le 300 \ ✓$$
+      $$\text{Skor} = 4 + 35 + 62 + 54 + 89 + 55 = 299$$
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Tetangga ini <em>lebih buruk</em> — dan justru di situlah pelajarannya</div>
+      <p style="margin-bottom:0">
+        Skornya turun dari 307 menjadi 299. Local search yang hanya mau menerima perbaikan
+        akan <strong>menolak</strong> langkah ini. Tetapi perhatikan: langkah ini
+        <strong>membebaskan 10 menit</strong> (284 → 274). Dan dengan 26 menit sisa,
+        sekarang ada ruang untuk sebuah penyisipan.
+      </p>
+    </div>
+
+    <h4 id="s4-2021-gerakan-lanjutan">Satu gerakan lagi — dan kita sampai di optimum</h4>
+
+    <p>
+      Dari rute <code>0-6-1-4-5-9-3-0</code>, sisipkan kembali <strong>spot 2</strong>,
+      kali ini di antara spot 3 dan hotel:
+    </p>
+
+    <div class="fx">
+      $$\Delta t = \underbrace{d(3,2)}_{22} + \underbrace{d(2,0)}_{10} - \underbrace{d(3,0)}_{30}
+      = \textbf{2 menit}$$
+      $$\text{Waktu} = 274 + 2 = 276 \le 300 \ ✓ \qquad \text{Skor} = 299 + 12 = \textbf{311}$$
+    </div>
+
+    <div class="flow">
+      <span class="step">Konstruksi<br><code>0-2-1-4-5-9-3-0</code><br><em>284 mnt · skor 307</em></span>
+      <span class="arr">exchange 2↔6 →</span>
+      <span class="step">Lebih buruk<br><code>0-6-1-4-5-9-3-0</code><br><em>274 mnt · skor 299</em></span>
+      <span class="arr">insertion 2 →</span>
+      <span class="step hi">Optimum!<br><code>0-6-1-4-5-9-3-2-0</code><br><em>276 mnt · skor 311</em></span>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (c)</div>
+      <p>
+        <strong>Struktur ketetanggaan:</strong> <em>exchange</em> 1–1 — menukar satu spot yang
+        ada di rute dengan satu spot yang belum dikunjungi, pada posisi yang sama;
+        dilengkapi <em>insertion</em> dan <em>2-opt</em> sebagai gerakan pendamping.
+      </p>
+      <p>
+        <strong>Satu tetangga:</strong> <code>0-6-1-4-5-9-3-0</code> —
+        <strong>layak</strong> (274 ≤ 300 menit) dengan <strong>fungsi tujuan 299</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Catatan penting:</strong> tetangga itu memang lebih buruk, tetapi ia menghemat
+        10 menit sehingga memungkinkan satu penyisipan lanjutan yang hanya berbiaya 2 menit.
+        Hasil akhirnya <code>0-6-1-4-5-9-3-2-0</code> dengan waktu 276 menit dan
+        <strong>skor 311</strong>. Inilah alasan mengapa local search sebaiknya memakai
+        <strong>gabungan beberapa jenis gerakan</strong> dan sesekali menerima langkah yang
+        memburuk — sama persis dengan gagasan <em>simulated annealing</em>.
+      </p>
+    </div>
+
+    <div class="box box--koreksi">
+      <div class="box__t">Inilah optimum sejatinya</div>
+      <p style="margin-bottom:0">
+        Diperiksa dengan <strong>pemrograman dinamis Held–Karp</strong> atas seluruh
+        $2^{10} = 1.024$ himpunan bagian spot: nilai terbaik yang mungkin adalah
+        <strong>skor 311</strong> dengan rute <strong>0-6-1-4-5-9-3-2-0</strong> selama
+        <strong>276 menit</strong>, mengunjungi 7 spot dan melewati spot 7, 8, dan 10.
+        Jadi rangkaian konstruksi + local search di atas <strong>benar-benar sampai di optimum</strong>.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Perbandingan mutu berbagai pendekatan.</caption>
+        <thead><tr><th>Pendekatan</th><th>Rute</th><th class="num">Waktu</th><th class="num">Skor</th><th class="num">% dari optimum</th></tr></thead>
+        <tbody>
+          <tr><td>Serakah berbasis skor</td><td><code>0-9-8-5-0</code></td><td class="num">293</td><td class="num bad">212</td><td class="num bad">68%</td></tr>
+          <tr><td>Heuristik konstruksi (rasio)</td><td><code>0-2-1-4-5-9-3-0</code></td><td class="num">284</td><td class="num">307</td><td class="num">99%</td></tr>
+          <tr><td><strong>+ local search</strong></td><td><code>0-6-1-4-5-9-3-2-0</code></td><td class="num">276</td><td class="num opt"><strong>311</strong></td><td class="num opt"><strong>100%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s4-2021-jawaban-d">Jawaban (d) — Empat kromosom acak</h3>
+
+    <div class="box box--inti">
+      <div class="box__t">Cara membaca kromosom dua segmen</div>
+      <p style="margin-bottom:.5rem">
+        Panjangnya $2n = 20$ digit. <strong>Segmen 1</strong> (10 digit biner) menentukan
+        <em>apakah</em> spot ke-$i$ dikunjungi. <strong>Segmen 2</strong> (permutasi 1–10)
+        menentukan <em>urutan prioritas</em> kunjungan.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Cara dekode:</strong> baca segmen 2 dari kiri ke kanan; ambil hanya spot yang
+        bitnya bernilai 1 di segmen 1; lalu tambahkan hotel (0) di awal dan akhir.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Empat kromosom yang dibangkitkan secara acak, beserta hasil dekodenya.</caption>
+        <thead><tr><th class="num">No</th><th>Segmen 1 — dikunjungi?</th><th>Segmen 2 — urutan</th><th>Rute hasil dekode</th><th class="num">Waktu</th><th class="num">Skor</th><th>Layak?</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">1 1 1 0 1 0 0 0 0 0</td><td class="num">2 3 5 1 7 9 4 10 8 6</td><td><code>0-2-3-5-1-0</code></td><td class="num">226</td><td class="num">156</td><td class="opt">Ya (sisa 74 mnt)</td></tr>
+          <tr><td class="num">2</td><td class="num">1 1 1 1 1 1 0 0 1 0</td><td class="num">6 1 4 5 9 3 2 8 7 10</td><td><code>0-6-1-4-5-9-3-2-0</code></td><td class="num">276</td><td class="num opt"><strong>311</strong></td><td class="opt">Ya (sisa 24 mnt)</td></tr>
+          <tr><td class="num">3</td><td class="num">0 0 1 0 1 0 1 1 0 1</td><td class="num">8 3 10 5 7 2 6 1 9 4</td><td><code>0-8-3-10-5-7-0</code></td><td class="num bad">456</td><td class="num">255</td><td class="bad">Tidak — lebih 156 mnt</td></tr>
+          <tr><td class="num">4</td><td class="num">1 0 1 1 0 0 0 1 1 1</td><td class="num">9 1 8 10 3 4 2 5 6 7</td><td><code>0-9-1-8-10-3-4-0</code></td><td class="num bad">546</td><td class="num">349</td><td class="bad">Tidak — lebih 246 mnt</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="solve">
+      <summary>Contoh dekode kromosom 2, langkah demi langkah</summary>
+      <div class="inner">
+        <p>Segmen 1 = <code>1 1 1 1 1 1 0 0 1 0</code> → spot yang dikunjungi:
+          <strong>1, 2, 3, 4, 5, 6, dan 9</strong> (spot 7, 8, 10 dilewati).</p>
+        <p>Segmen 2 = <code>6 1 4 5 9 3 2 8 7 10</code>. Baca dari kiri, ambil yang bitnya 1:</p>
+        <p style="font-family:var(--font-mono);font-size:.9rem">
+          <strong>6</strong> ✓ · <strong>1</strong> ✓ · <strong>4</strong> ✓ · <strong>5</strong> ✓ ·
+          <strong>9</strong> ✓ · <strong>3</strong> ✓ · <strong>2</strong> ✓ ·
+          <s>8</s> ✗ · <s>7</s> ✗ · <s>10</s> ✗
+        </p>
+        <p>Tambahkan hotel di awal dan akhir → <code>0-6-1-4-5-9-3-2-0</code>.</p>
+        <div class="fx">
+          $$20 + 11 + 21 + 44 + 95 + 53 + 22 + 10 = 276 \le 300 \ ✓$$
+          $$4 + 35 + 62 + 54 + 89 + 55 + 12 = 311$$
+        </div>
+      </div>
+    </details>
+
+    <div class="box box--awas">
+      <div class="box__t">Dua masalah yang terlihat jelas dari keempat kromosom ini</div>
+      <ol>
+        <li><strong>Separuh kromosom acak ternyata tidak layak.</strong> Kromosom 3 dan 4
+          melampaui anggaran waktu, bahkan sangat jauh. Ini wajar: segmen biner yang
+          dibangkitkan acak cenderung memilih terlalu banyak spot.</li>
+        <li><strong>Skor mentah bisa menyesatkan.</strong> Kromosom 4 punya skor 349 —
+          tertinggi dari keempatnya — tetapi <strong>tidak bernilai apa-apa</strong>
+          karena butuh 546 menit. Fitness tidak boleh dihitung dari skor saja.</li>
+      </ol>
+      <p style="margin-bottom:0"><strong>Dua cara baku mengatasinya, sebutkan salah satu:</strong></p>
+      <ul style="margin-bottom:0">
+        <li><strong>Fungsi penalti:</strong> $\text{fitness} = \text{skor} - M \cdot \max(0,\ \text{waktu} - 300)$
+          dengan $M$ bilangan besar, sehingga kromosom tak layak otomatis tersingkir dalam seleksi.</li>
+        <li><strong>Mekanisme perbaikan (<em>repair</em>):</strong> selama waktunya melebihi 300,
+          buang spot dengan rasio skor/waktu terburuk dari rute, sampai layak.
+          Kromosom 4 misalnya, setelah dibuang spot 10 dan 8 menjadi layak kembali.</li>
+      </ul>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Soal (d) hanya minta membangkitkan — tetapi tambahkan ini</div>
+      <p style="margin-bottom:0">
+        Soal secara harfiah hanya meminta empat kromosom acak. Namun menuliskan
+        <strong>cara dekodenya</strong>, <strong>pemeriksaan kelayakan</strong>, dan
+        <strong>cara menangani kromosom tak layak</strong> hampir selalu menambah nilai —
+        karena itulah yang membedakan paham mekanisme GA dari sekadar menulis deretan angka acak.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Mengira semua spot harus dikunjungi.</strong> Soal menegaskan tidak.
+          Ini yang membedakan <em>orienteering</em> dari TSP biasa.</li>
+        <li><strong>Lupa kembali ke hotel.</strong> Berbeda dari soal GA 2020 yang rutenya terbuka,
+          di sini rutenya tertutup — waktu pulang ikut dihitung.</li>
+        <li><strong>Memilih berdasarkan skor, bukan rasio.</strong> Selisihnya besar sekali:
+          212 vs 307.</li>
+        <li><strong>Berhenti setelah heuristik konstruksi.</strong> Soal (c) secara khusus
+          meminta local search — dan di sini langkah itu benar-benar berguna.</li>
+        <li><strong>Lupa memeriksa kelayakan tetangga.</strong> Soal (c) memintanya secara
+          eksplisit: “periksa kelayakan dan tentukan fungsi tujuannya”.</li>
+      </ul>
+    </div>
+
+    <hr>
+    <h2 id="ringkasan-optimisasi">Ringkasan kilat Optimisasi</h2>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Soal</th><th>Metode</th><th>Jawaban akhir</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2020 · 1</strong></td><td>Simpleks + branch &amp; bound</td>
+            <td>Kapasitas 30 jam-orang. LP: $(0;\ 4{,}286)$, $Z = \$171{,}43$.
+              Bulat: <strong>$Z^* = \$160$</strong>, dua optimum — $(0;4)$ dan $(2;3)$.</td></tr>
+          <tr><td><strong>2020 · 2</strong></td><td>Genetic algorithm</td>
+            <td>Rute <strong>ST→CW→DG→GS→MAA→TSM, ongkos 24</strong> (kromosom 62345).
+              Enumerasi 120 rute membuktikan ini optimum global; kunci beredar berhenti di 25.</td></tr>
+          <tr><td><strong>2020 · 3</strong></td><td>Simulated annealing</td>
+            <td>Solusi awal <code>ABCDEF</code> 3.860 → setelah 5 iterasi <code>BAFEDC</code>
+              <strong>3.020</strong> (hemat 21,8%). Optimum sejati <strong>2.800</strong>
+              (<code>ADCFBE</code>) — SA meleset 7,9%.</td></tr>
+          <tr><td><strong>2021 · 1</strong></td><td>Branch &amp; bound</td>
+            <td><strong>$(0;6)$, $Z^* = 24$.</strong> Relaksasi LP sudah bulat, jadi simpul akar
+              langsung di-fathom — tidak ada pencabangan.</td></tr>
+          <tr><td><strong>2021 · 2a</strong></td><td>Transportasi, multiplier $u$–$v$</td>
+            <td>Total ongkos <strong>1.475</strong>. Batas bawah
+              <strong>$c_{23} \ge 13$</strong> (bukan 8).</td></tr>
+          <tr><td><strong>2021 · 2b</strong></td><td>Dijkstra</td>
+            <td>Rute <strong>1-2-4-5-7</strong>, peluang <strong>0,3944</strong>.</td></tr>
+          <tr><td><strong>2021 · 3</strong></td><td>Pemrograman dinamis</td>
+            <td>Produksi <strong>5 · 3 · 3 · 4</strong>, total <strong>Rp 53,46 miliar</strong>
+              (termasuk sewa gudang).</td></tr>
+          <tr><td><strong>2021 · 4</strong></td><td>Heuristik konstruksi + local search</td>
+            <td>Optimum sejati <strong>skor 311</strong>, rute 0-6-1-4-5-9-3-2-0, 276 menit.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Tiga kalimat yang merangkum Optimisasi</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Bandingkan nilai per satuan sumber daya yang paling sesak,</strong>
+          bukan nilai per unit. Itu menjelaskan hampir semua solusi LP di sini.</li>
+        <li><strong>Jangan pernah membulatkan hasil simpleks</strong> dan menyebutnya
+          solusi integer — gunakan branch &amp; bound.</li>
+        <li><strong>Selalu tutup jawaban heuristik dengan pengakuan</strong> bahwa
+          optimum global tidak dijamin. Di soal 2020·3 dan 2021·4, selisihnya memang nyata:
+          7,9% dan 32%.</li>
+      </ol>
+    </div>
+
+    <nav class="pagenav" aria-label="Navigasi halaman">
+      <a href="pemsis.html"><span>Sebelumnya</span><b>← Pemsis</b></a>
+      <a class="next" href="index.html"><span>Selanjutnya</span><b>Beranda →</b></a>
+    </nav>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer__in">
+    <div><h4>Pembahasan</h4><ul>
+      <li><a href="anstat.html">Analisis Statistika</a></li>
+      <li><a href="pemsis.html">Metodologi &amp; Pemodelan Sistem</a></li>
+      <li><a href="optimisasi.html">Metode Optimisasi</a></li>
+    </ul></div>
+    <div><h4>Latihan</h4><ul>
+      <li><a href="latihan.html">Semua latihan soal</a></li>
+      <li><a href="latihan.html#rumus">Lembar rumus kilat</a></li>
+    </ul></div>
+    <div><h4>Lain-lain</h4><ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="index.html#koreksi">Koreksi jawaban beredar</a></li>
+    </ul></div>
+  </div>
+  <div class="footer__bot">
+    <span>Pembahasan UAS · Anstat · Pemsis · Optimisasi</span>
+    <span>Dibuat untuk persiapan ujian</span>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=2"></script>
+</body>
+</html>

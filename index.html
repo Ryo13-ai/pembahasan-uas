@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembahasan UAS · Anstat, Pemsis, Optimisasi</title>
+<meta name="description" content="Pembahasan lengkap soal UAS Analisis Statistika, Metodologi &amp; Pemodelan Sistem, dan Metode Optimisasi — ditulis ulang dengan bahasa sederhana, langkah demi langkah, plus bank latihan soal.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Pembahasan UAS · Anstat, Pemsis, Optimisasi">
+<meta property="og:description" content="Pembahasan soal UAS tiga mata kuliah dengan bahasa yang mudah dipahami, lengkap dengan latihan soal.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><path d='M26 30h48M26 50h48M26 70h30' stroke='white' stroke-width='9' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">UAS</span>
+      <span>Pembahasan UAS <span class="brand__sub">· Anstat · Pemsis · Optimisasi</span></span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="index.html" aria-current="page">Beranda</a>
+      <a href="anstat.html">Anstat</a>
+      <a href="pemsis.html">Pemsis</a>
+      <a href="optimisasi.html">Optimisasi</a>
+      <a href="latihan.html">Latihan</a>
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero__badge">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    Semua hitungan diverifikasi ulang dari nol
+  </div>
+  <h1>Pembahasan UAS yang <em>benar-benar</em> bisa dipahami</h1>
+  <p class="hero__lead">
+    Tiga mata kuliah, sebelas soal ujian, dibedah satu per satu. Bukan sekadar “jawabannya 160”,
+    tetapi <strong>kenapa</strong> 160, dari mana angkanya, dan apa artinya. Ditulis dengan bahasa
+    sehari-hari, dilengkapi analogi, dan setiap langkah hitungannya ditampilkan utuh.
+  </p>
+  <div class="hero__cta">
+    <a class="btn btn--primary" href="#mulai">
+      Mulai belajar
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="btn btn--ghost" href="latihan.html">Langsung latihan soal</a>
+    <a class="btn btn--ghost" href="#koreksi">Lihat koreksi jawaban lama</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>3</b><span>mata kuliah</span></div>
+    <div class="stat"><b>18</b><span>soal UAS dibahas</span></div>
+    <div class="stat"><b>24</b><span>latihan soal</span></div>
+    <div class="stat"><b>7</b><span>koreksi jawaban beredar</span></div>
+  </div>
+</section>
+
+<!-- ===================== CARA PAKAI ===================== -->
+<section class="section" id="mulai">
+  <div class="section__head">
+    <div class="section__kicker">Mulai dari sini</div>
+    <h2>Tiga mata kuliah, satu tempat</h2>
+    <p>
+      Setiap halaman memakai pola yang sama, jadi begitu terbiasa dengan satu mata kuliah,
+      dua lainnya terasa akrab. Klik salah satu untuk masuk.
+    </p>
+  </div>
+
+  <div class="courses">
+    <a class="course" href="anstat.html" style="--tc:var(--c-anstat);--tcs:var(--c-anstat-soft)">
+      <div class="course__n">ANSTAT</div>
+      <h3>Analisis Statistika</h3>
+      <p>
+        Empat soal UAS 2021: membandingkan tiga stimulan otot, menyaring lima faktor dengan
+        separuh percobaan, mencari suhu terbaik lewat permukaan respons, dan menguji empat
+        formulasi lem secara adil.
+      </p>
+      <div class="course__tags"><span>ANOVA 2 faktor</span><span>Fractional factorial</span><span>RSM / CCD</span><span>ANCOVA</span></div>
+    </a>
+
+    <a class="course" href="pemsis.html" style="--tc:var(--c-pemsis);--tcs:var(--c-pemsis-soft)">
+      <div class="course__n">PEMSIS</div>
+      <h3>Metodologi &amp; Pemodelan Sistem</h3>
+      <p>
+        UAS 2020 dan 2022: berpikir sistem, memutus lingkaran setan kemiskinan, memilih antara
+        truk sendiri atau jasa kirim, bauran produk kabinet, produksi truk, dan antrean tongkang
+        di pelabuhan.
+      </p>
+      <div class="course__tags"><span>Systems thinking</span><span>6 elemen masalah</span><span>CATWOE</span><span>LP</span><span>Antrian M/M/1</span></div>
+    </a>
+
+    <a class="course" href="optimisasi.html" style="--tc:var(--c-optim);--tcs:var(--c-optim-soft)">
+      <div class="course__n">OPTIM</div>
+      <h3>Metode Optimisasi</h3>
+      <p>
+        UAS 2020 dan 2021: simpleks dan branch &amp; bound untuk pabrik mainan, genetic algorithm
+        untuk rute wisata, simulated annealing untuk tata letak pabrik, Dijkstra pada jaringan
+        kabel, pemrograman dinamis untuk mesin pesawat, dan pemilihan rute wisata berbatas waktu.
+      </p>
+      <div class="course__tags"><span>Simpleks</span><span>Branch &amp; bound</span><span>GA</span><span>SA</span><span>Dijkstra</span><span>DP</span></div>
+    </a>
+
+    <a class="course" href="latihan.html" style="--tc:var(--ink);--tcs:var(--surface-2)">
+      <div class="course__n">LATIH</div>
+      <h3>Bank Latihan Soal</h3>
+      <p>
+        24 soal buatan sendiri (8 per mata kuliah) dengan tingkat kesulitan setara UAS,
+        lengkap dengan pembahasan yang bisa dibuka-tutup, plus lembar rumus kilat.
+        Bisa difilter per mata kuliah.
+      </p>
+      <div class="course__tags"><span>Dengan pembahasan</span><span>Lembar rumus</span><span>Bisa difilter</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== POLA TIAP PEMBAHASAN ===================== -->
+<section class="section">
+  <div class="section__head">
+    <div class="section__kicker">Pola pembahasan</div>
+    <h2>Setiap soal dibedah dengan urutan yang sama</h2>
+    <p>Supaya Anda tahu persis apa yang akan ditemui, dan tidak tersesat di tengah hitungan panjang.</p>
+  </div>
+
+  <ol class="steps" style="max-width:74ch">
+    <li>
+      <strong>Soal aslinya</strong>
+      Ditampilkan utuh di kotak abu-abu, supaya Anda tidak perlu bolak-balik membuka berkas lain.
+    </li>
+    <li>
+      <strong>“Sebenarnya ini nanya apa, sih?”</strong>
+      Soal ujian sering ditulis berbelit. Bagian ini menerjemahkannya ke bahasa manusia —
+      satu atau dua kalimat yang jelas.
+    </li>
+    <li>
+      <strong>Analogi atau gambaran sederhana</strong>
+      Sebelum masuk rumus, dibangun dulu bayangan di kepala. Antrean tongkang jadi antrean kasir;
+      branch &amp; bound jadi permainan tebak angka.
+    </li>
+    <li>
+      <strong>Hitungan langkah demi langkah</strong>
+      Semua angka ditampilkan, termasuk angka antara. Tidak ada lompatan “lalu diperoleh…”
+      tanpa penjelasan.
+    </li>
+    <li>
+      <strong>Jawaban akhir dalam kotak hijau</strong>
+      Lengkap dengan kalimat tafsirnya: angka itu artinya apa bagi perusahaan atau peneliti.
+    </li>
+    <li>
+      <strong>Jebakan yang sering muncul</strong>
+      Kotak merah berisi kesalahan yang paling sering dilakukan di soal serupa.
+    </li>
+  </ol>
+</section>
+
+<!-- ===================== KOREKSI ===================== -->
+<section class="section" id="koreksi">
+  <div class="section__head">
+    <div class="section__kicker">Penting</div>
+    <h2>Tujuh koreksi terhadap jawaban yang beredar</h2>
+    <p>
+      Semua soal dihitung ulang dari nol — sebagian dengan enumerasi menyeluruh, jadi hasilnya
+      pasti. Ternyata ada beberapa tempat di mana kunci jawaban yang beredar keliru.
+      Berikut ringkasannya; penjelasan penuh ada di halaman masing-masing.
+    </p>
+  </div>
+
+  <div class="tablewrap" style="max-width:100%">
+    <table>
+      <thead>
+        <tr><th>Soal</th><th>Jawaban beredar</th><th>Seharusnya</th><th>Kenapa</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pemsis 2022 — Soal 1</strong><br><span style="color:var(--ink-3)">PINECAMP</span></td>
+          <td class="bad">2 truk A, 6 truk B<br>laba Rp 66 juta</td>
+          <td class="opt">5 truk A, 3 truk B<br>laba Rp 57 juta</td>
+          <td>Kapasitas perakitan di naskah asli <strong>20</strong> orang-minggu, bukan 26. Dengan 20, solusi (2, 6) melanggar kendala.</td>
+        </tr>
+        <tr>
+          <td><strong>Optim 2021 — Soal 2a(b)</strong><br><span style="color:var(--ink-3)">Transportasi</span></td>
+          <td class="bad">$c_{23} \ge 8$</td>
+          <td class="opt">$c_{23} \ge 13$</td>
+          <td>Yang dipakai harus $v_3 = 10$, bukan $v_2 = 5$. Jadi $u_2 + v_3 = 3 + 10 = 13$.</td>
+        </tr>
+        <tr>
+          <td><strong>Optim 2021 — Soal 2b</strong><br><span style="color:var(--ink-3)">Dijkstra</span></td>
+          <td class="bad">Rute 1-2-4-3-6-7<br>peluang 0,513</td>
+          <td class="opt">Rute 1-2-4-5-7<br>peluang 0,398</td>
+          <td>Busur 4→3 tidak ada di jaringan (arahnya 3→4), jadi rute itu tidak mungkin dilalui.</td>
+        </tr>
+        <tr>
+          <td><strong>Optim 2020 — Soal 2</strong><br><span style="color:var(--ink-3)">GA untuk rute wisata</span></td>
+          <td>Ongkos 25</td>
+          <td class="opt">Optimum sebenarnya 24</td>
+          <td>Bukan salah hitung — memang begitulah GA: tidak menjamin optimum global. Tetapi perlu disebutkan.</td>
+        </tr>
+        <tr>
+          <td><strong>Optim 2020 — Soal 3</strong><br><span style="color:var(--ink-3)">SA untuk tata letak</span></td>
+          <td>Biaya 3.020</td>
+          <td class="opt">Optimum sebenarnya 2.800</td>
+          <td>Sama seperti di atas: SA berhenti di optimum lokal. Enumerasi 720 kemungkinan memberi 2.800.</td>
+        </tr>
+        <tr>
+          <td><strong>Optim 2021 — Soal 3</strong><br><span style="color:var(--ink-3)">DP mesin pesawat</span></td>
+          <td class="bad">Rp 500 miliar</td>
+          <td class="opt">Rp 50,06 miliar</td>
+          <td>Salah konversi satuan: 500,6 “ratus juta” = Rp 50,06 miliar, bukan Rp 500 miliar.</td>
+        </tr>
+        <tr>
+          <td><strong>Optim 2021 — Soal 4</strong><br><span style="color:var(--ink-3)">Rute wisata berbatas waktu</span></td>
+          <td class="bad">Skor 212<br>rute 0-9-8-5-0</td>
+          <td class="opt">Optimum sebenarnya 311<br>rute 0-6-1-4-5-9-3-2-0</td>
+          <td>Heuristik serakah memilih spot berskor tertinggi lebih dulu, padahal yang langka adalah waktu. Dibuktikan dengan Held–Karp atas seluruh himpunan bagian.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box--tips" style="max-width:74ch">
+    <div class="box__t">Jangan panik melihat tabel di atas</div>
+    <p style="margin-bottom:0">
+      Justru ini kabar baik: artinya Anda tidak perlu menghafal jawaban, melainkan memahami
+      caranya. Kalau paham caranya, Anda bisa mengecek sendiri benar-salahnya sebuah jawaban —
+      dan itulah yang sebenarnya diuji di UAS.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== STRATEGI BELAJAR ===================== -->
+<section class="section">
+  <div class="section__head">
+    <div class="section__kicker">Saran</div>
+    <h2>Cara belajar yang disarankan</h2>
+  </div>
+
+  <div class="grid grid--3">
+    <div class="card">
+      <h4>H-7 · Kenali pola soal</h4>
+      <p>Baca sekali seluruh pembahasan tanpa menghitung. Tujuannya cuma satu: tahu jenis soal apa saja yang mungkin keluar.</p>
+    </div>
+    <div class="card">
+      <h4>H-5 · Kerjakan ulang di kertas</h4>
+      <p>Baca soalnya, tutup pembahasannya, kerjakan sendiri. Baru bandingkan. Bagian ini yang paling banyak menambah nilai.</p>
+    </div>
+    <div class="card">
+      <h4>H-3 · Bank latihan soal</h4>
+      <p>Buka halaman latihan, filter per mata kuliah, kerjakan dengan batas waktu seperti ujian sungguhan.</p>
+    </div>
+    <div class="card">
+      <h4>H-1 · Baca kotak merah saja</h4>
+      <p>Kotak “Awas” di tiap halaman merangkum kesalahan yang paling mahal. Membacanya ulang jauh lebih efisien daripada mengulang semua.</p>
+    </div>
+    <div class="card">
+      <h4>Saat ujian · Tulis definisi dulu</h4>
+      <p>Variabel keputusan, parameter, satuan. Banyak soal memberi nilai besar hanya untuk bagian ini, dan ia menyelamatkan Anda kalau hitungannya macet.</p>
+    </div>
+    <div class="card">
+      <h4>Saat ujian · Cek kewajaran</h4>
+      <p>Apakah jawabannya masuk akal? Produksi negatif? Peluang di atas 1? Biaya lebih besar dari semua alternatif? Lima detik mengecek bisa menyelamatkan banyak poin.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="box box--tips" style="max-width:74ch">
+    <div class="box__t">Tentang bahan ini</div>
+    <p>
+      Disusun dari berkas soal UAS Analisis Statistika 2021, Metodologi &amp; Pemodelan Sistem
+      2020 dan 2022, serta Metode Optimisasi 2020 dan 2021. Seluruh hitungan diverifikasi ulang
+      secara mandiri — beberapa dengan enumerasi menyeluruh, jadi dapat dipastikan optimumnya.
+    </p>
+    <p style="margin-bottom:0">
+      Pembahasan ini alat bantu belajar, bukan pengganti kuliah. Kalau ada perbedaan dengan
+      catatan dosen, catatan dosen yang menang — tetapi silakan periksa dulu hitungannya,
+      karena di sini semua langkahnya ditampilkan supaya bisa dicek.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__in">
+    <div>
+      <h4>Pembahasan</h4>
+      <ul>
+        <li><a href="anstat.html">Analisis Statistika</a></li>
+        <li><a href="pemsis.html">Metodologi &amp; Pemodelan Sistem</a></li>
+        <li><a href="optimisasi.html">Metode Optimisasi</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Latihan</h4>
+      <ul>
+        <li><a href="latihan.html">Semua latihan soal</a></li>
+        <li><a href="latihan.html#rumus">Lembar rumus kilat</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Lain-lain</h4>
+      <ul>
+        <li><a href="index.html#koreksi">Koreksi jawaban beredar</a></li>
+        <li><a href="index.html#mulai">Cara pakai</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bot">
+    <span>Pembahasan UAS · Anstat · Pemsis · Optimisasi</span>
+    <span>Dibuat untuk persiapan ujian</span>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=2"></script>
+</body>
+</html>

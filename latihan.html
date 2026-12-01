@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Soal UAS</title>
+<meta name="description" content="24 latihan soal dengan pembahasan lengkap untuk UAS Analisis Statistika, Metodologi & Pemodelan Sistem, dan Metode Optimisasi, plus lembar rumus kilat.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><path d='M30 52l14 14 26-30' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#content">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">UAS</span>
+      <span>Pembahasan UAS <span class="brand__sub">· Anstat · Pemsis · Optimisasi</span></span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="anstat.html">Anstat</a>
+      <a href="pemsis.html">Pemsis</a>
+      <a href="optimisasi.html">Optimisasi</a>
+      <a href="latihan.html" aria-current="page">Latihan</a>
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <details class="toc__wrap" open>
+    <summary>Daftar isi halaman</summary>
+    <aside class="toc">
+      <div class="toc__title">Di halaman ini</div>
+      <nav id="toc" aria-label="Daftar isi"></nav>
+    </aside>
+  </details>
+
+  <main class="content" id="content" style="--tc:var(--blue);--tcs:var(--blue-soft)">
+
+    <div class="phero">
+      <div class="phero__eyebrow">Latihan soal</div>
+      <h1>24 latihan soal dengan pembahasan</h1>
+      <p class="phero__lead">
+        Soal-soal ini dibuat <strong>mirip bentuknya</strong> dengan soal UAS, tetapi dengan
+        angka yang berbeda — supaya yang terlatih adalah caranya, bukan hafalan jawabannya.
+        Kerjakan dulu sendiri, baru buka pembahasannya.
+      </p>
+      <div class="phero__meta">
+        <span class="chip"><strong>8</strong> Anstat</span>
+        <span class="chip"><strong>8</strong> Pemsis</span>
+        <span class="chip"><strong>8</strong> Optimisasi</span>
+        <span class="chip"><strong>Semua</strong> ada pembahasannya</span>
+      </div>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Cara memakai halaman ini</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Sediakan kertas dan kalkulator.</strong> Jangan membaca pembahasan sambil
+          mengangguk-angguk — itu terasa seperti belajar, padahal bukan.</li>
+        <li><strong>Batasi waktunya.</strong> Beri 8–12 menit per soal, seperti di ujian sungguhan.</li>
+        <li><strong>Buka pembahasan hanya setelah menulis jawaban</strong>, meski Anda merasa salah.
+          Membandingkan jawaban sendiri dengan yang benar jauh lebih melekat daripada sekadar membaca.</li>
+        <li><strong>Tandai yang salah, ulangi besok.</strong> Soal yang sudah bisa tidak perlu diulang.</li>
+      </ol>
+    </div>
+
+    <h2 id="rumus">Lembar rumus kilat</h2>
+
+    <p>
+      Semua rumus yang dipakai di ketiga mata kuliah, dalam satu tempat.
+      Cocok dicetak atau dibuka di tab terpisah saat mengerjakan latihan.
+    </p>
+
+    <div class="box box--rumus">
+      <div class="box__t">Analisis Statistika</div>
+
+      <p style="margin-bottom:.3rem"><strong>ANOVA dua faktor dengan $n$ ulangan</strong>
+        &nbsp;($a$ taraf faktor A, $b$ taraf faktor B, $N = abn$)</p>
+      <div class="tablewrap" style="margin:.5rem 0 1rem">
+        <table>
+          <thead><tr><th>Sumber</th><th class="num">df</th><th>MS</th><th>F</th></tr></thead>
+          <tbody>
+            <tr><td>Faktor A</td><td class="num">$a-1$</td><td>$SS_A/df_A$</td><td>$MS_A/MS_E$</td></tr>
+            <tr><td>Faktor B</td><td class="num">$b-1$</td><td>$SS_B/df_B$</td><td>$MS_B/MS_E$</td></tr>
+            <tr><td>Interaksi</td><td class="num">$(a-1)(b-1)$</td><td>$SS_{AB}/df_{AB}$</td><td>$MS_{AB}/MS_E$</td></tr>
+            <tr><td>Galat</td><td class="num">$ab(n-1)$</td><td>$SS_E/df_E$</td><td>—</td></tr>
+            <tr><td>Total</td><td class="num">$N-1$</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Uji Tukey (HSD)</strong></p>
+      <div class="fx" style="margin:.3rem 0 1rem;background:transparent">
+        $$HSD = q_{\alpha;\,k;\,df_E}\sqrt{\frac{MS_E}{r}}$$
+        <div class="fx__cap">$k$ = banyaknya rata-rata yang dibandingkan; $r$ = banyaknya data di balik <em>tiap</em> rata-rata.</div>
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Rancangan faktorial fraksional $2^{k-p}$</strong></p>
+      <ul style="margin-bottom:1rem">
+        <li>Efek $= \dfrac{\text{kontras}}{n/2}$ &nbsp;($n$ = banyaknya percobaan)</li>
+        <li>$SS_{\text{efek}} = \dfrac{n\,(\text{efek})^2}{4}$</li>
+        <li><em>Defining relation</em>: kalikan tiap generator dengan dirinya; gabungkan semua
+          <em>generalized interaction</em>. Resolusi = panjang kata terpendek.</li>
+        <li>Alias: kalikan efek dengan setiap kata dalam defining relation ($X \cdot X = I$).</li>
+      </ul>
+
+      <p style="margin-bottom:.3rem"><strong>Metode Lenth</strong> (bila tidak ada ulangan)</p>
+      <div class="fx" style="margin:.3rem 0 1rem;background:transparent">
+        $$s_0 = 1{,}5\,\mathrm{median}|\hat\theta_i| \qquad
+          PSE = 1{,}5\,\mathrm{median}_{|\hat\theta_i| < 2{,}5 s_0}|\hat\theta_i| \qquad
+          ME = t_{0,975;\,d}\cdot PSE, \ d = m/3$$
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Response surface orde 2 (dua faktor)</strong></p>
+      <div class="fx" style="margin:.3rem 0 1rem;background:transparent">
+        $$\hat y = b_0 + b_1x_1 + b_2x_2 + b_{11}x_1^2 + b_{22}x_2^2 + b_{12}x_1x_2$$
+        $$\text{Titik stasioner: } \frac{\partial \hat y}{\partial x_1} = \frac{\partial \hat y}{\partial x_2} = 0
+        \qquad \mathbf{B} = \begin{pmatrix} b_{11} & b_{12}/2 \\ b_{12}/2 & b_{22}\end{pmatrix}$$
+        <div class="fx__cap">
+          Kedua <em>eigenvalue</em> negatif → maksimum · keduanya positif → minimum ·
+          tandanya berbeda → <strong>titik pelana</strong>.
+        </div>
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Uji <em>lack of fit</em></strong></p>
+      <div class="fx" style="margin:.3rem 0 1rem;background:transparent">
+        $$F = \frac{SS_{LOF}/df_{LOF}}{SS_{PE}/df_{PE}}, \qquad
+        SS_{LOF} = SS_{\text{res}} - SS_{PE}$$
+        <div class="fx__cap">$SS_{PE}$ dihitung dari pengulangan titik pusat; $df_{PE} = (\text{jumlah titik pusat}) - 1$.</div>
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>ANCOVA</strong></p>
+      <div class="fx" style="margin:.3rem 0;background:transparent">
+        $$b = \frac{E_{xy}}{E_{xx}} \qquad
+          SS_{E(\text{adj})} = E_{yy} - \frac{E_{xy}^2}{E_{xx}}, \ df = N-k-1$$
+        $$SS_{T(\text{adj})} = T_{yy} - \frac{T_{xy}^2}{T_{xx}}, \ df = N-2 \qquad
+          SS_{A(\text{adj})} = SS_{T(\text{adj})} - SS_{E(\text{adj})}, \ df = k-1$$
+        $$\bar y_{i(\text{adj})} = \bar y_i - b(\bar x_i - \bar x)$$
+      </div>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Metodologi &amp; Pemodelan Sistem</div>
+
+      <p style="margin-bottom:.3rem"><strong>Enam elemen masalah</strong></p>
+      <p style="margin-bottom:1rem" class="tx-s">
+        Decision maker (jabatan) · Objective (“me-…-kan”) · Performance measure (besaran terukur) ·
+        Decision criterion (min/maks/batas) · Alternative course of action (variabel keputusan) ·
+        Context (NSoI dan WSoI).
+      </p>
+
+      <p style="margin-bottom:.3rem"><strong>CATWOE</strong></p>
+      <p style="margin-bottom:1rem" class="tx-s">
+        <strong>C</strong>ustomer (kena akibatnya) · <strong>A</strong>ctor (menjalankan) ·
+        <strong>T</strong>ransformation (dari apa → jadi apa) · <strong>W</strong>orldview (keyakinan) ·
+        <strong>O</strong>wner (bisa menghentikan) · <strong>E</strong>nvironment (tak bisa diubah).
+        <br>Kalimat bakunya: “Sebuah sistem yang <em>dimiliki oleh</em> [O] dan <em>dijalankan oleh</em> [A]
+        untuk <em>mengubah</em> [T] <em>bagi</em> [C], <em>dengan keyakinan bahwa</em> [W],
+        <em>di dalam lingkungan</em> [E].”
+      </p>
+
+      <p style="margin-bottom:.3rem"><strong>Causal loop diagram</strong></p>
+      <p style="margin-bottom:1rem" class="tx-s">
+        Isi kotak harus <strong>kata benda yang bisa naik-turun</strong>.
+        Tanda + = searah, − = berlawanan.
+        Hitung tanda minus dalam satu putaran: <strong>genap → reinforcing (R)</strong>,
+        <strong>ganjil → balancing (B)</strong>.
+      </p>
+
+      <p style="margin-bottom:.3rem"><strong>Biaya ekuivalen tahunan</strong></p>
+      <div class="fx" style="margin:.3rem 0 1rem;background:transparent">
+        $$EAC = P \cdot \frac{i(1+i)^n}{(1+i)^n - 1}$$
+        <div class="fx__cap">$P$ = harga beli, $n$ = umur, $i$ = tingkat diskon.</div>
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Incremental analysis</strong></p>
+      <p style="margin-bottom:.3rem" class="tx-s">
+        Tambahkan sarana satu per satu, lalu hitung biaya marginal sarana ke-$k$
+        per satuan keluaran:
+      </p>
+      <div class="fx" style="margin:.3rem 0 .6rem;background:transparent">
+        $$c_k = \frac{\text{biaya tetap} + \text{biaya tak tetap} \times V_k}{V_k}$$
+        <div class="fx__cap">$V_k$ = volume yang ditangani oleh sarana ke-$k$.</div>
+      </div>
+      <p style="margin-bottom:1rem" class="tx-s">
+        Berhenti menambah sarana saat $c_k$ <strong>melebihi</strong> tarif alternatif luar.
+      </p>
+
+      <p style="margin-bottom:.3rem"><strong>Antrean M/M/1</strong></p>
+      <div class="fx" style="margin:.3rem 0 1rem;background:transparent">
+        $$\rho = \frac{\lambda}{\mu} \quad
+          P_0 = 1-\rho \quad
+          L = \frac{\rho}{1-\rho} \quad
+          L_q = \frac{\rho^2}{1-\rho} \quad
+          W = \frac{1}{\mu-\lambda} \quad W_q = \rho W$$
+        <div class="fx__cap">Hukum Little: $L = \lambda W$ dan $L_q = \lambda W_q$. Syarat stabil: $\rho &lt; 1$.</div>
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Simulasi — variat eksponensial</strong></p>
+      <div class="fx" style="margin:.3rem 0;background:transparent">
+        $$X = -\text{rata-rata} \times \ln(1-u), \qquad u \sim U(0,1)$$
+        $$\text{Mulai}_n = \max(\text{Datang}_n,\ \text{Selesai}_{n-1}), \qquad
+          \text{Tunggu}_n = \text{Mulai}_n - \text{Datang}_n$$
+      </div>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Metode Optimisasi</div>
+
+      <p style="margin-bottom:.3rem"><strong>Simpleks</strong></p>
+      <ul style="margin-bottom:1rem">
+        <li>Kendala $\le$ → tambah <em>slack</em>; $\ge$ → kurangi <em>surplus</em> lalu tambah
+          <em>artificial</em>; $=$ → tambah <em>artificial</em>.</li>
+        <li>Maksimisasi: kolom masuk = $c_j - z_j$ <strong>terbesar positif</strong>;
+          baris keluar = <strong>rasio RHS ÷ koefisien positif terkecil</strong>.</li>
+        <li>Optimal bila semua $c_j - z_j \le 0$. Variabel artificial harus bernilai 0 di akhir.</li>
+      </ul>
+
+      <p style="margin-bottom:.3rem"><strong>Branch and bound</strong> (maksimisasi)</p>
+      <ul style="margin-bottom:1rem">
+        <li>Selesaikan relaksasi LP. Bila sudah bulat → <em>fathom</em>, selesai.</li>
+        <li>Pilih variabel pecahan $x_j = f$. Cabangkan: $x_j \le \lfloor f \rfloor$ dan $x_j \ge \lceil f \rceil$.</li>
+        <li>Pangkas bila: tak layak · sudah bulat (catat sebagai <em>incumbent</em>) ·
+          batas atas $\le$ incumbent.</li>
+      </ul>
+
+      <p style="margin-bottom:.3rem"><strong>Transportasi — multiplier $u$ dan $v$</strong></p>
+      <div class="fx" style="margin:.3rem 0 1rem;background:transparent">
+        $$\text{sel basis: } c_{ij} = u_i + v_j \qquad
+          \text{sel non-basis: } \bar c_{ij} = c_{ij} - (u_i+v_j) \ge 0$$
+        <div class="fx__cap">
+          Tetapkan $u_1 = 0$ bila $u,v$ belum diketahui. Jumlah sel basis harus $m+n-1$.
+          Nilai dual: $Z = \sum u_i s_i + \sum v_j d_j$.
+        </div>
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Dijkstra untuk peluang</strong></p>
+      <div class="fx" style="margin:.3rem 0 1rem;background:transparent">
+        $$w = -\log p \quad\Longrightarrow\quad \text{jalur terpendek} = \text{peluang terbesar},
+        \qquad p^* = 10^{-d^*}$$
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Pemrograman dinamis — persediaan</strong></p>
+      <div class="fx" style="margin:.3rem 0 1rem;background:transparent">
+        $$f_t(s_t) = \min_{x_t}\big\{ c_t x_t + h_t(s_t+x_t-d_t) + f_{t+1}(s_t+x_t-d_t) \big\}$$
+        $$s_{t+1} = s_t + x_t - d_t, \qquad f_{T+1} = 0$$
+        <div class="fx__cap">Menimbun menguntungkan hanya bila $c_t + h_t &lt; c_{t+1}$.</div>
+      </div>
+
+      <p style="margin-bottom:.3rem"><strong>Genetic algorithm</strong></p>
+      <ul style="margin-bottom:1rem">
+        <li>Minimisasi → fitness dibalik: $f = 1/\text{ongkos}$ atau $f = \text{ongkos}_{\max} - \text{ongkos}$.</li>
+        <li>Roulette: $P_i = f_i / \sum f_j$, lalu bandingkan bilangan acak dengan kumulatifnya.</li>
+        <li>Permutasi → pakai <strong>Order Crossover</strong>: salin sepotong dari induk 1,
+          sisanya diisi dari induk 2 menurut urutan, melewati yang sudah ada.</li>
+      </ul>
+
+      <p style="margin-bottom:.3rem"><strong>Simulated annealing</strong></p>
+      <div class="fx" style="margin:.3rem 0;background:transparent">
+        $$P(\text{terima}) = \begin{cases} 1 & \Delta \le 0 \\ e^{-\Delta/T} & \Delta > 0 \end{cases}
+        \qquad T \leftarrow \alpha T$$
+        <div class="fx__cap">Simpan selalu solusi <strong>terbaik yang pernah ditemui</strong>, bukan solusi terakhir.</div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2 id="soal-latihan">Soal latihan</h2>
+
+    <p>
+      Menampilkan <strong id="qcount">24</strong> soal.
+      Saring berdasarkan mata kuliah, atau buka semua pembahasan sekaligus.
+    </p>
+
+    <div class="qfilter" id="qfilter" role="group" aria-label="Saring soal">
+      <button type="button" data-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" data-filter="anstat" aria-pressed="false">Anstat</button>
+      <button type="button" data-filter="pemsis" aria-pressed="false">Pemsis</button>
+      <button type="button" data-filter="optim" aria-pressed="false">Optimisasi</button>
+    </div>
+
+    <p><button class="iconbtn" id="toggleAll" type="button" style="width:auto;padding:.45rem 1rem;border-radius:9px;font-size:.85rem">Buka semua pembahasan</button></p>
+
+    <h3 id="latihan-anstat">Analisis Statistika</h3>
+
+    <article class="qcard" data-topic="anstat" id="L1">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L1</span><span class="tag">ANOVA dua faktor</span><span class="tag">10 menit</span></div>
+        <h3 style="font-size:1.1rem">Melengkapi tabel ANOVA</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah percobaan menguji <strong>4 jenis pupuk</strong> pada <strong>3 varietas padi</strong>,
+          setiap kombinasi diulang <strong>4 kali</strong>. Diketahui
+          $SS_{\text{pupuk}} = 240$, $SS_{\text{varietas}} = 180$, $SS_{\text{interaksi}} = 120$,
+          dan $SS_{\text{galat}} = 288$.
+        </p>
+        <p style="margin-bottom:0">
+          Lengkapi tabel ANOVA (df, MS, F), lalu simpulkan pada taraf 5%.
+          <br><span class="tx-s">$F_{0,05;3;36}=2{,}87$ · $F_{0,05;2;36}=3{,}26$ · $F_{0,05;6;36}=2{,}36$</span>
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p>$a = 4$, $b = 3$, $n = 4$, sehingga $N = 48$.</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Sumber</th><th class="num">SS</th><th class="num">df</th><th class="num">MS</th><th class="num">F</th><th class="num">F tabel</th><th>Keputusan</th></tr></thead>
+                <tbody>
+                  <tr><td>Pupuk (A)</td><td class="num">240</td><td class="num">$4-1=3$</td><td class="num">80</td><td class="num">10,00</td><td class="num">2,87</td><td class="opt">Signifikan</td></tr>
+                  <tr><td>Varietas (B)</td><td class="num">180</td><td class="num">$3-1=2$</td><td class="num">90</td><td class="num">11,25</td><td class="num">3,26</td><td class="opt">Signifikan</td></tr>
+                  <tr><td>Interaksi</td><td class="num">120</td><td class="num">$3\times2=6$</td><td class="num">20</td><td class="num">2,50</td><td class="num">2,36</td><td class="opt">Signifikan</td></tr>
+                  <tr><td>Galat</td><td class="num">288</td><td class="num">$12\times3=36$</td><td class="num">8</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
+                  <tr><td>Total</td><td class="num">828</td><td class="num">47</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box box--jawab" style="margin-top:1rem">
+              <div class="box__t">Kesimpulan</div>
+              <p style="margin-bottom:0">
+                <strong>Ketiganya signifikan.</strong> Karena interaksinya signifikan
+                (meski tipis: 2,50 vs 2,36), efek utama <strong>tidak boleh dibaca sendirian</strong> —
+                pupuk terbaik bergantung pada varietas yang ditanam. Langkah berikutnya:
+                buat plot interaksi dan bandingkan rata-rata sel, bukan rata-rata marginal.
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Yang sering salah:</strong> memakai $df_E = (a-1)(b-1) = 6$.
+              Dengan ulangan, $df_E = ab(n-1) = 36$.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="anstat" id="L2">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L2</span><span class="tag">Uji Tukey</span><span class="tag">8 menit</span></div>
+        <h3 style="font-size:1.1rem">Perlakuan mana yang benar-benar berbeda?</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Lima perlakuan diuji, masing-masing dengan <strong>6 ulangan</strong>.
+          ANOVA memberi $MS_{\text{galat}} = 24$ dan $F$ yang signifikan.
+          Rata-rata tiap perlakuan: <strong>P1 = 42, P2 = 38, P3 = 51, P4 = 44, P5 = 36</strong>.
+        </p>
+        <p style="margin-bottom:0">
+          Dengan uji Tukey pada $\alpha = 0{,}05$ ($q_{0,05;5;25} = 4{,}15$),
+          perlakuan mana saja yang berbeda nyata dari perlakuan terbaik?
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p>Derajat bebas galat: $df_E = k(r-1) = 5(6-1) = 25$. ✓ sesuai tabel $q$.</p>
+            <div class="fx">
+              $$HSD = 4{,}15 \times \sqrt{\frac{24}{6}} = 4{,}15 \times \sqrt{4} = 4{,}15 \times 2 = \textbf{8,30}$$
+            </div>
+            <p>Perlakuan terbaik adalah <strong>P3 (51)</strong>. Bandingkan selisihnya:</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Pasangan</th><th class="num">Selisih</th><th class="num">vs HSD = 8,30</th><th>Kesimpulan</th></tr></thead>
+                <tbody>
+                  <tr><td>P3 − P5</td><td class="num">15</td><td class="num">&gt;</td><td class="opt">Berbeda nyata</td></tr>
+                  <tr><td>P3 − P2</td><td class="num">13</td><td class="num">&gt;</td><td class="opt">Berbeda nyata</td></tr>
+                  <tr><td>P3 − P1</td><td class="num">9</td><td class="num">&gt;</td><td class="opt">Berbeda nyata</td></tr>
+                  <tr><td>P3 − P4</td><td class="num">7</td><td class="num">&lt;</td><td class="bad">Tidak berbeda</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box box--jawab" style="margin-top:1rem">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                P3 berbeda nyata dari <strong>P1, P2, dan P5</strong>, tetapi
+                <strong>tidak berbeda nyata dari P4</strong>. Jadi kelompok terbaiknya adalah
+                <strong>{P3, P4}</strong> — keduanya bisa direkomendasikan, dan pilihan di
+                antara keduanya sebaiknya didasarkan pada pertimbangan lain (biaya,
+                ketersediaan, kemudahan).
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="anstat" id="L3">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L3</span><span class="tag">Fractional factorial</span><span class="tag">10 menit</span></div>
+        <h3 style="font-size:1.1rem">Defining relation dan resolusi</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah rancangan <strong>$2^{6-2}$</strong> dibangun dengan generator
+          <strong>$E = ABC$</strong> dan <strong>$F = BCD$</strong>.
+        </p>
+        <p style="margin-bottom:0">
+          (a) Tentukan <em>defining relation</em> lengkapnya.
+          (b) Berapa resolusinya?
+          (c) Tuliskan seluruh alias dari efek utama $A$.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>(a)</strong> Ubah tiap generator menjadi kata pembangun dengan mengalikan kedua ruas:</p>
+            <div class="fx">
+              $$E = ABC \;\Rightarrow\; I = ABCE \qquad\qquad F = BCD \;\Rightarrow\; I = BCDF$$
+            </div>
+            <p>
+              Lalu hitung <em>generalized interaction</em>, yaitu hasil kali keduanya
+              (huruf kembar saling meniadakan):
+            </p>
+            <div class="fx">
+              $$ABCE \times BCDF = A\,B^2C^2\,D\,E\,F = ADEF$$
+            </div>
+            <div class="box box--jawab" style="margin:1rem 0">
+              <div class="box__t">(a) Defining relation</div>
+              <div class="fx" style="margin:.3rem 0;background:transparent">
+                $$I = ABCE = BCDF = ADEF$$
+              </div>
+            </div>
+            <p>
+              <strong>(b)</strong> Panjang kata-katanya 4, 4, dan 4. Yang terpendek adalah
+              <strong>4</strong>, jadi rancangan ini <strong>beresolusi IV</strong>
+              ($2^{6-2}_{IV}$).
+            </p>
+            <p class="tx-s">
+              Artinya: efek utama bersih dari interaksi 2 faktor, tetapi
+              <strong>interaksi 2 faktor saling bercampur satu sama lain</strong> —
+              inilah ciri khas resolusi IV.
+            </p>
+            <p><strong>(c)</strong> Kalikan $A$ dengan setiap kata dalam defining relation:</p>
+            <div class="fx">
+              $$A \cdot ABCE = BCE \qquad A \cdot BCDF = ABCDF \qquad A \cdot ADEF = DEF$$
+            </div>
+            <div class="box box--jawab">
+              <div class="box__t">(c) Alias efek utama A</div>
+              <div class="fx" style="margin:.3rem 0;background:transparent">
+                $$A = BCE = ABCDF = DEF$$
+              </div>
+              <p style="margin-bottom:0" class="tx-s">
+                Semua aliasnya berupa interaksi 3 faktor atau lebih — aman diabaikan menurut
+                prinsip <em>sparsity of effects</em>.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="anstat" id="L4">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L4</span><span class="tag">Metode Lenth</span><span class="tag">10 menit</span></div>
+        <h3 style="font-size:1.1rem">Menguji efek tanpa ulangan</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah percobaan faktorial tanpa ulangan menghasilkan <strong>7 efek</strong> berikut:
+        </p>
+        <div class="tablewrap" style="margin:.8rem 0">
+          <table>
+            <thead><tr><th>Efek</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">AB</th><th class="num">AC</th><th class="num">BC</th></tr></thead>
+            <tbody><tr><th>Nilai</th><td class="num">68,2</td><td class="num">−31,5</td><td class="num">12,8</td><td class="num">−9,4</td><td class="num">6,2</td><td class="num">−4,1</td><td class="num">2,6</td></tr></tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Dengan metode Lenth, tentukan $PSE$ dan <em>margin of error</em>, lalu
+          sebutkan efek mana yang signifikan. <span class="tx-s">$t_{0,975;2} = 4{,}303$</span>
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <ol class="steps">
+              <li><strong>Urutkan nilai mutlaknya.</strong>
+                2,6 · 4,1 · 6,2 · <strong>9,4</strong> · 12,8 · 31,5 · 68,2.
+                Ada 7 nilai, jadi mediannya yang ke-4 = <strong>9,4</strong>.</li>
+              <li><strong>Taksiran awal.</strong>
+                $s_0 = 1{,}5 \times 9{,}4 = \textbf{14,1}$</li>
+              <li><strong>Buang efek besar.</strong> Ambang $2{,}5 s_0 = 35{,}25$.
+                Yang lolos (di bawah ambang): 2,6 · 4,1 · 6,2 · 9,4 · 12,8 · 31,5 —
+                enam nilai, jadi mediannya rata-rata dua nilai tengah:
+                $(6{,}2 + 9{,}4)/2 = 7{,}8$. <em>(Hanya A = 68,2 yang terbuang.)</em></li>
+              <li><strong>Hitung PSE.</strong>
+                $PSE = 1{,}5 \times 7{,}8 = \textbf{11,7}$</li>
+              <li><strong>Margin of error.</strong> $d = m/3 = 7/3 \approx 2$, sehingga
+                <div class="fx" style="margin:.5rem 0">$$ME = t_{0,975;2} \times PSE = 4{,}303 \times 11{,}7 = \textbf{50,3}$$</div>
+              </li>
+            </ol>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                Hanya efek dengan $|\text{efek}| &gt; 50{,}3$ yang signifikan, yaitu
+                <strong>efek A saja (68,2)</strong>. Efek B (−31,5) adalah yang terbesar
+                berikutnya tetapi masih di bawah ambang.
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Catatan:</strong> dengan hanya 7 efek, ambang Lenth memang longgar
+              ($t$ untuk $d = 2$ besar sekali). Makin banyak efek yang ditaksir,
+              makin tajam ujinya — pada $2^{5-1}$ dengan 15 efek, $d = 5$ dan $t = 2{,}571$.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="anstat" id="L5">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L5</span><span class="tag">Response surface</span><span class="tag">12 menit</span></div>
+        <h3 style="font-size:1.1rem">Titik stasioner dan jenisnya</h3>
+      </div>
+      <div class="qcard__body">
+        <p>Sebuah percobaan CCD menghasilkan model orde dua berikut:</p>
+        <div class="fx" style="margin:.8rem 0">
+          $$\hat y = 60 + 4x_1 + 6x_2 - 2x_1^2 - 3x_2^2 + 2x_1x_2$$
+        </div>
+        <p style="margin-bottom:0">
+          (a) Tentukan titik stasionernya. (b) Berapa $\hat y$ di titik itu?
+          (c) Apakah titik itu maksimum, minimum, atau pelana? Buktikan.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>(a)</strong> Turunkan terhadap kedua variabel, samakan dengan nol:</p>
+            <div class="fx">
+              $$\frac{\partial \hat y}{\partial x_1} = 4 - 4x_1 + 2x_2 = 0
+              \qquad \frac{\partial \hat y}{\partial x_2} = 6 - 6x_2 + 2x_1 = 0$$
+            </div>
+            <p>Dari persamaan pertama: $x_1 = 1 + 0{,}5x_2$. Masukkan ke persamaan kedua:</p>
+            <div class="fx">
+              $$6 - 6x_2 + 2(1 + 0{,}5x_2) = 0 \;\Longrightarrow\; 8 - 5x_2 = 0
+              \;\Longrightarrow\; \boxed{x_2 = 1{,}6}, \quad \boxed{x_1 = 1{,}8}$$
+            </div>
+            <p><strong>(b)</strong> Masukkan kembali ke model:</p>
+            <div class="fx">
+              $$\hat y = 60 + 7{,}2 + 9{,}6 - 6{,}48 - 7{,}68 + 5{,}76 = \textbf{68,4}$$
+            </div>
+            <p><strong>(c)</strong> Susun matriks kelengkungan — perhatikan bahwa koefisien
+              suku silang <strong>dibagi dua</strong> di luar diagonal:</p>
+            <div class="fx">
+              $$\mathbf{B} = \begin{pmatrix} -2 & 1 \\ 1 & -3 \end{pmatrix},
+              \qquad \text{trace} = -5, \quad \det = 6 - 1 = 5$$
+              $$\lambda^2 + 5\lambda + 5 = 0 \;\Longrightarrow\;
+              \lambda = \frac{-5 \pm \sqrt{5}}{2}
+              \;\Longrightarrow\; \lambda_1 = -1{,}382,\ \lambda_2 = -3{,}618$$
+            </div>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                Titik stasioner $(1{,}8;\ 1{,}6)$ dengan $\hat y = \textbf{68,4}$.
+                <strong>Kedua eigenvalue negatif</strong>, jadi ini benar-benar sebuah
+                <strong>maksimum</strong> — tidak perlu <em>ridge analysis</em>.
+                Nilai $|\lambda_2| &gt; |\lambda_1|$ berarti permukaannya menurun lebih curam
+                pada arah eigenvektor kedua, sehingga kesalahan pengaturan pada arah itu
+                lebih merugikan.
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Pemeriksaan cepat:</strong> karena titik stasionernya berada di dalam
+              daerah percobaan (biasanya $|x| \le 2$ pada CCD) dan $\hat y$ di situ
+              lebih tinggi daripada di titik pusat ($\hat y = 60$), hasilnya masuk akal.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="anstat" id="L6">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L6</span><span class="tag">Lack of fit</span><span class="tag">8 menit</span></div>
+        <h3 style="font-size:1.1rem">Apakah modelnya sudah memadai?</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah model regresi memberi $SS_{\text{residual}} = 150$ dengan $df = 8$.
+          Percobaan itu memuat <strong>5 pengulangan titik pusat</strong> dengan hasil
+          <strong>72, 75, 78, 74, 76</strong>.
+        </p>
+        <p style="margin-bottom:0">
+          Lakukan uji <em>lack of fit</em> pada $\alpha = 0{,}05$.
+          <span class="tx-s">$F_{0,05;4;4} = 6{,}39$</span>
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>1. Galat murni dari titik pusat.</strong> Rata-ratanya $= 375/5 = 75$.</p>
+            <div class="fx">
+              $$SS_{PE} = (-3)^2 + 0^2 + 3^2 + (-1)^2 + 1^2 = 9+0+9+1+1 = \textbf{20},
+              \qquad df_{PE} = 5 - 1 = 4$$
+            </div>
+            <p><strong>2. Sisanya adalah ketidakcocokan model.</strong></p>
+            <div class="fx">
+              $$SS_{LOF} = 150 - 20 = \textbf{130}, \qquad df_{LOF} = 8 - 4 = 4$$
+            </div>
+            <p><strong>3. Uji F.</strong></p>
+            <div class="fx">
+              $$F = \frac{130/4}{20/4} = \frac{32{,}5}{5{,}0} = \textbf{6,50}$$
+            </div>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                $6{,}50 &gt; 6{,}39$, jadi <strong>lack of fit SIGNIFIKAN</strong> pada taraf 5%.
+                Model yang dipakai <strong>belum memadai</strong>: masih ada pola sistematis
+                dalam data yang tidak tertangkap. Perlu ditambahkan suku orde lebih tinggi,
+                suku interaksi, atau dilakukan transformasi pada respons.
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Perhatikan betapa tipisnya:</strong> 6,50 vs 6,39. Pada $\alpha = 0{,}01$
+              ($F = 15{,}98$) kesimpulannya terbalik. Selalu sebutkan taraf nyata yang dipakai,
+              dan kalau hasilnya setipis ini, katakan juga.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="anstat" id="L7">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L7</span><span class="tag">ANCOVA</span><span class="tag">12 menit</span></div>
+        <h3 style="font-size:1.1rem">Tabel ANCOVA dari jumlah kuadrat</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Empat perlakuan diuji pada <strong>20 unit percobaan</strong> (5 per perlakuan),
+          dengan satu kovariat $x$. Diketahui:
+        </p>
+        <div class="tablewrap" style="margin:.8rem 0">
+          <table>
+            <thead><tr><th>Sumber</th><th class="num">$S_{xx}$</th><th class="num">$S_{yy}$</th><th class="num">$S_{xy}$</th></tr></thead>
+            <tbody>
+              <tr><th>Total</th><td class="num">46</td><td class="num">150</td><td class="num">−58</td></tr>
+              <tr><th>Galat</th><td class="num">40</td><td class="num">120</td><td class="num">−50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Susun tabel ANCOVA dan simpulkan pada $\alpha = 0{,}05$.
+          <span class="tx-s">$F_{0,05;3;15} = 3{,}287$</span>
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>1. Kemiringan regresi dalam kelompok.</strong></p>
+            <div class="fx">$$b = \frac{E_{xy}}{E_{xx}} = \frac{-50}{40} = \textbf{−1,25}$$</div>
+            <p class="tx-s">Setiap kenaikan 1 satuan $x$ menurunkan $y$ sebesar 1,25 satuan.</p>
+            <p><strong>2. Bersihkan pengaruh kovariat.</strong></p>
+            <div class="fx">
+              $$SS_{E(\text{adj})} = 120 - \frac{(-50)^2}{40} = 120 - 62{,}5 = \textbf{57,5},
+              \quad df = 20-4-1 = 15$$
+              $$SS_{T(\text{adj})} = 150 - \frac{(-58)^2}{46} = 150 - 73{,}13 = \textbf{76,87},
+              \quad df = 20-2 = 18$$
+              $$SS_{A(\text{adj})} = 76{,}87 - 57{,}5 = \textbf{19,37}, \quad df = 3$$
+            </div>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Sumber</th><th class="num">SS</th><th class="num">df</th><th class="num">MS</th><th class="num">F</th></tr></thead>
+                <tbody>
+                  <tr><td>Perlakuan (disesuaikan)</td><td class="num">19,37</td><td class="num">3</td><td class="num">6,457</td><td class="num">1,68</td></tr>
+                  <tr><td>Galat (disesuaikan)</td><td class="num">57,50</td><td class="num">15</td><td class="num">3,833</td><td class="num">—</td></tr>
+                  <tr><td>Total (disesuaikan)</td><td class="num">76,87</td><td class="num">18</td><td class="num">—</td><td class="num">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box box--jawab" style="margin-top:1rem">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                $F = 1{,}68 &lt; 3{,}287$ → <strong>keempat perlakuan tidak berbeda nyata</strong>
+                setelah pengaruh kovariat dibersihkan. Perlu diperiksa juga apakah kovariatnya
+                memang berguna: $F_\beta = (62{,}5)/3{,}833 = 16{,}3$, jauh di atas
+                $F_{0,05;1;15} = 4{,}54$ — jadi <strong>kovariat memang perlu dimasukkan</strong>,
+                meskipun kesimpulan tentang perlakuannya negatif.
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Yang sering salah:</strong> $df$ galat. Satu derajat bebas “hilang”
+              untuk menaksir $b$, jadi $15$, bukan 16.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="anstat" id="L8">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L8</span><span class="tag">Rata-rata terkoreksi</span><span class="tag">5 menit</span></div>
+        <h3 style="font-size:1.1rem">Menyetarakan kondisi antar perlakuan</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Lanjutan dari L7. Diketahui $b = -1{,}25$ dan rata-rata kovariat keseluruhan
+          $\bar x = 12{,}0$. Untuk perlakuan A, rata-rata respons $\bar y_A = 50{,}4$
+          dan rata-rata kovariat $\bar x_A = 13{,}5$.
+        </p>
+        <p style="margin-bottom:0">
+          (a) Hitung rata-rata terkoreksi perlakuan A.
+          (b) Jelaskan mengapa nilainya <em>naik</em> dibanding rata-rata mentahnya.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <div class="fx">
+              $$\bar y_{A(\text{adj})} = \bar y_A - b(\bar x_A - \bar x)
+              = 50{,}4 - (-1{,}25)(13{,}5 - 12{,}0)$$
+              $$= 50{,}4 + 1{,}25 \times 1{,}5 = 50{,}4 + 1{,}875 = \textbf{52,275}$$
+            </div>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban (a)</div>
+              <p style="margin-bottom:0">Rata-rata terkoreksi perlakuan A = <strong>52,275</strong>.</p>
+            </div>
+            <p style="margin-top:1rem"><strong>(b) Mengapa naik?</strong></p>
+            <p style="margin-bottom:0">
+              Perlakuan A kebetulan diuji pada kondisi yang <strong>merugikan</strong>:
+              rata-rata kovariatnya 13,5, lebih tinggi 1,5 satuan dari rata-rata umum 12,0.
+              Karena $b$ bernilai negatif, nilai $x$ yang lebih tinggi <em>menurunkan</em> $y$.
+              Jadi perlakuan A sebenarnya “dirugikan” sebesar $1{,}25 \times 1{,}5 = 1{,}875$
+              satuan oleh kondisi pengujiannya. Koreksi ANCOVA mengembalikan kerugian itu,
+              sehingga perbandingan antar perlakuan menjadi adil —
+              seolah semuanya diuji pada $x = 12{,}0$.
+            </p>
+            <div class="box box--tips" style="margin-top:1rem">
+              <div class="box__t">Cara mengingat arah koreksinya</div>
+              <p style="margin-bottom:0">
+                Tanda koreksinya adalah <strong>kebalikan</strong> dari
+                $b \times (\bar x_i - \bar x)$. Praktisnya: kalau sebuah perlakuan diuji pada
+                kondisi yang <em>menguntungkan</em>, nilainya akan <em>diturunkan</em>;
+                kalau diuji pada kondisi yang <em>merugikan</em>, nilainya <em>dinaikkan</em>.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <h3 id="latihan-pemsis">Metodologi &amp; Pemodelan Sistem</h3>
+
+    <article class="qcard" data-topic="pemsis" id="L9">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L9</span><span class="tag">6 elemen masalah</span><span class="tag">10 menit</span></div>
+        <h3 style="font-size:1.1rem">Merumuskan masalah sebuah klinik</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah klinik pratama mengalami antrean panjang pada jam sibuk sore hari.
+          Pasien sering pulang sebelum dilayani. Kepala klinik mempertimbangkan beberapa
+          pilihan: menambah jam praktik dokter, menambah satu dokter paruh waktu, atau
+          menerapkan sistem janji temu daring. Anggaran operasional terbatas, dan
+          tarif layanan diatur oleh BPJS sehingga tidak bisa diubah.
+        </p>
+        <p style="margin-bottom:0">
+          Sebutkan <strong>6 elemen masalahnya</strong> dan tuliskan pernyataan
+          <strong>sistem relevan</strong> dengan kerangka CATWOE.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Elemen</th><th>Isi</th></tr></thead>
+                <tbody>
+                  <tr><th>Decision maker</th><td>Kepala klinik pratama</td></tr>
+                  <tr><th>Objective</th><td>Mengurangi waktu tunggu pasien pada jam sibuk tanpa melampaui anggaran operasional</td></tr>
+                  <tr><th>Performance measure</th><td>Rata-rata waktu tunggu pasien (menit) dan persentase pasien yang pulang sebelum dilayani</td></tr>
+                  <tr><th>Decision criterion</th><td>Waktu tunggu rata-rata seminimum mungkin, dengan syarat tambahan biaya tidak melebihi anggaran yang tersedia</td></tr>
+                  <tr><th>Alternative course of action</th><td>Banyaknya jam praktik tambahan; jumlah dokter paruh waktu yang direkrut; diterapkan atau tidaknya sistem janji temu daring</td></tr>
+                  <tr><th>Context</th><td><strong>NSoI:</strong> unit pelayanan rawat jalan klinik pada jam sibuk.<br><strong>WSoI:</strong> klinik secara keseluruhan beserta pasien, BPJS, dan fasilitas rujukan di sekitarnya</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="tablewrap" style="margin-top:1rem">
+              <table>
+                <thead><tr><th>CATWOE</th><th>Isi</th></tr></thead>
+                <tbody>
+                  <tr><th>Customer</th><td>Pasien rawat jalan klinik</td></tr>
+                  <tr><th>Actor</th><td>Dokter, perawat, dan petugas pendaftaran</td></tr>
+                  <tr><th>Transformation</th><td><strong>Pasien yang menunggu lama dan sebagian batal dilayani → pasien yang terlayani dalam waktu tunggu yang wajar</strong></td></tr>
+                  <tr><th>Worldview</th><td>Waktu tunggu yang panjang terutama disebabkan oleh penumpukan kedatangan, bukan oleh lambatnya pelayanan — sehingga pengaturan kedatangan dan penambahan kapasitas dapat mengatasinya</td></tr>
+                  <tr><th>Owner</th><td>Pemilik/yayasan klinik</td></tr>
+                  <tr><th>Environment</th><td>Tarif yang diatur BPJS, pola kedatangan pasien, ketersediaan dokter di wilayah itu, dan anggaran operasional</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box box--jawab" style="margin-top:1rem">
+              <div class="box__t">Pernyataan sistem relevan</div>
+              <p style="margin-bottom:0">
+                “Sebuah sistem yang dimiliki oleh pemilik klinik dan dijalankan oleh dokter beserta
+                staf, yang <strong>mengubah pasien yang menunggu lama dan sebagian batal dilayani
+                menjadi pasien yang terlayani dalam waktu tunggu yang wajar</strong>, melalui
+                pengaturan jam praktik, penambahan tenaga dokter, dan penjadwalan kedatangan,
+                di dalam lingkungan tarif BPJS, pola kedatangan pasien, dan anggaran yang
+                tidak dapat diubahnya.”
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Yang sering salah:</strong> menulis <em>decision maker</em> = “klinik”
+              (itu organisasi, bukan pengambil keputusan), dan <em>performance measure</em> =
+              “pelayanan yang baik” (tidak terukur). Keduanya harus konkret dan bisa diangkakan.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="pemsis" id="L10">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L10</span><span class="tag">Causal loop diagram</span><span class="tag">8 menit</span></div>
+        <h3 style="font-size:1.1rem">Reinforcing atau balancing?</h3>
+      </div>
+      <div class="qcard__body">
+        <p>Perhatikan rantai sebab-akibat berikut tentang kemacetan kota:</p>
+        <div class="tablewrap" style="margin:.8rem 0">
+          <table>
+            <thead><tr><th class="num">No</th><th>Panah</th><th>Bacaan</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1</td><td>Tingkat kemacetan → Tekanan melebarkan jalan</td><td>Makin macet, makin besar desakan untuk melebarkan jalan</td></tr>
+              <tr><td class="num">2</td><td>Tekanan melebarkan jalan → Kapasitas jalan</td><td>Makin besar desakan, makin besar kapasitas yang dibangun</td></tr>
+              <tr><td class="num">3</td><td>Kapasitas jalan → Waktu tempuh</td><td>Makin besar kapasitas, makin singkat waktu tempuh</td></tr>
+              <tr><td class="num">4</td><td>Waktu tempuh → Daya tarik berkendara mobil</td><td>Makin lama waktu tempuh, makin tidak menarik membawa mobil</td></tr>
+              <tr><td class="num">5</td><td>Daya tarik berkendara mobil → Jumlah mobil di jalan</td><td>Makin menarik, makin banyak mobil</td></tr>
+              <tr><td class="num">6</td><td>Jumlah mobil di jalan → Tingkat kemacetan</td><td>Makin banyak mobil, makin macet</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          (a) Beri tanda + atau − pada tiap panah.
+          (b) Lingkaran ini <em>reinforcing</em> atau <em>balancing</em>?
+          (c) Apa artinya bagi kebijakan pelebaran jalan?
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th class="num">No</th><th>Panah</th><th class="num">Tanda</th><th>Alasan</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td>Kemacetan → Tekanan melebarkan jalan</td><td class="num opt">+</td><td>Searah</td></tr>
+                  <tr><td class="num">2</td><td>Tekanan → Kapasitas jalan</td><td class="num opt">+</td><td>Searah</td></tr>
+                  <tr><td class="num">3</td><td>Kapasitas jalan → Waktu tempuh</td><td class="num bad">−</td><td>Kapasitas naik, waktu tempuh turun</td></tr>
+                  <tr><td class="num">4</td><td>Waktu tempuh → Daya tarik mobil</td><td class="num bad">−</td><td>Waktu tempuh naik, daya tarik turun</td></tr>
+                  <tr><td class="num">5</td><td>Daya tarik → Jumlah mobil</td><td class="num opt">+</td><td>Searah</td></tr>
+                  <tr><td class="num">6</td><td>Jumlah mobil → Kemacetan</td><td class="num opt">+</td><td>Searah</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box box--jawab" style="margin-top:1rem">
+              <div class="box__t">Jawaban (b)</div>
+              <p style="margin-bottom:0">
+                Banyaknya tanda minus = <strong>2 (genap)</strong> →
+                lingkaran ini <strong>REINFORCING (R)</strong>.
+                Ia memperkuat dirinya sendiri: makin macet → makin dilebarkan →
+                makin nyaman → makin banyak mobil → makin macet lagi.
+              </p>
+            </div>
+            <div class="box box--inti" style="margin-top:1rem">
+              <div class="box__t">Jawaban (c) — inilah fenomena <em>induced demand</em></div>
+              <p style="margin-bottom:0">
+                Pelebaran jalan memberi kelegaan di awal, tetapi dalam beberapa tahun kemacetan
+                kembali — bahkan sering lebih parah, karena sekarang ada lebih banyak mobil
+                di jalan yang lebih lebar. <strong>Pelebaran jalan adalah intervensi pada
+                gejala, bukan pada struktur.</strong>
+              </p>
+              <p style="margin-bottom:0;margin-top:.7rem">
+                Intervensi yang <em>mengubah struktur</em> adalah yang membalik salah satu tanda,
+                misalnya: <strong>jalan berbayar</strong> atau <strong>pembatasan parkir</strong>
+                (memutus panah “daya tarik → jumlah mobil”), atau
+                <strong>angkutan umum yang baik</strong> (menambah panah balancing baru).
+                Inilah contoh klasik mengapa berpikir sistem diperlukan.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="pemsis" id="L11">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L11</span><span class="tag">Biaya ekuivalen tahunan</span><span class="tag">6 menit</span></div>
+        <h3 style="font-size:1.1rem">Menyebar biaya investasi ke tiap tahun</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah mesin berharga <strong>Rp 480 juta</strong> dengan umur pakai
+          <strong>8 tahun</strong>. Biaya perawatannya <strong>Rp 25 juta per tahun</strong>.
+          Tingkat diskon perusahaan <strong>12% per tahun</strong>.
+        </p>
+        <p style="margin-bottom:0">
+          Berapa biaya tetap tahunan mesin ini?
+          <span class="tx-s">$(1{,}12)^8 = 2{,}4760$</span>
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <div class="fx">
+              $$EAC = 480 \times \frac{0{,}12 (1{,}12)^8}{(1{,}12)^8 - 1}
+              = 480 \times \frac{0{,}12 \times 2{,}4760}{1{,}4760}
+              = 480 \times \frac{0{,}29712}{1{,}4760}$$
+              $$= 480 \times 0{,}20130 = \textbf{Rp 96,63 juta per tahun}$$
+            </div>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban</div>
+              <div class="fx" style="margin:.3rem 0 0;background:transparent">
+                $$96{,}63 + 25 = \textbf{Rp } 121{,}63 \text{ juta per tahun}$$
+              </div>
+            </div>
+            <div class="box box--tips" style="margin-top:1rem">
+              <div class="box__t">Kenapa bukan sekadar dibagi 8?</div>
+              <p style="margin-bottom:0">
+                Pembagian lurus memberi $480/8 = \text{Rp }60$ juta per tahun — jauh di bawah
+                Rp 96,63 juta. Selisih Rp 36,63 juta itu adalah <strong>biaya kesempatan</strong>
+                atas uang Rp 480 juta yang terkunci di mesin selama delapan tahun.
+                Mengabaikannya membuat investasi tampak lebih murah daripada yang sebenarnya,
+                dan itulah kesalahan yang paling mahal dalam analisis semacam ini.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="pemsis" id="L12">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L12</span><span class="tag">Incremental analysis</span><span class="tag">12 menit</span></div>
+        <h3 style="font-size:1.1rem">Beli mesin sendiri atau serahkan ke pihak lain?</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Lanjutan dari L11. Mesin tersebut berkapasitas <strong>12.000 unit per tahun</strong>
+          dengan biaya tak tetap <strong>Rp 3.000 per unit</strong>.
+          Alternatifnya, pekerjaan diserahkan ke pihak ketiga seharga
+          <strong>Rp 15.000 per unit</strong>, tanpa batas jumlah.
+          Permintaan tahunan <strong>20.000 unit</strong>.
+        </p>
+        <p style="margin-bottom:0">
+          Berapa unit mesin yang sebaiknya dibeli, dan berapa total biaya minimumnya?
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p>Tambahkan mesin satu per satu; sisa permintaan diserahkan ke pihak ketiga.</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th class="num">Mesin</th><th class="num">Unit oleh mesin</th><th class="num">Unit oleh pihak ketiga</th><th class="num">Biaya mesin (Rp juta)</th><th class="num">Biaya pihak ketiga (Rp juta)</th><th class="num">TOTAL (Rp juta)</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">0</td><td class="num">0</td><td class="num">20.000</td><td class="num">0</td><td class="num">300,00</td><td class="num">300,00</td></tr>
+                  <tr><td class="num opt">1</td><td class="num">12.000</td><td class="num">8.000</td><td class="num">157,63</td><td class="num">120,00</td><td class="num opt"><strong>277,63</strong></td></tr>
+                  <tr><td class="num">2</td><td class="num">20.000</td><td class="num">0</td><td class="num">303,25</td><td class="num">0</td><td class="num">303,25</td></tr>
+                </tbody>
+              </table>
+              <caption>Biaya 1 mesin $= 121{,}63 + 12.000 \times 3.000 = 121{,}63 + 36 = 157{,}63$ juta.</caption>
+            </div>
+            <p style="margin-top:1rem"><strong>Pemeriksaan lewat biaya marginal per unit:</strong></p>
+            <div class="fx">
+              $$\text{Mesin ke-1: } \frac{121{,}63\text{ jt} + 12.000 \times 3.000}{12.000}
+              = \frac{157{,}63\text{ jt}}{12.000} = \text{Rp } 13.136 \;&lt;\; 15.000 \ ✓$$
+              $$\text{Mesin ke-2: } \frac{121{,}63\text{ jt} + 8.000 \times 3.000}{8.000}
+              = \frac{145{,}63\text{ jt}}{8.000} = \text{Rp } 18.203 \;&gt;\; 15.000 \ ✗$$
+            </div>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                <strong>Beli 1 mesin</strong>, dan serahkan sisa 8.000 unit ke pihak ketiga.
+                Total biaya <strong>Rp 277,63 juta per tahun</strong>, menghemat
+                <strong>Rp 22,37 juta</strong> dibanding menyerahkan semuanya ke pihak ketiga.
+              </p>
+            </div>
+            <div class="box box--inti" style="margin-top:1rem">
+              <div class="box__t">Kenapa mesin kedua tidak layak?</div>
+              <p style="margin-bottom:0">
+                Bukan karena mesinnya lebih mahal — harganya sama persis. Masalahnya
+                <strong>mesin kedua hanya terpakai 8.000 dari 12.000 unit kapasitasnya</strong>.
+                Biaya tetap Rp 121,63 juta tersebar ke volume yang lebih kecil, sehingga
+                biaya per unitnya melonjak dari Rp 13.136 menjadi Rp 18.203.
+                <strong>Mesin yang menganggur sebagian adalah mesin yang mahal.</strong>
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="pemsis" id="L13">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L13</span><span class="tag">LP + harga bayangan</span><span class="tag">12 menit</span></div>
+        <h3 style="font-size:1.1rem">Bauran produk dan nilai kapasitas tambahan</h3>
+      </div>
+      <div class="qcard__body">
+        <p>Sebuah bengkel membuat dua produk dengan model berikut:</p>
+        <div class="fx" style="margin:.8rem 0">
+          $$\text{Maks } Z = 5x_1 + 4x_2 \qquad
+          6x_1 + 4x_2 \le 24 \ \text{(jam mesin)} \qquad
+          x_1 + 2x_2 \le 6 \ \text{(jam perakitan)}$$
+        </div>
+        <p style="margin-bottom:0">
+          (a) Tentukan solusi optimalnya secara grafis.
+          (b) Hitung harga bayangan kedua sumber daya.
+          (c) Bengkel ditawari tambahan 1 jam mesin seharga Rp 1 (dalam satuan yang sama
+          dengan $Z$). Terima atau tolak?
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>(a)</strong> Titik-titik sudutnya:</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Titik sudut</th><th>Asalnya</th><th class="num">$Z = 5x_1+4x_2$</th></tr></thead>
+                <tbody>
+                  <tr><td>(0 ; 0)</td><td>Titik asal</td><td class="num">0</td></tr>
+                  <tr><td>(4 ; 0)</td><td>Jam mesin ∩ sumbu $x_1$</td><td class="num">20</td></tr>
+                  <tr><td>(0 ; 3)</td><td>Jam perakitan ∩ sumbu $x_2$</td><td class="num">12</td></tr>
+                  <tr><td><strong>(3 ; 1,5)</strong></td><td><strong>Kedua kendala berpotongan</strong></td><td class="num opt"><strong>21</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:1rem">Mencari titik potongnya: dari $x_1 + 2x_2 = 6$ dikalikan 2 menjadi $2x_1 + 4x_2 = 12$; kurangkan dari $6x_1 + 4x_2 = 24$:</p>
+            <div class="fx">
+              $$4x_1 = 12 \;\Longrightarrow\; x_1 = 3, \quad x_2 = 1{,}5, \quad Z = 15 + 6 = \textbf{21}$$
+            </div>
+            <p><strong>(b)</strong> Kedua kendala mengikat, jadi harga bayangannya dicari dari sistem dual:</p>
+            <div class="fx">
+              $$\begin{cases} 6y_1 + 1y_2 = 5 \\ 4y_1 + 2y_2 = 4 \end{cases}
+              \;\Longrightarrow\;
+              \begin{cases} 6y_1 + y_2 = 5 \\ 2y_1 + y_2 = 2 \end{cases}
+              \;\Longrightarrow\; 4y_1 = 3$$
+              $$\boxed{y_1 = 0{,}75 \ \text{per jam mesin}} \qquad
+                \boxed{y_2 = 2 - 1{,}5 = 0{,}50 \ \text{per jam perakitan}}$$
+            </div>
+            <details class="solve" style="margin:1rem 0">
+              <summary>Periksa sendiri: naikkan kapasitas mesin dari 24 ke 25</summary>
+              <div class="inner">
+                <div class="fx">
+                  $$6x_1 + 4x_2 = 25, \quad x_1 + 2x_2 = 6 \;\Longrightarrow\;
+                  4x_1 = 13 \;\Longrightarrow\; x_1 = 3{,}25,\ x_2 = 1{,}375$$
+                  $$Z = 16{,}25 + 5{,}5 = 21{,}75 = 21 + \textbf{0,75} \ ✓$$
+                </div>
+              </div>
+            </details>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban (c)</div>
+              <p style="margin-bottom:0">
+                <strong>Tolak.</strong> Satu jam mesin tambahan hanya bernilai
+                <strong>0,75</strong> bagi bengkel, sedangkan harganya <strong>1</strong> —
+                membelinya justru merugikan 0,25 per jam. Bengkel baru layak membeli jam mesin
+                bila harganya <strong>di bawah 0,75</strong>.
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Pelajaran:</strong> harga bayangan adalah <em>batas tertinggi</em> yang
+              pantas dibayar, bukan harga yang harus dibayar. Perhatikan juga bahwa
+              jam perakitan lebih murah nilainya (0,50) — kalau harus memilih,
+              tambah jam mesin lebih dulu.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="pemsis" id="L14">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L14</span><span class="tag">Antrean M/M/1</span><span class="tag">8 menit</span></div>
+        <h3 style="font-size:1.1rem">Lima besaran antrean dari dua angka</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah loket pembayaran dilayani <strong>satu petugas</strong>. Pelanggan datang
+          secara acak rata-rata <strong>4 orang per jam</strong>, dan petugas mampu melayani
+          rata-rata <strong>5 orang per jam</strong>. Keduanya berdistribusi eksponensial.
+        </p>
+        <p style="margin-bottom:0">
+          Hitung $\rho$, $P_0$, $L$, $L_q$, $W$, dan $W_q$.
+          Lalu jelaskan mengapa antreannya terasa panjang padahal kapasitas petugas
+          melebihi kedatangan.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Besaran</th><th>Rumus</th><th>Hitungan</th><th class="num">Hasil</th></tr></thead>
+                <tbody>
+                  <tr><th>$\rho$</th><td>$\lambda/\mu$</td><td>$4/5$</td><td class="num">0,80</td></tr>
+                  <tr><th>$P_0$</th><td>$1-\rho$</td><td>$1-0{,}8$</td><td class="num">0,20</td></tr>
+                  <tr><th>$L$</th><td>$\rho/(1-\rho)$</td><td>$0{,}8/0{,}2$</td><td class="num">4 orang</td></tr>
+                  <tr><th>$L_q$</th><td>$\rho^2/(1-\rho)$</td><td>$0{,}64/0{,}2$</td><td class="num">3,2 orang</td></tr>
+                  <tr><th>$W$</th><td>$1/(\mu-\lambda)$</td><td>$1/(5-4)$</td><td class="num">1 jam</td></tr>
+                  <tr><th>$W_q$</th><td>$\rho W$</td><td>$0{,}8 \times 1$</td><td class="num">0,8 jam = 48 menit</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:1rem"><strong>Pemeriksaan dengan hukum Little:</strong> $L = \lambda W = 4 \times 1 = 4$ ✓ dan $L_q = \lambda W_q = 4 \times 0{,}8 = 3{,}2$ ✓</p>
+            <div class="box box--inti">
+              <div class="box__t">Kenapa antreannya terasa panjang?</div>
+              <p style="margin-bottom:0">
+                Pelayanan satu pelanggan hanya butuh <strong>12 menit</strong> ($1/5$ jam),
+                tetapi rata-rata pelanggan menghabiskan <strong>60 menit</strong> di loket —
+                <strong>48 menit di antaranya hanya menunggu</strong>.
+                Penyebabnya: kedatangan dan pelayanan sama-sama <em>acak</em>.
+                Kadang tiga orang datang beruntun, kadang sepi lama. Pada $\rho = 0{,}8$,
+                penumpukan sudah sering terjadi dan butuh waktu lama untuk terurai.
+              </p>
+            </div>
+            <div class="box box--awas" style="margin-top:1rem">
+              <div class="box__t">Sifat yang paling penting diingat: $\rho$ mendekati 1 itu berbahaya</div>
+              <div class="tablewrap" style="margin:.6rem 0">
+                <table>
+                  <thead><tr><th class="num">$\rho$</th><th class="num">0,50</th><th class="num">0,80</th><th class="num">0,90</th><th class="num">0,95</th><th class="num">0,99</th></tr></thead>
+                  <tbody><tr><th class="num">$L$</th><td class="num">1</td><td class="num">4</td><td class="num">9</td><td class="num">19</td><td class="num bad">99</td></tr></tbody>
+                </table>
+              </div>
+              <p style="margin-bottom:0">
+                Antrean <strong>tidak naik lurus</strong> terhadap beban. Dari 0,90 ke 0,95 —
+                kenaikan beban hanya 5% — panjang antrean <em>berlipat ganda</em>.
+                Inilah sebabnya sistem pelayanan tidak boleh dirancang berjalan mendekati
+                kapasitas penuh.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="pemsis" id="L15">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L15</span><span class="tag">Antrean + biaya</span><span class="tag">10 menit</span></div>
+        <h3 style="font-size:1.1rem">Layak tidaknya menambah kecepatan layanan</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Lanjutan dari L14 ($\lambda = 4$/jam, $\mu = 5$/jam). Biaya menunggu pelanggan
+          ditaksir <strong>Rp 50.000 per pelanggan per jam</strong> berada dalam sistem,
+          dan biaya mengoperasikan loket <strong>Rp 80.000 per jam</strong>.
+        </p>
+        <p style="margin-bottom:0">
+          Ditawarkan sistem otomatis yang menaikkan kecepatan layanan menjadi
+          <strong>8 pelanggan per jam</strong>, dengan biaya operasi
+          <strong>Rp 150.000 per jam</strong>. Layakkah diambil?
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Besaran</th><th class="num">Sekarang ($\mu=5$)</th><th class="num">Sistem otomatis ($\mu=8$)</th></tr></thead>
+                <tbody>
+                  <tr><th>$\rho$</th><td class="num">0,800</td><td class="num opt">0,500</td></tr>
+                  <tr><th>$L$</th><td class="num">4,000</td><td class="num opt">1,000</td></tr>
+                  <tr><th>$W$</th><td class="num">1,00 jam</td><td class="num opt">0,25 jam</td></tr>
+                  <tr><th>Biaya operasi</th><td class="num">Rp 80.000</td><td class="num">Rp 150.000</td></tr>
+                  <tr><th>Biaya menunggu = Rp 50.000 × $L$</th><td class="num">Rp 200.000</td><td class="num opt">Rp 50.000</td></tr>
+                  <tr><th>TOTAL per jam</th><td class="num">Rp 280.000</td><td class="num opt"><strong>Rp 200.000</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box box--jawab" style="margin-top:1rem">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                <strong>Layak diambil.</strong> Total biaya turun dari Rp 280.000 menjadi
+                Rp 200.000 per jam — <strong>hemat Rp 80.000 per jam</strong>.
+                Biaya operasinya memang naik Rp 70.000, tetapi biaya menunggu turun
+                Rp 150.000 — jauh lebih besar.
+              </p>
+            </div>
+            <div class="box box--inti" style="margin-top:1rem">
+              <div class="box__t">Inti pelajarannya</div>
+              <p style="margin-bottom:0">
+                Kecepatan layanan naik <strong>60%</strong> (dari 5 menjadi 8 per jam),
+                tetapi panjang antrean turun <strong>75%</strong> (dari 4 menjadi 1 orang).
+                Karena hubungan $L$ terhadap $\rho$ tidak lurus, perbaikan kecil pada
+                kecepatan layanan sering memberi perbaikan besar pada antrean.
+                <strong>Keputusan semacam ini tidak boleh ditaksir dengan intuisi</strong> —
+                harus dihitung.
+              </p>
+            </div>
+            <details class="solve" style="margin-top:1rem">
+              <summary>Sampai berapa mahal sistem otomatis masih layak?</summary>
+              <div class="inner">
+                <div class="fx">
+                  $$C + 50.000(1) &lt; 280.000 \;\Longrightarrow\; C &lt; \textbf{Rp 230.000 per jam}$$
+                </div>
+                <p style="margin-bottom:0">
+                  Jadi masih ada ruang Rp 80.000 di atas harga yang ditawarkan.
+                  Keputusannya kokoh, bukan menang tipis.
+                </p>
+              </div>
+            </details>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="pemsis" id="L16">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L16</span><span class="tag">Simulasi</span><span class="tag">10 menit</span></div>
+        <h3 style="font-size:1.1rem">Membangkitkan variat dan menjalankan jam simulasi</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah layanan memiliki waktu antar kedatangan eksponensial dengan rata-rata
+          <strong>8 menit</strong>, dan waktu pelayanan eksponensial dengan rata-rata
+          <strong>5 menit</strong>. Tiga pelanggan pertama memakai bilangan acak berikut:
+        </p>
+        <div class="tablewrap" style="margin:.8rem 0">
+          <table>
+            <thead><tr><th>Pelanggan</th><th class="num">$u$ kedatangan</th><th class="num">$u$ pelayanan</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td class="num">0,25</td><td class="num">0,60</td></tr>
+              <tr><td>2</td><td class="num">0,10</td><td class="num">0,80</td></tr>
+              <tr><td>3</td><td class="num">0,50</td><td class="num">0,30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Susun tabel simulasinya dan hitung waktu tunggu tiap pelanggan.
+          <span class="tx-s">$\ln 0{,}75 = -0{,}2877$ · $\ln 0{,}90 = -0{,}1054$ · $\ln 0{,}50 = -0{,}6931$ · $\ln 0{,}40 = -0{,}9163$ · $\ln 0{,}20 = -1{,}6094$ · $\ln 0{,}70 = -0{,}3567$</span>
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>1. Ubah bilangan acak menjadi waktu</strong> dengan $X = -\bar X \ln(1-u)$:</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Pelanggan</th><th class="num">Antar kedatangan</th><th class="num">Lama pelayanan</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="num">$-8\ln(0{,}75) = 2{,}30$</td><td class="num">$-5\ln(0{,}40) = 4{,}58$</td></tr>
+                  <tr><td>2</td><td class="num">$-8\ln(0{,}90) = 0{,}84$</td><td class="num">$-5\ln(0{,}20) = 8{,}05$</td></tr>
+                  <tr><td>3</td><td class="num">$-8\ln(0{,}50) = 5{,}54$</td><td class="num">$-5\ln(0{,}70) = 1{,}78$</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:1rem"><strong>2. Jalankan jam simulasi</strong>
+              dengan aturan $\text{Mulai}_n = \max(\text{Datang}_n,\ \text{Selesai}_{n-1})$:</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Plg</th><th class="num">Antar</th><th class="num">Datang</th><th class="num">Layan</th><th class="num">Mulai</th><th class="num">Selesai</th><th class="num">Tunggu</th><th class="num">Di sistem</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="num">2,30</td><td class="num">2,30</td><td class="num">4,58</td><td class="num">2,30</td><td class="num">6,88</td><td class="num">0,00</td><td class="num">4,58</td></tr>
+                  <tr><td>2</td><td class="num">0,84</td><td class="num">3,14</td><td class="num">8,05</td><td class="num">6,88</td><td class="num">14,93</td><td class="num bad">3,74</td><td class="num">11,79</td></tr>
+                  <tr><td>3</td><td class="num">5,54</td><td class="num">8,68</td><td class="num">1,78</td><td class="num">14,93</td><td class="num">16,71</td><td class="num bad">6,25</td><td class="num">8,03</td></tr>
+                  <tr><th colspan="6">Rata-rata</th><td class="num"><strong>3,33</strong></td><td class="num"><strong>8,13</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box box--jawab" style="margin-top:1rem">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                Waktu tunggu: pelanggan 1 = <strong>0 menit</strong>,
+                pelanggan 2 = <strong>3,74 menit</strong>,
+                pelanggan 3 = <strong>6,25 menit</strong>.
+                Rata-rata $W_q = 3{,}33$ menit dan $W = 8{,}13$ menit.
+              </p>
+            </div>
+            <div class="box box--awas" style="margin-top:1rem">
+              <div class="box__t">Bandingkan dengan teorinya — dan jangan kaget kalau jauh</div>
+              <p style="margin-bottom:0">
+                Dengan $\lambda = 1/8$ dan $\mu = 1/5$, teorinya memberi $\rho = 0{,}625$,
+                $W = 1/(0{,}2-0{,}125) = 13{,}3$ menit, dan $W_q = 8{,}3$ menit.
+                Hasil simulasi 3 pelanggan jauh lebih kecil. Itu <strong>wajar</strong>:
+                sampelnya sangat kecil dan sistemnya dimulai dari keadaan kosong,
+                sehingga pelanggan pertama pasti tidak menunggu.
+                Simulasi sungguhan memerlukan ribuan kedatangan dan
+                <strong>pembuangan periode awal</strong> (<em>warm-up</em>).
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Yang sering salah:</strong> menulis $X = -\bar X \ln u$ (tanpa $1-u$).
+              Keduanya sah secara statistik karena $u$ dan $1-u$ sama-sama seragam, tetapi
+              <strong>pilih satu dan konsisten</strong> — dan ikuti rumus yang dipakai dosen Anda,
+              karena angkanya akan berbeda.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <h3 id="latihan-optimisasi">Metode Optimisasi</h3>
+
+    <article class="qcard" data-topic="optim" id="L17">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L17</span><span class="tag">Simpleks</span><span class="tag">12 menit</span></div>
+        <h3 style="font-size:1.1rem">Dua iterasi simpleks sampai optimal</h3>
+      </div>
+      <div class="qcard__body">
+        <div class="fx" style="margin:.8rem 0">
+          $$\text{Maks } Z = 4x_1 + 3x_2 \qquad
+          2x_1 + x_2 \le 10 \qquad x_1 + 3x_2 \le 15 \qquad x_1, x_2 \ge 0$$
+        </div>
+        <p style="margin-bottom:0">
+          Selesaikan dengan algoritma simpleks. Tuliskan setiap tabel iterasinya.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>Bentuk baku.</strong> Kedua kendala bertipe $\le$, jadi cukup tambahkan slack — tidak perlu variabel artificial:</p>
+            <div class="fx">$$2x_1 + x_2 + s_1 = 10 \qquad x_1 + 3x_2 + s_2 = 15$$</div>
+
+            <p><strong>Tabel awal.</strong> Basis $=\{s_1, s_2\}$, $Z = 0$.</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Basis</th><th class="num">$x_1$</th><th class="num">$x_2$</th><th class="num">$s_1$</th><th class="num">$s_2$</th><th class="num">RHS</th><th class="num">Rasio</th></tr></thead>
+                <tbody>
+                  <tr><th>$s_1$</th><td class="num opt">2</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">10</td><td class="num opt">10/2 = 5 ←</td></tr>
+                  <tr><th>$s_2$</th><td class="num">1</td><td class="num">3</td><td class="num">0</td><td class="num">1</td><td class="num">15</td><td class="num">15/1 = 15</td></tr>
+                  <tr><th>$c_j-z_j$</th><td class="num opt">4 ↑</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">$Z=0$</td><td class="num"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:.8rem">Kolom masuk $x_1$ (nilai 4 terbesar); baris keluar $s_1$ (rasio 5 terkecil); pivot = 2.</p>
+
+            <p><strong>Iterasi 1.</strong> Baris pivot dibagi 2; baris kedua dikurangi 1× baris pivot baru.</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Basis</th><th class="num">$x_1$</th><th class="num">$x_2$</th><th class="num">$s_1$</th><th class="num">$s_2$</th><th class="num">RHS</th><th class="num">Rasio</th></tr></thead>
+                <tbody>
+                  <tr><th>$x_1$</th><td class="num">1</td><td class="num">0,5</td><td class="num">0,5</td><td class="num">0</td><td class="num">5</td><td class="num">5/0,5 = 10</td></tr>
+                  <tr><th>$s_2$</th><td class="num">0</td><td class="num opt">2,5</td><td class="num">−0,5</td><td class="num">1</td><td class="num">10</td><td class="num opt">10/2,5 = 4 ←</td></tr>
+                  <tr><th>$c_j-z_j$</th><td class="num">0</td><td class="num opt">1 ↑</td><td class="num">−2</td><td class="num">0</td><td class="num">$Z=20$</td><td class="num"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:.8rem">Masih ada $c_j-z_j$ positif ($x_2 = 1$) → belum optimal. Pivot = 2,5.</p>
+
+            <p><strong>Iterasi 2.</strong></p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Basis</th><th class="num">$x_1$</th><th class="num">$x_2$</th><th class="num">$s_1$</th><th class="num">$s_2$</th><th class="num">RHS</th></tr></thead>
+                <tbody>
+                  <tr><th>$x_1$</th><td class="num">1</td><td class="num">0</td><td class="num">0,6</td><td class="num">−0,2</td><td class="num">3</td></tr>
+                  <tr><th>$x_2$</th><td class="num">0</td><td class="num">1</td><td class="num">−0,2</td><td class="num">0,4</td><td class="num">4</td></tr>
+                  <tr><th>$c_j-z_j$</th><td class="num">0</td><td class="num">0</td><td class="num bad">−1,8</td><td class="num bad">−0,4</td><td class="num opt">$Z=24$</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:.8rem">Semua $c_j-z_j \le 0$ → <strong>optimal, berhenti.</strong></p>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban</div>
+              <div class="fx" style="margin:.3rem 0;background:transparent">
+                $$x_1 = 3, \qquad x_2 = 4, \qquad Z^* = 4(3) + 3(4) = \textbf{24}$$
+              </div>
+              <p style="margin-bottom:0">
+                Periksa: $2(3)+4 = 10 \le 10$ ✓ (mengikat) dan $3+3(4) = 15 \le 15$ ✓ (mengikat).
+                Kedua slack bernilai nol — kedua sumber daya terpakai habis.
+                Harga bayangannya langsung terbaca dari baris $c_j-z_j$:
+                <strong>1,8 untuk kendala pertama dan 0,4 untuk kendala kedua</strong>.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="optim" id="L18">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L18</span><span class="tag">Branch &amp; bound</span><span class="tag">15 menit</span></div>
+        <h3 style="font-size:1.1rem">Pembulatan yang menyesatkan</h3>
+      </div>
+      <div class="qcard__body">
+        <div class="fx" style="margin:.8rem 0">
+          $$\text{Maks } Z = 7x_1 + 9x_2 \qquad
+          -x_1 + 3x_2 \le 6 \qquad 7x_1 + x_2 \le 35 \qquad x_1, x_2 \ge 0 \ \text{dan bulat}$$
+        </div>
+        <p style="margin-bottom:0">
+          (a) Selesaikan relaksasi LP-nya. (b) Selesaikan dengan <em>branch and bound</em>.
+          (c) Bandingkan dengan hasil pembulatan solusi LP.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>(a) Relaksasi LP.</strong> Optimumnya di perpotongan kedua kendala:</p>
+            <div class="fx">
+              $$-x_1 + 3x_2 = 6 \;\Rightarrow\; x_1 = 3x_2 - 6$$
+              $$7(3x_2 - 6) + x_2 = 35 \;\Rightarrow\; 22x_2 = 77 \;\Rightarrow\; x_2 = 3{,}5,\ x_1 = 4{,}5$$
+              $$Z = 7(4{,}5) + 9(3{,}5) = 31{,}5 + 31{,}5 = \textbf{63}$$
+            </div>
+            <p><strong>(b) Branch and bound.</strong> Cabangkan pada $x_2 = 3{,}5$.</p>
+            <ol class="steps">
+              <li><strong>P1: $x_2 \ge 4$.</strong> Dari kendala pertama: $x_1 \ge 3x_2 - 6 \ge 6$.
+                Periksa kendala kedua: $7(6) + 4 = 46 &gt; 35$.
+                <strong>Tidak layak → pangkas.</strong></li>
+              <li><strong>P2: $x_2 \le 3$.</strong> Dengan $x_2 = 3$:
+                $x_1 \le (35-3)/7 = 4{,}571$ dan $x_1 \ge 3(3)-6 = 3$.
+                $Z = 7(4{,}571) + 27 = 59{,}0$. $x_1$ pecahan → cabangkan.</li>
+              <li><strong>P3: $x_2 \le 3$, $x_1 \le 4$.</strong> Ambil $x_1 = 4$, $x_2 = 3$:
+                $-4 + 9 = 5 \le 6$ ✓, $28 + 3 = 31 \le 35$ ✓.
+                <strong>$Z = 28 + 27 = 55$ — BULAT.</strong> Incumbent = 55.</li>
+              <li><strong>P4: $x_2 \le 3$, $x_1 \ge 5$.</strong> Dari kendala kedua:
+                $x_2 \le 35 - 35 = 0$. Jadi $x_1 = 5$, $x_2 = 0$:
+                $Z = 35 &lt; 55$ → <strong>pangkas</strong> (sudah bulat tetapi kalah dari incumbent).</li>
+            </ol>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban (b)</div>
+              <div class="fx" style="margin:.3rem 0;background:transparent">
+                $$x_1 = 4, \qquad x_2 = 3, \qquad Z^* = \textbf{55}$$
+              </div>
+            </div>
+            <div class="box box--awas" style="margin-top:1rem">
+              <div class="box__t">Jawaban (c) — di sinilah pembulatan gagal</div>
+              <div class="tablewrap" style="margin:.6rem 0">
+                <table>
+                  <thead><tr><th>Cara</th><th>Hasil</th><th class="num">$Z$</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Relaksasi LP</td><td>(4,5 ; 3,5)</td><td class="num">63,0</td><td class="bad">Tidak bulat</td></tr>
+                    <tr><td>Bulatkan ke bawah</td><td>(4 ; 3)</td><td class="num">55</td><td class="opt">Kebetulan benar</td></tr>
+                    <tr><td>Bulatkan ke atas</td><td>(5 ; 4)</td><td class="num">—</td><td class="bad">Tidak layak ($39 &gt; 35$)</td></tr>
+                    <tr><td>Bulatkan terdekat</td><td>(5 ; 4)</td><td class="num">—</td><td class="bad">Tidak layak</td></tr>
+                    <tr><td><strong>Branch &amp; bound</strong></td><td><strong>(4 ; 3)</strong></td><td class="num opt"><strong>55</strong></td><td class="opt"><strong>Dijamin optimum</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-bottom:0">
+                Pembulatan ke bawah <em>kebetulan</em> memberi jawaban yang benar di soal ini,
+                tetapi pembulatan terdekat — yang justru paling intuitif —
+                <strong>menghasilkan solusi tidak layak</strong>. Dan tidak ada cara mengetahui
+                mana yang benar tanpa menjalankan B&amp;B. Perhatikan juga jaraknya:
+                nilai LP 63 jauh di atas optimum bulat 55 (selisih 13%).
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="optim" id="L19">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L19</span><span class="tag">Transportasi</span><span class="tag">8 menit</span></div>
+        <h3 style="font-size:1.1rem">Memeriksa keoptimalan dengan multiplier</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Pada suatu masalah transportasi $3 \times 3$, sebuah solusi basis memiliki multiplier
+          $u_1 = 0$, $u_2 = 4$, $u_3 = 6$ dan $v_1 = 3$, $v_2 = 7$, $v_3 = 2$.
+          Sel $(1,3)$ dan $(3,1)$ adalah sel <strong>non-basis</strong>, dengan
+          $c_{13} = 5$.
+        </p>
+        <p style="margin-bottom:0">
+          (a) Hitung <em>reduced cost</em> sel $(1,3)$. Apakah solusi masih optimal terhadap sel ini?
+          (b) Berapa nilai terkecil $c_{31}$ yang masih mempertahankan keoptimalan?
+          (c) Bila ternyata $c_{31} = 7$, apa yang harus dilakukan?
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>(a)</strong> Untuk sel non-basis, syarat keoptimalan adalah
+              $\bar c_{ij} = c_{ij} - (u_i + v_j) \ge 0$:</p>
+            <div class="fx">
+              $$\bar c_{13} = 5 - (u_1 + v_3) = 5 - (0 + 2) = \textbf{3} \ \ge 0 \ ✓$$
+            </div>
+            <p style="margin-bottom:0">
+              <strong>Masih optimal terhadap sel ini.</strong> Artinya: memaksa satu unit
+              melewati jalur dari sumber 1 ke tujuan 3 akan <em>menaikkan</em> total biaya
+              sebesar 3 satuan — jadi tidak menguntungkan.
+            </p>
+            <p style="margin-top:1rem"><strong>(b)</strong> Untuk sel $(3,1)$:</p>
+            <div class="fx">
+              $$c_{31} - (u_3 + v_1) \ge 0 \;\Longrightarrow\; c_{31} \ge 6 + 3 = \boxed{9}$$
+            </div>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban (b)</div>
+              <p style="margin-bottom:0">
+                $c_{31}$ paling kecil yang masih mempertahankan keoptimalan adalah <strong>9</strong>.
+                Tepat pada nilai 9, $\bar c_{31} = 0$ dan terdapat <strong>solusi optimal
+                alternatif</strong> dengan total biaya yang sama.
+              </p>
+            </div>
+            <div class="box box--awas" style="margin-top:1rem">
+              <div class="box__t">Jawaban (c)</div>
+              <p style="margin-bottom:0">
+                Bila $c_{31} = 7$, maka $\bar c_{31} = 7 - 9 = \textbf{−2} &lt; 0$ →
+                <strong>solusi TIDAK lagi optimal</strong>. Sel $(3,1)$ harus
+                <strong>dimasukkan ke basis</strong>: bentuk lintasan tertutup (<em>loop</em>)
+                dari sel itu melalui sel-sel basis, tentukan jumlah unit maksimum yang bisa
+                digeser, lalu lakukan pergeseran. Setiap unit yang dipindahkan ke jalur ini
+                <strong>menghemat 2 satuan biaya</strong>.
+              </p>
+            </div>
+            <p class="tx-s" style="margin-top:1rem;margin-bottom:0">
+              <strong>Cara menghindari kesalahan indeks:</strong> tulis dulu nama selnya,
+              misal “sel (3,1) → $u_3 + v_1$”. Angka <em>pertama</em> selalu menunjuk ke $u$,
+              angka <em>kedua</em> selalu ke $v$.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="optim" id="L20">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L20</span><span class="tag">Dijkstra</span><span class="tag">10 menit</span></div>
+        <h3 style="font-size:1.1rem">Jalur dengan peluang keberhasilan terbesar</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah jaringan berarah menghubungkan simpul 1 ke simpul 4. Angka pada tiap busur
+          adalah peluang busur itu berfungsi:
+        </p>
+        <div class="tablewrap" style="margin:.8rem 0">
+          <table>
+            <thead><tr><th>Busur</th><th class="num">1→2</th><th class="num">1→3</th><th class="num">2→3</th><th class="num">2→4</th><th class="num">3→4</th></tr></thead>
+            <tbody><tr><th>Peluang</th><td class="num">0,90</td><td class="num">0,80</td><td class="num">0,95</td><td class="num">0,70</td><td class="num">0,90</td></tr></tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Tentukan jalur dari 1 ke 4 yang memaksimumkan peluang keberhasilan,
+          dengan algoritma Dijkstra atas bobot logaritma.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>1. Ubah peluang menjadi bobot</strong> $w = -\log_{10} p$:</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Busur</th><th class="num">1→2</th><th class="num">1→3</th><th class="num">2→3</th><th class="num">2→4</th><th class="num">3→4</th></tr></thead>
+                <tbody>
+                  <tr><th>$p$</th><td class="num">0,90</td><td class="num">0,80</td><td class="num">0,95</td><td class="num">0,70</td><td class="num">0,90</td></tr>
+                  <tr><th>$w$</th><td class="num">0,0458</td><td class="num">0,0969</td><td class="num">0,0223</td><td class="num">0,1549</td><td class="num">0,0458</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:1rem"><strong>2. Jalankan Dijkstra.</strong></p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Iterasi</th><th>Dipermanenkan</th><th class="num">$d(i)$</th><th>Dari</th><th>Pembaruan</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td><strong>1</strong></td><td class="num">0</td><td>—</td><td class="tx-s">$d(2)=0{,}0458$ · $d(3)=0{,}0969$</td></tr>
+                  <tr><td>1</td><td><strong>2</strong></td><td class="num">0,0458</td><td>1</td><td class="tx-s">lewat 2: $d(3)=0{,}0458+0{,}0223=\mathbf{0{,}0681}$ (lebih baik) · $d(4)=0{,}2007$</td></tr>
+                  <tr><td>2</td><td><strong>3</strong></td><td class="num">0,0681</td><td>2</td><td class="tx-s">lewat 3: $d(4)=0{,}0681+0{,}0458=\mathbf{0{,}1139}$ (lebih baik dari 0,2007)</td></tr>
+                  <tr style="background:var(--green-soft)"><td>3</td><td><strong>4</strong></td><td class="num opt">0,1139</td><td class="opt">3</td><td class="tx-s">selesai</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:1rem"><strong>3. Telusuri balik:</strong> 4 ← 3 ← 2 ← 1.</p>
+            <div class="fx">
+              $$p = 10^{-0,1139} = \textbf{0,7695}$$
+              $$\text{Periksa: } 0{,}90 \times 0{,}95 \times 0{,}90 = 0{,}7695 \ ✓$$
+            </div>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                Jalur terbaik <strong>1 → 2 → 3 → 4</strong> dengan peluang keberhasilan
+                <strong>0,7695</strong>.
+              </p>
+            </div>
+            <div class="box box--inti" style="margin-top:1rem">
+              <div class="box__t">Perhatikan: jalur terbaik justru yang terpanjang</div>
+              <div class="tablewrap" style="margin:.6rem 0">
+                <table>
+                  <thead><tr><th>Jalur</th><th class="num">Banyak busur</th><th class="num">Peluang</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>1-2-3-4</strong></td><td class="num">3</td><td class="num opt"><strong>0,7695</strong></td></tr>
+                    <tr><td>1-3-4</td><td class="num">2</td><td class="num">0,7200</td></tr>
+                    <tr><td>1-2-4</td><td class="num">2</td><td class="num">0,6300</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-bottom:0">
+                Memutar lewat simpul 3 menambah satu busur, tetapi menghindari busur 2→4
+                yang rapuh ($p = 0{,}70$). <strong>Lebih banyak busur tidak selalu lebih buruk</strong>
+                — yang menentukan adalah hasil kalinya. Heuristik “ambil jalur terpendek”
+                akan salah di sini.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="optim" id="L21">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L21</span><span class="tag">Pemrograman dinamis</span><span class="tag">15 menit</span></div>
+        <h3 style="font-size:1.1rem">Jadwal produksi tiga periode</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah perusahaan harus memenuhi permintaan <strong>2, 3, dan 2 unit</strong>
+          pada periode 1, 2, dan 3. Kapasitas produksi <strong>4 unit per periode</strong>.
+          Biaya produksi per unit <strong>10, 14, dan 18</strong>, serta biaya simpan
+          <strong>3 per unit</strong> yang tersisa di akhir tiap periode.
+          Persediaan awal dan akhir harus <strong>nol</strong>.
+        </p>
+        <p style="margin-bottom:0">
+          Tentukan jadwal produksi berbiaya minimum.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <div class="box box--inti">
+              <div class="box__t">Aturan cepat yang menyederhanakan soal ini</div>
+              <p style="margin-bottom:0">
+                Memproduksi lebih awal lalu menyimpan menguntungkan bila
+                <strong>$c_t + h_t &lt; c_{t+1}$</strong>.
+                Periksa: $10 + 3 = 13 &lt; 14$ ✓ (menimbun di periode 1 untung 1 per unit) dan
+                $14 + 3 = 17 &lt; 18$ ✓ (menimbun di periode 2 untung 1 per unit).
+                Karena <strong>keduanya menguntungkan</strong>, strateginya:
+                <strong>produksi sebanyak mungkin sedini mungkin</strong>.
+              </p>
+            </div>
+            <p style="margin-top:1rem">
+              Total permintaan 7 unit. Enumerasi semua jadwal yang layak
+              (dengan $x_t \le 4$ dan permintaan tiap periode terpenuhi):
+            </p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th class="num">$x_1$</th><th class="num">$x_2$</th><th class="num">$x_3$</th><th class="num">Sisa akhir P1</th><th class="num">Sisa akhir P2</th><th class="num">Biaya produksi</th><th class="num">Biaya simpan</th><th class="num">TOTAL</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">2</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">98</td><td class="num">0</td><td class="num">98</td></tr>
+                  <tr><td class="num">2</td><td class="num">4</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">94</td><td class="num">3</td><td class="num">97</td></tr>
+                  <tr><td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">94</td><td class="num">3</td><td class="num">97</td></tr>
+                  <tr><td class="num">3</td><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">90</td><td class="num">6</td><td class="num">96</td></tr>
+                  <tr><td class="num">3</td><td class="num">4</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">86</td><td class="num">9</td><td class="num">95</td></tr>
+                  <tr><td class="num">4</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">90</td><td class="num">6</td><td class="num">96</td></tr>
+                  <tr><td class="num">4</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">86</td><td class="num">9</td><td class="num">95</td></tr>
+                  <tr style="background:var(--green-soft)"><td class="num"><strong>4</strong></td><td class="num"><strong>3</strong></td><td class="num"><strong>0</strong></td><td class="num">2</td><td class="num">2</td><td class="num">82</td><td class="num">12</td><td class="num opt"><strong>94</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box box--jawab" style="margin-top:1rem">
+              <div class="box__t">Jawaban</div>
+              <div class="fx" style="margin:.3rem 0;background:transparent">
+                $$x_1 = 4, \qquad x_2 = 3, \qquad x_3 = 0, \qquad \text{biaya total} = \textbf{94}$$
+              </div>
+              <div class="tablewrap" style="margin:.6rem 0">
+                <table>
+                  <thead><tr><th>Periode</th><th class="num">Awal</th><th class="num">Produksi</th><th class="num">Kirim</th><th class="num">Akhir</th><th class="num">Biaya produksi</th><th class="num">Biaya simpan</th></tr></thead>
+                  <tbody>
+                    <tr><th>1</th><td class="num">0</td><td class="num">4</td><td class="num">2</td><td class="num">2</td><td class="num">40</td><td class="num">6</td></tr>
+                    <tr><th>2</th><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">42</td><td class="num">6</td></tr>
+                    <tr><th>3</th><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                    <tr><th>Jumlah</th><td class="num">—</td><td class="num">7</td><td class="num">7</td><td class="num">—</td><td class="num">82</td><td class="num">12</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-bottom:0">
+                Periode 3 <strong>tidak berproduksi sama sekali</strong> — biaya produksinya (18)
+                terlalu mahal dibanding memproduksi lebih awal lalu menyimpan.
+                Dibanding jadwal “produksi secukupnya” (2, 3, 2) yang berbiaya 98,
+                jadwal ini menghemat <strong>4 satuan</strong>.
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Catatan:</strong> enumerasi hanya praktis karena soalnya kecil.
+              Untuk masalah yang lebih besar, susun rekursi
+              $f_t(s_t) = \min_{x_t}\{c_t x_t + h(s_t+x_t-d_t) + f_{t+1}(s_t+x_t-d_t)\}$
+              dan kerjakan mundur dari periode terakhir.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="optim" id="L22">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L22</span><span class="tag">Genetic algorithm</span><span class="tag">8 menit</span></div>
+        <h3 style="font-size:1.1rem">Order crossover pada kromosom permutasi</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Dua kromosom induk mewakili urutan kunjungan lima lokasi:
+        </p>
+        <div class="tablewrap" style="margin:.8rem 0">
+          <table>
+            <thead><tr><th>Induk</th><th class="num">Pos 1</th><th class="num">Pos 2</th><th class="num">Pos 3</th><th class="num">Pos 4</th><th class="num">Pos 5</th></tr></thead>
+            <tbody>
+              <tr><th>A</th><td class="num">2</td><td class="num">4</td><td class="num">1</td><td class="num">5</td><td class="num">3</td></tr>
+              <tr><th>B</th><td class="num">5</td><td class="num">1</td><td class="num">3</td><td class="num">2</td><td class="num">4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          (a) Lakukan <em>order crossover</em> dengan potongan pada <strong>posisi 2–4</strong>
+          dari induk A. (b) Jelaskan mengapa <em>crossover</em> satu titik tidak boleh dipakai di sini.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p><strong>(a) Langkah-langkah OX:</strong></p>
+            <ol class="steps">
+              <li><strong>Salin posisi 2–4 dari induk A apa adanya.</strong>
+                <br>Anak = <code>_ 4 1 5 _</code></li>
+              <li><strong>Daftar gen yang masih kurang:</strong> $\{2, 3\}$</li>
+              <li><strong>Baca induk B dari kiri, ambil yang masih kurang:</strong>
+                <br>B = <s>5</s> (sudah ada) · <s>1</s> (sudah ada) · <strong>3</strong> ✓ ·
+                <strong>2</strong> ✓ · <s>4</s> (sudah ada)
+                <br>Urutannya: <strong>3, 2</strong></li>
+              <li><strong>Isi posisi kosong (1 dan 5) dengan urutan itu:</strong>
+                <br>Anak = <code>3 4 1 5 2</code></li>
+            </ol>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban (a)</div>
+              <p style="margin-bottom:0">
+                Anak $=$ <strong><code>3 4 1 5 2</code></strong> — sebuah permutasi yang sah
+                dari $\{1,2,3,4,5\}$, mewarisi potongan tengah dari A dan urutan relatif
+                sisanya dari B.
+              </p>
+              <p style="margin-bottom:0;margin-top:.7rem" class="tx-s">
+                Anak kedua dibuat dengan menukar peran: salin posisi 2–4 dari B (= 1, 3, 2),
+                sisanya $\{5, 4\}$ diambil dari A berurutan → 4, 5.
+                Anak 2 = <code>4 1 3 2 5</code>.
+              </p>
+            </div>
+            <div class="box box--awas" style="margin-top:1rem">
+              <div class="box__t">Jawaban (b) — kenapa crossover satu titik merusak</div>
+              <p style="margin-bottom:.5rem">
+                Potong keduanya setelah posisi 2 lalu tukar ekornya:
+              </p>
+              <div class="tablewrap" style="margin:.6rem 0">
+                <table>
+                  <thead><tr><th>Hasil</th><th>Kromosom</th><th>Masalah</th></tr></thead>
+                  <tbody>
+                    <tr><td>Anak 1</td><td><code>2 4 | 3 2 4</code></td><td class="bad">Lokasi 2 dan 4 dikunjungi dua kali; lokasi 1 dan 5 tidak sama sekali</td></tr>
+                    <tr><td>Anak 2</td><td><code>5 1 | 1 5 3</code></td><td class="bad">Lokasi 1 dan 5 dikunjungi dua kali; lokasi 2 dan 4 tidak sama sekali</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-bottom:0">
+                Keduanya <strong>bukan permutasi yang sah</strong> — bukan rute yang bisa dijalani.
+                Masalah dengan solusi berbentuk <em>urutan</em> memerlukan operator khusus
+                seperti <strong>Order Crossover (OX)</strong>, <strong>PMX</strong>
+                (<em>partially mapped crossover</em>), atau <strong>Cycle Crossover</strong>,
+                yang semuanya menjamin hasilnya tetap berupa permutasi.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="optim" id="L23">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L23</span><span class="tag">Simulated annealing</span><span class="tag">8 menit</span></div>
+        <h3 style="font-size:1.1rem">Terima atau tolak solusi yang lebih buruk?</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah proses SA sedang berada pada solusi berbiaya <strong>480</strong>.
+          Tetangga yang dibangkitkan berbiaya <strong>505</strong>.
+          Bilangan acak yang ditarik <strong>0,55</strong>.
+        </p>
+        <p style="margin-bottom:0">
+          (a) Apakah tetangga diterima bila $T = 50$?
+          (b) Bagaimana bila $T = 10$?
+          (c) Apa yang diajarkan perbedaan kedua jawaban itu?
+          <span class="tx-s">$e^{-0,5} = 0{,}6065$ · $e^{-2,5} = 0{,}0821$</span>
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <div class="fx">
+              $$\Delta = 505 - 480 = +25 \ (\text{lebih buruk, jadi pakai } e^{-\Delta/T})$$
+            </div>
+            <p><strong>(a) Pada $T = 50$:</strong></p>
+            <div class="fx">
+              $$P = e^{-25/50} = e^{-0,5} = 0{,}6065$$
+              $$0{,}55 &lt; 0{,}6065 \;\Longrightarrow\; \textbf{DITERIMA}$$
+            </div>
+            <p><strong>(b) Pada $T = 10$:</strong></p>
+            <div class="fx">
+              $$P = e^{-25/10} = e^{-2,5} = 0{,}0821$$
+              $$0{,}55 &gt; 0{,}0821 \;\Longrightarrow\; \textbf{DITOLAK}$$
+            </div>
+            <div class="box box--jawab">
+              <div class="box__t">Jawaban (c)</div>
+              <p style="margin-bottom:0">
+                Langkah yang <em>sama persis</em> diterima pada suhu tinggi dan ditolak pada suhu
+                rendah. Inilah peran suhu: <strong>di awal SA berani menjelajah</strong>
+                (peluang terima 60,7%), <strong>di akhir SA menjadi pemilih</strong>
+                (peluang terima tinggal 8,2%) dan hanya memoles solusi terbaik yang sudah ada.
+                Tanpa penurunan suhu, SA hanya akan berkeliaran acak tanpa pernah mengerucut.
+              </p>
+            </div>
+            <div class="tablewrap" style="margin-top:1rem">
+              <table>
+                <caption>Peluang menerima $\Delta = +25$ pada berbagai suhu.</caption>
+                <thead><tr><th class="num">$T$</th><th class="num">100</th><th class="num">50</th><th class="num">25</th><th class="num">10</th><th class="num">5</th></tr></thead>
+                <tbody><tr><th class="num">$e^{-25/T}$</th><td class="num">0,779</td><td class="num">0,607</td><td class="num">0,368</td><td class="num">0,082</td><td class="num bad">0,007</td></tr></tbody>
+              </table>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Yang sering salah:</strong> memakai $e^{-\Delta/T}$ juga untuk
+              $\Delta \le 0$. Solusi yang <em>lebih baik</em> <strong>selalu</strong> diterima,
+              tanpa menarik bilangan acak sama sekali.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="qcard" data-topic="optim" id="L24">
+      <div class="qcard__h">
+        <div class="qcard__meta"><span class="qcard__no">L24</span><span class="tag">Heuristik konstruksi</span><span class="tag">8 menit</span></div>
+        <h3 style="font-size:1.1rem">Spot mana yang disisipkan lebih dulu?</h3>
+      </div>
+      <div class="qcard__body">
+        <p>
+          Sebuah rencana kunjungan sementara berbentuk <strong>0 → 3 → 5 → 0</strong>.
+          Dua spot masih bisa disisipkan:
+        </p>
+        <div class="tablewrap" style="margin:.8rem 0">
+          <table>
+            <thead><tr><th>Kandidat</th><th>Posisi sisip</th><th class="num">Skor</th><th>Jarak terkait (menit)</th></tr></thead>
+            <tbody>
+              <tr><td>Spot 7</td><td>antara 3 dan 5</td><td class="num">40</td><td>$d(3,7)=15$ · $d(7,5)=20$ · $d(3,5)=18$</td></tr>
+              <tr><td>Spot 2</td><td>antara 0 dan 3</td><td class="num">20</td><td>$d(0,2)=8$ · $d(2,3)=12$ · $d(0,3)=14$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0">
+          Dengan heuristik <em>greedy insertion</em> berbasis rasio skor per tambahan waktu,
+          spot mana yang disisipkan lebih dulu? Tunjukkan hitungannya.
+        </p>
+        <details class="solve">
+          <summary>Lihat pembahasan</summary>
+          <div class="inner">
+            <p>Tambahan waktu akibat memutar lewat spot baru:</p>
+            <div class="fx">
+              $$\Delta t = d(\text{sebelum},\ \text{baru}) + d(\text{baru},\ \text{sesudah})
+              - d(\text{sebelum},\ \text{sesudah})$$
+            </div>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Kandidat</th><th class="num">$\Delta t$</th><th class="num">Skor</th><th class="num">Rasio = skor/$\Delta t$</th></tr></thead>
+                <tbody>
+                  <tr><td>Spot 7</td><td class="num">$15 + 20 - 18 = 17$</td><td class="num">40</td><td class="num">$40/17 = 2{,}35$</td></tr>
+                  <tr style="background:var(--green-soft)"><td><strong>Spot 2</strong></td><td class="num">$8 + 12 - 14 = 6$</td><td class="num">20</td><td class="num opt"><strong>$20/6 = 3{,}33$</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box box--jawab" style="margin-top:1rem">
+              <div class="box__t">Jawaban</div>
+              <p style="margin-bottom:0">
+                <strong>Spot 2 disisipkan lebih dulu</strong> (rasio 3,33 vs 2,35),
+                meskipun skornya hanya separuh skor spot 7. Alasannya: spot 2 hampir persis
+                berada di jalan antara hotel dan spot 3, sehingga memutar lewat sana
+                <strong>hanya menambah 6 menit</strong>.
+              </p>
+            </div>
+            <div class="box box--inti" style="margin-top:1rem">
+              <div class="box__t">Kenapa bukan “pilih skor tertinggi”?</div>
+              <p style="margin-bottom:0">
+                Karena yang langka adalah <strong>waktu</strong>, bukan jumlah spot.
+                Ukuran yang tepat selalu “nilai per satuan sumber daya yang langka” —
+                sama persis dengan prinsip yang dipakai pada soal LP
+                (laba per menit proses yang sesak) dan pada analisis incremental
+                (biaya per kilogram yang diangkut).
+                <strong>Satu prinsip, tiga mata kuliah.</strong>
+              </p>
+            </div>
+            <p class="tx-s" style="margin-bottom:0">
+              <strong>Lanjutannya:</strong> setelah spot 2 disisipkan, hitung ulang seluruh rasio —
+              karena rutenya berubah, tambahan waktu untuk spot 7 bisa ikut berubah.
+              Heuristik ini selalu <strong>menghitung ulang setiap langkah</strong>,
+              bukan memakai daftar prioritas yang dibuat sekali di awal.
+            </p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <hr>
+
+    <h2 id="penutup">Setelah selesai berlatih</h2>
+
+    <div class="box box--jawab">
+      <div class="box__t">Lima prinsip yang muncul berulang di ketiga mata kuliah</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Bandingkan nilai per satuan sumber daya yang paling langka</strong>,
+          bukan nilai per unit. Muncul di LP (laba per menit proses sesak), analisis incremental
+          (biaya per kg), dan heuristik orienteering (skor per menit).</li>
+        <li><strong>Interaksi mengalahkan efek utama.</strong> Kalau interaksi signifikan,
+          kesimpulan “A lebih baik dari B” harus selalu diberi syarat.</li>
+        <li><strong>Signifikan ≠ penting.</strong> Selalu laporkan besarnya efek,
+          bukan hanya nilai p.</li>
+        <li><strong>Metode heuristik tidak menjamin optimum.</strong> Kalimat ini wajib ada
+          di setiap jawaban GA, SA, dan local search.</li>
+        <li><strong>Jawaban sensitivitas yang baik menyebut seberapa dekat titik baliknya</strong>,
+          bukan sekadar “berubah” atau “tidak berubah”.</li>
+      </ol>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Strategi mengerjakan ujian</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Baca seluruh soal dulu</strong> (2 menit), lalu kerjakan yang paling mudah —
+          bukan yang nomor satu.</li>
+        <li><strong>Samakan satuan sebelum menghitung apa pun.</strong> Jam ke menit,
+          miliar ke juta. Ini penyebab kesalahan nomor satu.</li>
+        <li><strong>Tulis rumusnya dulu, baru masukkan angkanya.</strong> Rumus yang benar
+          dengan angka yang salah biasanya tetap dapat nilai sebagian; angka tanpa rumus tidak.</li>
+        <li><strong>Periksa kewajaran jawaban.</strong> Peluang di atas 1, biaya Rp 500 miliar
+          untuk 15 mesin, atau antrean negatif — semuanya tanda ada yang salah.</li>
+        <li><strong>Kalau soalnya ambigu, tuliskan asumsi Anda.</strong> Itu hampir selalu
+          menambah nilai, bukan mengurangi.</li>
+      </ol>
+    </div>
+
+    <nav class="pagenav" aria-label="Navigasi halaman">
+      <a href="optimisasi.html"><span>Sebelumnya</span><b>← Optimisasi</b></a>
+      <a class="next" href="index.html"><span>Selanjutnya</span><b>Beranda →</b></a>
+    </nav>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer__in">
+    <div><h4>Pembahasan</h4><ul>
+      <li><a href="anstat.html">Analisis Statistika</a></li>
+      <li><a href="pemsis.html">Metodologi &amp; Pemodelan Sistem</a></li>
+      <li><a href="optimisasi.html">Metode Optimisasi</a></li>
+    </ul></div>
+    <div><h4>Latihan</h4><ul>
+      <li><a href="latihan.html">Semua latihan soal</a></li>
+      <li><a href="latihan.html#rumus">Lembar rumus kilat</a></li>
+    </ul></div>
+    <div><h4>Lain-lain</h4><ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="index.html#koreksi">Koreksi jawaban beredar</a></li>
+    </ul></div>
+  </div>
+  <div class="footer__bot">
+    <span>Pembahasan UAS · Anstat · Pemsis · Optimisasi</span>
+    <span>Dibuat untuk persiapan ujian</span>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=2"></script>
+</body>
+</html>
