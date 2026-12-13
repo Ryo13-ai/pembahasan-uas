@@ -185,7 +185,7 @@
       <summary>Lihat cara menghitung tiap jumlah kuadrat</summary>
       <div class="inner">
         <p>Mulai dari <strong>faktor koreksi</strong>:</p>
-        <div class="fx">$$CF = \frac{G^2}{N} = \frac{11481^2}{45} = 2.929.288{,}2$$</div>
+        <div class="fx">$$CF = \frac{G^2}{N} = \frac{11481^2}{45} = 2.929.185{,}8$$</div>
         <ol class="steps">
           <li><strong>$SS_{\text{total}}$</strong> — kuadratkan semua 45 angka, jumlahkan, kurangi CF.
             $$SS_T = \sum y^2 - CF = 929.519{,}2$$</li>
@@ -207,7 +207,7 @@
         <caption>Tabel ANOVA dua faktor. Semua F dibandingkan terhadap MS galat = 2.519,0.</caption>
         <thead><tr><th>Sumber variasi</th><th class="num">SS</th><th class="num">df</th><th class="num">MS</th><th class="num">F hitung</th><th class="num">F tabel (5%)</th><th>Keputusan</th></tr></thead>
         <tbody>
-          <tr><th>Stimulan (A)</th><td class="num">173.330,8</td><td class="num">2</td><td class="num">86.665,4</td><td class="num opt">34,41</td><td class="num">3,32</td><td class="opt">Signifikan</td></tr>
+          <tr><th>Stimulan (A)</th><td class="num">173.330,8</td><td class="num">2</td><td class="num">86.665,4</td><td class="num opt">34,40</td><td class="num">3,32</td><td class="opt">Signifikan</td></tr>
           <tr><th>Kelompok otot (B)</th><td class="num">271.579,2</td><td class="num">4</td><td class="num">67.894,8</td><td class="num opt">26,95</td><td class="num">2,69</td><td class="opt">Signifikan</td></tr>
           <tr><th>Interaksi (A×B)</th><td class="num">409.039,2</td><td class="num">8</td><td class="num">51.129,9</td><td class="num opt">20,30</td><td class="num">2,27</td><td class="opt">Signifikan</td></tr>
           <tr><th>Galat</th><td class="num">75.570,0</td><td class="num">30</td><td class="num">2.519,0</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
@@ -241,21 +241,21 @@
     </div>
 
     <p>
-      Karena F stimulan $= 34{,}41 > 3{,}32$, ada perbedaan nyata. Tapi <em>mana</em> yang beda dengan mana?
+      Karena F stimulan $= 34{,}40 > 3{,}32$, ada perbedaan nyata. Tapi <em>mana</em> yang beda dengan mana?
       Untuk itu dipakai <strong>uji Tukey</strong>:
     </p>
 
     <div class="fx">
-      $$HSD = q_{0,05;\,3;\,30}\sqrt{\frac{MS_E}{bn}} = 3{,}44 \times \sqrt{\frac{2519{,}0}{15}} = 3{,}44 \times 12{,}96 = 44{,}58$$
+      $$HSD = q_{0,05;\,3;\,30}\sqrt{\frac{MS_E}{bn}} = 3{,}49 \times \sqrt{\frac{2519{,}0}{15}} = 3{,}49 \times 12{,}96 = 45{,}2$$
     </div>
 
     <div class="tablewrap">
       <table>
         <thead><tr><th>Pasangan</th><th class="num">Selisih</th><th class="num">HSD</th><th>Kesimpulan</th></tr></thead>
         <tbody>
-          <tr><td>C vs A</td><td class="num">133,80</td><td class="num">44,58</td><td class="opt">Berbeda nyata</td></tr>
-          <tr><td>B vs A</td><td class="num">129,40</td><td class="num">44,58</td><td class="opt">Berbeda nyata</td></tr>
-          <tr><td>C vs B</td><td class="num">4,40</td><td class="num">44,58</td><td>Tidak berbeda</td></tr>
+          <tr><td>C vs A</td><td class="num">133,80</td><td class="num">45,2</td><td class="opt">Berbeda nyata</td></tr>
+          <tr><td>B vs A</td><td class="num">129,40</td><td class="num">45,2</td><td class="opt">Berbeda nyata</td></tr>
+          <tr><td>C vs B</td><td class="num">4,40</td><td class="num">45,2</td><td>Tidak berbeda</td></tr>
         </tbody>
       </table>
     </div>
@@ -263,9 +263,9 @@
     <div class="box box--jawab">
       <div class="box__t">Jawaban (a)</div>
       <p style="margin-bottom:0">
-        <strong>Ya, ada perbedaan nyata antarstimulan</strong> ($F = 34{,}41$; $p &lt; 0{,}001$).
+        <strong>Ya, ada perbedaan nyata antarstimulan</strong> ($F = 34{,}40$; $p &lt; 0{,}001$).
         Stimulan <strong>B dan C sama-sama unggul</strong> (301,2 dan 296,8 mg — selisihnya hanya 4,4 mg,
-        jauh di bawah HSD 44,58 sehingga tidak berarti), dan keduanya <strong>jelas lebih baik
+        jauh di bawah HSD 45,2 sehingga tidak berarti), dan keduanya <strong>jelas lebih baik
         daripada stimulan A</strong> (167,4 mg).
         <em>Catatan penting:</em> karena ada interaksi kuat, kesimpulan ini hanya berlaku
         “rata-rata di seluruh jenis otot”. Untuk otot tertentu, ceritanya bisa berbeda — lihat jawaban (c).
